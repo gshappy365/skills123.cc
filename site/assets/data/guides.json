@@ -83,6 +83,23 @@
     ]
   },
   {
+    "id": "orca-handbook",
+    "name": "Orca 新手教程",
+    "description": "一个任务一个工作树，三代理赛马挑优：从安装、第一次三代理会话到审查发布与远程运行的中文入门教程。",
+    "label": "入门与实践",
+    "articleCount": 44,
+    "topicCount": 6,
+    "href": "/guides/orca-handbook/",
+    "tags": [
+      "Orca",
+      "Stably AI",
+      "AI 编码代理",
+      "git worktree",
+      "Claude Code",
+      "Codex"
+    ]
+  },
+  {
     "id": "aihero-handbook",
     "name": "AI Hero 学习手册（中文版）",
     "description": "aihero.dev（Matt Pocock）全站中文翻译版：学习地图、75 篇深度文章、38 个技能页、72 条 AI 编码词典，站内链接全部打通。",

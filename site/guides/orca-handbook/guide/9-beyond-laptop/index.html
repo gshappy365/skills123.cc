@@ -1,0 +1,125 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>第 9 步 · 走出笔记本 · Orca 新手教程 · Skills123</title><meta name="description" content="每个工作树总要跑在某台机器上。Orca 四种模式,机器和云账号始终是你自己的。"><link rel="icon" href="/guides/orca-handbook/favicon.svg?v=68dcd67d2a" type="image/svg+xml"><meta property="og:type" content="website"><meta property="og:site_name" content="Orca 新手教程"><meta property="og:title" content="第 9 步 · 走出笔记本 · Orca 新手教程 · Skills123"><meta property="og:description" content="每个工作树总要跑在某台机器上。Orca 四种模式,机器和云账号始终是你自己的。"><meta property="og:url" content="https://skills123.cc/guides/orca-handbook/guide/9-beyond-laptop/"><link rel="canonical" href="https://skills123.cc/guides/orca-handbook/guide/9-beyond-laptop/"><style>@layer theme, base, xxd, components, utilities, site;</style><script src="/guides/orca-handbook/xxd/boot.js?v=50575ecb0c" data-key="orca-handbook" data-default-theme="system"></script><link rel="stylesheet" href="/guides/orca-handbook/xxd/xxd.css?v=4b7b9ef2fa"><link rel="stylesheet" href="/guides/orca-handbook/site.css?v=6b6cf49b5d"><link rel="stylesheet" href="/guides/orca-handbook/site-orca.css?v=8f665a3a26"><script src="/guides/orca-handbook/xxd/icons.js?v=3304066b39"></script><script src="/guides/orca-handbook/xxd/xxd.js?v=7e90fdbc47"></script></head><body class="xxd-page">
+<a class="xxd-sr-only-focusable" href="#main">跳到正文</a>
+<header class="xxd-topbar site-top"><button class="xxd-btn site-menu" data-variant="ghost" data-icon-only aria-label="打开目录" id="site-menu" aria-controls="site-nav" aria-expanded="false"><i data-xxd-icon="Menu" data-size="18"></i></button><a class="xxd-logo site-brand" href="/guides/orca-handbook/"><svg class="site-mark" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><rect class="site-mark__bg" width="20" height="20" rx="4.5"></rect><path class="site-mark__node" d="M4.5 12.2c1.6.9 3.4.4 4.6-.9l1-1.1c.9-1 2.4-1.3 3.6-.6l1.8 1c-.5-2.6-2.7-4.5-5.4-4.5-2.9 0-5.3 2.2-5.6 5.1z"></path><circle class="site-mark__edge" cx="13.1" cy="8.6" r="1.05"></circle></svg><span class="site-brand__name">Orca 新手教程</span></a><span class="site-top__spacer"></span><div class="site-top__end"><button class="site-search" id="site-search" type="button" aria-label="搜索教程"><i data-xxd-icon="Search" data-size="16"></i><span>搜索 43 篇</span><kbd class="xxd-kbd">⌘K</kbd></button><div class="site-tools"><a class="site-up" href="/" aria-label="返回Skills123">← Skills123</a><button class="xxd-btn site-look" data-size="sm" data-variant="ghost" data-icon-only type="button" data-xxd-popover="site-look-pop" aria-label="外观设置" data-tooltip="外观设置" data-tooltip-placement="bottom"><i data-xxd-icon="Palette" data-size="16"></i></button><div class="xxd-popover site-look-pop" id="site-look-pop" popover data-placement="bottom-end" data-opts="{&quot;locale&quot;:&quot;zh-CN&quot;,&quot;labels&quot;:{&quot;cornersDesc&quot;:&quot;关掉就是直角&quot;}}"></div><a class="xxd-btn" data-size="sm" data-variant="ghost" href="https://github.com/stablyai/orca" target="_blank" rel="noreferrer" aria-label="官方仓库" data-tooltip="官方仓库" data-tooltip-placement="bottom-end"><i data-xxd-icon="ArrowUpRight" data-size="16"></i></a><a class="xxd-btn" data-size="sm" data-variant="ghost" href="/guides/orca-handbook/reference/about/" aria-label="关于本站" data-tooltip="关于本站" data-tooltip-placement="bottom-end"><i data-xxd-icon="Info" data-size="16"></i></a></div></div></header>
+<div class="site-body">
+<nav class="xxd-sidebar site-nav" id="site-nav" aria-label="网站目录"><div class="xxd-sidebar__body"><section class="xxd-sidebar__group"><h2 class="xxd-sidebar__label">开始</h2><a class="xxd-sidebar__item" href="/guides/orca-handbook/"><span>首页</span></a><a class="xxd-sidebar__item" href="/guides/orca-handbook/reference/flow/"><span>它是怎么干活的</span></a><a class="xxd-sidebar__item" href="/guides/orca-handbook/reference/fit/"><span>适不适合你</span></a></section><section class="xxd-sidebar__group"><h2 class="xxd-sidebar__label">新手入门</h2><a class="xxd-sidebar__item" href="/guides/orca-handbook/start/"><span>栏目首页</span></a><details class="site-nav__fold" id="site-nav-start"><summary class="xxd-sidebar__item site-nav__sub"><span>全部 3 篇</span><i data-xxd-icon="ChevronRight" data-size="14"></i></summary><div class="xxd-sidebar__sub"><a class="xxd-sidebar__item" href="/guides/orca-handbook/start/1-what/"><span>它能帮你什么</span></a><a class="xxd-sidebar__item" href="/guides/orca-handbook/start/2-setup/"><span>装上它</span></a><a class="xxd-sidebar__item" href="/guides/orca-handbook/start/3-first-session/"><span>第一次三代理会话</span></a></div></details></section><section class="xxd-sidebar__group"><h2 class="xxd-sidebar__label">完整教程</h2><a class="xxd-sidebar__item" href="/guides/orca-handbook/guide/"><span>栏目首页</span></a><details class="site-nav__fold" id="site-nav-guide"><summary class="xxd-sidebar__item site-nav__sub"><span>全部 9 篇</span><i data-xxd-icon="ChevronRight" data-size="14"></i></summary><div class="xxd-sidebar__sub"><a class="xxd-sidebar__item" href="/guides/orca-handbook/guide/1-architecture/"><span>架构:worktree 模型</span></a><a class="xxd-sidebar__item" href="/guides/orca-handbook/guide/2-install/"><span>安装与更新</span></a><a class="xxd-sidebar__item" href="/guides/orca-handbook/guide/3-interface/"><span>界面:侧栏、标签、分屏</span></a><a class="xxd-sidebar__item" href="/guides/orca-handbook/guide/4-agents/"><span>选对你的代理</span></a><a class="xxd-sidebar__item" href="/guides/orca-handbook/guide/5-full-case/"><span>完整案子:三代理赛马</span></a><a class="xxd-sidebar__item" href="/guides/orca-handbook/guide/6-review-ship/"><span>审查与发布</span></a><a class="xxd-sidebar__item" href="/guides/orca-handbook/guide/7-browser/"><span>浏览器与设计模式</span></a><a class="xxd-sidebar__item" href="/guides/orca-handbook/guide/8-terminal-cli/"><span>终端与 CLI</span></a><a class="xxd-sidebar__item" aria-current="page" href="/guides/orca-handbook/guide/9-beyond-laptop/"><span>走出笔记本</span></a></div></details></section><section class="xxd-sidebar__group"><h2 class="xxd-sidebar__label">How-to 实操</h2><a class="xxd-sidebar__item" href="/guides/orca-handbook/howto/"><span>栏目首页</span></a><details class="site-nav__fold" id="site-nav-howto"><summary class="xxd-sidebar__item site-nav__sub"><span>全部 8 篇</span><i data-xxd-icon="ChevronRight" data-size="14"></i></summary><div class="xxd-sidebar__sub"><a class="xxd-sidebar__item" href="/guides/orca-handbook/howto/race/"><span>三个代理赛跑同一个任务</span></a><a class="xxd-sidebar__item" href="/guides/orca-handbook/howto/annotate-loop/"><span>把 diff 意见批量发回给代理</span></a><a class="xxd-sidebar__item" href="/guides/orca-handbook/howto/stage-commit/"><span>按 hunk 暂存 + AI 提交信息 + 开 PR</span></a><a class="xxd-sidebar__item" href="/guides/orca-handbook/howto/shared-deps/"><span>让新工作树开箱能用</span></a><a class="xxd-sidebar__item" href="/guides/orca-handbook/howto/ssh-host/"><span>在 SSH 主机上跑代理</span></a><a class="xxd-sidebar__item" href="/guides/orca-handbook/howto/cli-worktree/"><span>用 orca CLI 从脚本开工作树</span></a><a class="xxd-sidebar__item" href="/guides/orca-handbook/howto/browser-automation/"><span>用 orca snapshot 让代理自验网页</span></a><a class="xxd-sidebar__item" href="/guides/orca-handbook/howto/morning-bot/"><span>建一个每天早上汇报的 Bot</span></a></div></details></section><section class="xxd-sidebar__group"><h2 class="xxd-sidebar__label">术语表</h2><a class="xxd-sidebar__item" href="/guides/orca-handbook/wiki/"><span>栏目首页</span></a><details class="site-nav__fold" id="site-nav-wiki"><summary class="xxd-sidebar__item site-nav__sub"><span>全部 12 篇</span><i data-xxd-icon="ChevronRight" data-size="14"></i></summary><div class="xxd-sidebar__sub"><a class="xxd-sidebar__item" href="/guides/orca-handbook/wiki/worktree/"><span>worktree(工作树)</span></a><a class="xxd-sidebar__item" href="/guides/orca-handbook/wiki/base-ref/"><span>base ref(基准引用)</span></a><a class="xxd-sidebar__item" href="/guides/orca-handbook/wiki/start-from-ref/"><span>start-from ref(起始引用)</span></a><a class="xxd-sidebar__item" href="/guides/orca-handbook/wiki/agent/"><span>agent(代理)</span></a><a class="xxd-sidebar__item" href="/guides/orca-handbook/wiki/yolo/"><span>YOLO 模式(权限直通)</span></a><a class="xxd-sidebar__item" href="/guides/orca-handbook/wiki/panes/"><span>panes & splits(窗格与分屏)</span></a><a class="xxd-sidebar__item" href="/guides/orca-handbook/wiki/diff-viewer/"><span>diff viewer(差异视图)</span></a><a class="xxd-sidebar__item" href="/guides/orca-handbook/wiki/annotate/"><span>Annotate AI Diff</span></a><a class="xxd-sidebar__item" href="/guides/orca-handbook/wiki/status-glyphs/"><span>状态点</span></a><a class="xxd-sidebar__item" href="/guides/orca-handbook/wiki/bots/"><span>Bot(AI 队友)</span></a><a class="xxd-sidebar__item" href="/guides/orca-handbook/wiki/remote-server/"><span>Remote Orca Server</span></a><a class="xxd-sidebar__item" href="/guides/orca-handbook/wiki/cli/"><span>orca CLI</span></a></div></details></section><section class="xxd-sidebar__group"><h2 class="xxd-sidebar__label">常见问题</h2><a class="xxd-sidebar__item" href="/guides/orca-handbook/faq/"><span>栏目首页</span></a></section><section class="xxd-sidebar__group"><h2 class="xxd-sidebar__label">站点资料</h2><a class="xxd-sidebar__item" href="/guides/orca-handbook/reference/"><span>栏目首页</span></a><details class="site-nav__fold" id="site-nav-reference"><summary class="xxd-sidebar__item site-nav__sub"><span>全部 6 篇</span><i data-xxd-icon="ChevronRight" data-size="14"></i></summary><div class="xxd-sidebar__sub"><a class="xxd-sidebar__item" href="/guides/orca-handbook/reference/flow/"><span>概念全景图</span></a><a class="xxd-sidebar__item" href="/guides/orca-handbook/reference/fit/"><span>适不适合你</span></a><a class="xxd-sidebar__item" href="/guides/orca-handbook/reference/shortcuts/"><span>快捷键速查</span></a><a class="xxd-sidebar__item" href="/guides/orca-handbook/reference/agents/"><span>代理对照表</span></a><a class="xxd-sidebar__item" href="/guides/orca-handbook/reference/pitfalls/"><span>十个常见的坑</span></a><a class="xxd-sidebar__item" href="/guides/orca-handbook/reference/about/"><span>关于本站</span></a></div></details></section></div></nav>
+<main id="main" class="site-main">
+<article class="tu-doc"><nav class="tu-crumb" aria-label="面包屑"><a href="/guides/orca-handbook/">首页</a><i data-xxd-icon="ChevronRight" data-size="13"></i><a href="/guides/orca-handbook/guide/">完整教程</a><i data-xxd-icon="ChevronRight" data-size="13"></i><span>走出笔记本</span></nav><header class="tu-doc__head"><div class="tu-doc__eyebrow"><span class="tu-badge">完整教程</span><span>第 9 步</span></div><h1>走出笔记本</h1><p class="tu-doc__desc">每个工作树总要跑在某台机器上。Orca 四种模式,机器和云账号始终是你自己的。</p></header><div class="xxd-prose"><h2 id="sec-1">四种模式一览</h2>
+<table>
+<thead><tr><th>模式</th><th>文件和代理在哪</th><th>机器谁出</th><th>适合</th></tr></thead>
+<tbody>
+<tr><td><strong>Local</strong></td><td>你的桌面</td><td>你</td><td>日常开发,大多数人的默认</td></tr>
+<tr><td><strong>SSH target</strong></td><td>你连的远程主机</td><td>你(或团队)</td><td>开发机、GPU 盒子、常驻 VPS</td></tr>
+<tr><td><strong>Remote Orca Server</strong></td><td>跑着 Orca/orca serve 的机器</td><td>你(或团队)</td><td>常驻共享运行时、手机接入、自动化</td></tr>
+<tr><td><strong>Cloud VM / 每工作区环境</strong></td><td>按工作区起的临时 VM/沙箱</td><td>你的云账号(BYO)</td><td>任务级隔离、用完即毁</td></tr>
+</tbody>
+</table>
+<div class="tu-note tu-note--warn"><b>Orca 不卖托管</b>——远程模式永远接你自己的机器和云账号。</div>
+
+<h2 id="sec-2">SSH 主机:三步</h2>
+<ol>
+<li>Settings → SSH 加主机、测连接(主机上要有 git)。</li>
+<li>建工作树时 <strong>Run on</strong> 下拉选它(没就绪的主机会标 setup-needed,可在表单里就地选项目位置/克隆)。</li>
+<li>代理和 worktree 跑在远端,编辑器、diff、UI 留在你笔记本。</li>
+</ol>
+<p>首次连接 Orca 会在主机上自建 managed server,主机 Node 版本不对、缺构建工具都不再拦路。
+SSH 树还能用 VS Code Remote-SSH 打开,SFTP 允许时可整目录下载。</p>
+
+<h2 id="sec-3">Remote Orca Server:常驻运行时</h2>
+<p>在一台你控制的机器上让 Orca 一直跑(旧笔记本、Mac mini、家用服务器、VPS),笔记本、网页客户端、手机都<strong>配对</strong>到它:
+服务器拥有项目、工作树和代理进程,客户端只是界面。合盖走人,代理照跑;手机重连接着看。</p>
+<p>最省事路径:两台机器都装 <strong>Tailscale</strong> → 服务器端 Settings → Remote Orca Servers → Advertise → New Link 选 Tailscale 地址 → 客户端 Add Server 粘链接。headless 机器用:</p>
+<pre><code>orca serve --pairing-address &lt;可达的 tailscale-ip-或主机名&gt;</code></pre>
+<table>
+<thead><tr><th></th><th>SSH worktrees</th><th>Remote Orca Server</th></tr></thead>
+<tbody>
+<tr><td>运行时属主</td><td>笔记本 Orca</td><td>远端机器(桌面版或 orca serve)</td></tr>
+<tr><td>笔记本断开</td><td>代理在主机上继续跑,回来重连</td><td>全部会话状态都在服务器</td></tr>
+<tr><td>多客户端</td><td>一台笔记本驱动</td><td>笔记本、网页、手机、自动化共享同一运行时</td></tr>
+</tbody>
+</table>
+
+<h2 id="sec-4">Cloud VM:每个工作区一个一次性环境</h2>
+<p>工作树可以按仓库里签入的 recipe(<code>orca.yaml</code> + 生命周期脚本)自起一个云沙箱/VM/本地 Docker:
+create 起环境,recipe 还定义 suspend/resume/destroy。Provider 自己接(Vercel Sandbox、Fly、Modal、SSH、本地 Docker),
+连接走 recipe 打印的配对 URL 或 SSH 信息。<strong>Settings → Experimental → Cloud VM</strong> 开启后让代理配:
+「Use the orca-per-workspace-env skill to set up a per-workspace environment for this repo.」</p>
+
+<h2 id="sec-5">怎么选</h2>
+<ul>
+<li>笔记本够快、代理任务短 → <strong>Local</strong></li>
+<li>已有 VPS/开发盒 → <strong>SSH</strong>(不用装第二个 Orca 运行时)</li>
+<li>要常驻运行时给手机/浏览器/自动化用 → <strong>Remote Orca Server</strong></li>
+<li>要任务级干净隔离、用完即毁 → <strong>Cloud VM</strong></li>
+<li>可以混搭:本地快速改、SSH 上 GPU、recipe 做 CI 式隔离。</li>
+</ul>
+
+<h2 id="sec-6">手机伴侣(iOS / Android,beta)</h2>
+<p>桌面出配对码,手机 App 粘码即成。之后手机上能:看所有工作树和代理状态、读终端回滚、
+发简短回复(continue / yes / 自由文本)、跑 Quick Commands、看源控并提交、收代理完成推送。
+<strong>它不是完整编辑器,是桌面already在跑的东西的遥控器</strong>。</p>
+
+<hr>
+<p>九步走完。回头看 <a href="/guides/orca-handbook/reference/flow/">概念全景图</a> 把整条链挂起来,或直接翻
+<a href="/guides/orca-handbook/howto//">How-to 实操</a> 开始照抄。</p></div><nav class="tu-prevnext" aria-label="上一篇和下一篇"><a href="/guides/orca-handbook/guide/8-terminal-cli/" data-dir="prev"><small>上一篇</small><span>终端与 CLI</span></a><a href="/guides/orca-handbook/howto/" data-dir="next"><small>下一篇</small><span>How-to 实操</span></a></nav></article>
+<footer class="site-foot"><p>非官方中文教程 · 内容依据 <a href="https://orca.dev/docs" target="_blank" rel="noreferrer">orca.dev/docs</a> 的公开文档 · 共 43 篇 · 命令与行为以官方文档为准</p></footer>
+</main>
+<nav class="site-toc" aria-label="本页目录"><p class="xxd-toc__title">本页</p><ul class="xxd-toc" data-spy><li><a href="#sec-1">四种模式一览</a></li><li><a href="#sec-2">SSH 主机:三步</a></li><li><a href="#sec-3">Remote Orca Server:常驻运行时</a></li><li><a href="#sec-4">Cloud VM:每个工作区一个一次性环境</a></li><li><a href="#sec-5">怎么选</a></li><li><a href="#sec-6">手机伴侣(iOS / Android,beta)</a></li></ul></nav>
+</div>
+<div class="site-nav-scrim" id="site-nav-scrim"></div>
+<script type="application/json" id="site-search-index" data-opts="{&quot;placeholder&quot;:&quot;搜功能、命令、快捷键、场景……&quot;,&quot;empty&quot;:&quot;没找到，换个词试试&quot;}" data-sections="/guides/orca-handbook/search-sections.json?v=4f25e60e5703f436">[{"label":"新手入门","hint":"新手入门","keywords":"三课 20 分钟:Orca 能帮你什么、怎么装、第一次三代理会话","href":"/guides/orca-handbook/start/"},{"label":"它能帮你什么","hint":"新手入门","keywords":"四分钟判断 Orca 值不值得学","href":"/guides/orca-handbook/start/1-what/"},{"label":"装上它","hint":"新手入门","keywords":"三个平台怎么装,首次启动会发生什么,怎么确认装上了","href":"/guides/orca-handbook/start/2-setup/"},{"label":"第一次三代理会话","hint":"新手入门","keywords":"从空应用到第一个 PR 的六步,每步该看到什么","href":"/guides/orca-handbook/start/3-first-session/"},{"label":"完整教程","hint":"完整教程","keywords":"九步走懂 Orca:架构、安装、界面、代理、完整案子、审查发布、浏览器、终端与 CLI、远程","href":"/guides/orca-handbook/guide/"},{"label":"架构:worktree 模型","hint":"完整教程","keywords":"base ref、start-from ref、生命周期与共享目录","href":"/guides/orca-handbook/guide/1-architecture/"},{"label":"安装与更新","hint":"完整教程","keywords":"三平台安装细节、首次启动、更新通道","href":"/guides/orca-handbook/guide/2-install/"},{"label":"界面:侧栏、标签、分屏","hint":"完整教程","keywords":"工作树卡片、状态点、看板、键盘导航","href":"/guides/orca-handbook/guide/3-interface/"},{"label":"选对你的代理","hint":"完整教程","keywords":"支持清单、集成深度、权限默认值","href":"/guides/orca-handbook/guide/4-agents/"},{"label":"完整案子:三代理赛马","hint":"完整教程","keywords":"赛前、赛中、赛后的完整流程","href":"/guides/orca-handbook/guide/5-full-case/"},{"label":"审查与发布","hint":"完整教程","keywords":"diff viewer、Annotate、暂存提交、开 PR","href":"/guides/orca-handbook/guide/6-review-ship/"},{"label":"浏览器与设计模式","hint":"完整教程","keywords":"每树一个 Chromium、链接路由、CLI 自动化","href":"/guides/orca-handbook/guide/7-browser/"},{"label":"终端与 CLI","hint":"完整教程","keywords":"终端细节与 orca 命令行","href":"/guides/orca-handbook/guide/8-terminal-cli/"},{"label":"走出笔记本","hint":"完整教程","keywords":"SSH、远程服务器、云 VM、手机伴侣","href":"/guides/orca-handbook/guide/9-beyond-laptop/"},{"label":"How-to 实操","hint":"How-to 实操","keywords":"一篇只讲一件事,每篇都带能照抄的命令或提示词","href":"/guides/orca-handbook/howto/"},{"label":"三个代理赛跑同一个任务","hint":"How-to 实操","keywords":"命令级完整流程","href":"/guides/orca-handbook/howto/race/"},{"label":"把 diff 意见批量发回给代理","hint":"How-to 实操","keywords":"Annotate 批注-返工-核对","href":"/guides/orca-handbook/howto/annotate-loop/"},{"label":"按 hunk 暂存 + AI 提交信息 + 开 PR","hint":"How-to 实操","keywords":"审完直接发布的最短路径","href":"/guides/orca-handbook/howto/stage-commit/"},{"label":"让新工作树开箱能用","hint":"How-to 实操","keywords":"共享 node_modules 与 .env 的三种配置","href":"/guides/orca-handbook/howto/shared-deps/"},{"label":"在 SSH 主机上跑代理","hint":"How-to 实操","keywords":"把重活交给远程盒子","href":"/guides/orca-handbook/howto/ssh-host/"},{"label":"用 orca CLI 从脚本开工作树","hint":"How-to 实操","keywords":"自动化建树、挂 issue/PR","href":"/guides/orca-handbook/howto/cli-worktree/"},{"label":"用 orca snapshot 让代理自验网页","hint":"How-to 实操","keywords":"snapshot-click-fill-screenshot 循环","href":"/guides/orca-handbook/howto/browser-automation/"},{"label":"建一个每天早上汇报的 Bot","hint":"How-to 实操","keywords":"定时任务 + Slack 接入的最小配置","href":"/guides/orca-handbook/howto/morning-bot/"},{"label":"术语表","hint":"术语表","keywords":"十二个概念:一句话、一个比方、一个误区","href":"/guides/orca-handbook/wiki/"},{"label":"worktree(工作树)","hint":"术语表","keywords":"Orca 的并行隔离单元","href":"/guides/orca-handbook/wiki/worktree/"},{"label":"base ref(基准引用)","hint":"术语表","keywords":"项目默认的出发分支","href":"/guides/orca-handbook/wiki/base-ref/"},{"label":"start-from ref(起始引用)","hint":"术语表","keywords":"这个工作树从哪分出来","href":"/guides/orca-handbook/wiki/start-from-ref/"},{"label":"agent(代理)","hint":"术语表","keywords":"终端里跑的 CLI 编码代理","href":"/guides/orca-handbook/wiki/agent/"},{"label":"YOLO 模式(权限直通)","hint":"术语表","keywords":"预填的全自治旗标,沙箱是工作树","href":"/guides/orca-handbook/wiki/yolo/"},{"label":"panes & splits(窗格与分屏)","hint":"术语表","keywords":"拖标签到边缘即分屏","href":"/guides/orca-handbook/wiki/panes/"},{"label":"diff viewer(差异视图)","hint":"术语表","keywords":"为认真审查 AI 代码设计","href":"/guides/orca-handbook/wiki/diff-viewer/"},{"label":"Annotate AI Diff","hint":"术语表","keywords":"批注打包发回的返工循环","href":"/guides/orca-handbook/wiki/annotate/"},{"label":"状态点","hint":"术语表","keywords":"不点进去也知道代理状态","href":"/guides/orca-handbook/wiki/status-glyphs/"},{"label":"Bot(AI 队友)","hint":"术语表","keywords":"有名字、记忆和定时任务","href":"/guides/orca-handbook/wiki/bots/"},{"label":"Remote Orca Server","hint":"术语表","keywords":"常驻运行时,笔记本只是界面","href":"/guides/orca-handbook/wiki/remote-server/"},{"label":"orca CLI","hint":"术语表","keywords":"让脚本和代理反过来操作 Orca","href":"/guides/orca-handbook/wiki/cli/"},{"label":"常见问题","hint":"常见问题","keywords":"免费吗?订阅?数据在哪?Windows?和读屏器冲突吗?","href":"/guides/orca-handbook/faq/"},{"label":"站点资料","hint":"站点资料","keywords":"全景图、适不适合、快捷键、代理对照、十个坑、关于本站","href":"/guides/orca-handbook/reference/"},{"label":"概念全景图","hint":"站点资料","keywords":"从空应用到 PR 的全链路","href":"/guides/orca-handbook/reference/flow/"},{"label":"适不适合你","hint":"站点资料","keywords":"两分钟下结论","href":"/guides/orca-handbook/reference/fit/"},{"label":"快捷键速查","hint":"站点资料","keywords":"终端、导航、审查、浏览器四张表","href":"/guides/orca-handbook/reference/shortcuts/"},{"label":"代理对照表","hint":"站点资料","keywords":"集成深度与权限旗标","href":"/guides/orca-handbook/reference/agents/"},{"label":"十个常见的坑","hint":"站点资料","keywords":"症状 → 一步解法 → 去哪细读","href":"/guides/orca-handbook/reference/pitfalls/"},{"label":"关于本站","hint":"站点资料","keywords":"非官方声明、信息来源、维护方式","href":"/guides/orca-handbook/reference/about/"}]</script>
+<script>
+      (() => {
+        const T = window.XxdTheme, X = window.Xxd;
+        if (!T || !X) return;
+        const pop = document.getElementById("site-look-pop");
+        X.mountAppearance(pop, JSON.parse(pop.dataset.opts || "{}"));
+        X.init(document);
+
+        // 搜索：⌘K / 点按钮，用命令面板；正文细索引按需加载一次
+        const idx = document.getElementById("site-search-index");
+        const pages = JSON.parse(idx.textContent);
+        const items = pages.map((p) => ({ label: p.label, hint: p.hint, keywords: p.keywords, run: () => { location.href = p.href; } }));
+        const opts = JSON.parse(idx.dataset.opts);
+        const btn = document.getElementById("site-search");
+        btn.addEventListener("click", () => X.openCommandPalette({ items, ...opts }));
+        X.bindCommandPalette(items, opts);
+        let sections = null;
+        const loadSections = () => {
+          if (sections) return;
+          sections = fetch(idx.dataset.sections).then((r) => (r.ok ? r.json() : [])).then((list) => {
+            for (const p of list) items.push({ label: p.label, hint: p.hint, keywords: p.keywords, run: () => { location.href = p.href; } });
+          }).catch(() => { sections = null; });
+        };
+        btn.addEventListener("pointerenter", loadSections);
+        btn.addEventListener("focus", loadSections);
+        addEventListener("keydown", (e) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") loadSections(); }, true);
+        (window.requestIdleCallback || ((f) => setTimeout(f, 1500)))(loadSections);
+
+        // 窄屏目录抽屉
+        const nav = document.getElementById("site-nav"), scrim = document.getElementById("site-nav-scrim"), menu = document.getElementById("site-menu");
+        const toggle = (on) => {
+          nav.toggleAttribute("data-open", on); scrim.toggleAttribute("data-open", on);
+          menu.setAttribute("aria-expanded", String(on));
+          if (on) (nav.querySelector('[aria-current="page"]') || nav.querySelector("a"))?.focus();
+          else if (nav.contains(document.activeElement)) menu.focus();
+        };
+        menu.addEventListener("click", () => toggle(!nav.hasAttribute("data-open")));
+        scrim.addEventListener("click", () => toggle(false));
+        nav.addEventListener("keydown", (e) => { if (e.key === "Escape" && nav.hasAttribute("data-open")) { e.preventDefault(); toggle(false); } });
+        nav.addEventListener("click", (e) => { if (e.target.closest?.("a") && nav.hasAttribute("data-open")) toggle(false); });
+
+        // 每个代码块一个复制按钮：教程里的命令都能直接抄走
+        for (const pre of document.querySelectorAll(".xxd-prose pre, .tu-codewrap pre")) {
+          const b = document.createElement("button");
+          b.type = "button"; b.className = "tu-copy"; b.textContent = "复制";
+          b.addEventListener("click", async () => {
+            const code = pre.querySelector("code")?.innerText ?? pre.innerText;
+            try { await navigator.clipboard.writeText(code); b.textContent = "已复制"; }
+            catch { b.textContent = "请手动选中"; }
+            setTimeout(() => { b.textContent = "复制"; }, 1600);
+          });
+          pre.appendChild(b);
+        }
+      })();
+    </script></body></html>
