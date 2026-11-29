@@ -1,4 +1,4 @@
-import { createCatalogueModel } from "./catalogue-model.js?v=20261129-3";
+import { createCatalogueModel } from "./catalogue-model.js?v=20261130-1";
 
 export const PACKAGE_GROUP_ORDER = Object.freeze([
   "development",

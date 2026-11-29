@@ -1,325 +1,306 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>2026年11月主流大模型能力对比：Fable 5.2、Gemini 4 Neon、GPT-6.2、Qwen4 与 GLM-5.4 怎么选</title>
-<meta name="description" content="对比28款主流模型的综合、编程、长程Agent、前端与知识表现，结合Fable 5.2、Gemini 4 Neon、GPT-6.2、Qwen4及GLM-5.4的能力、接入与费用边界，按任务选择主力。">
-<meta name="date" content="2026-11-25">
-<style>
-:root {
-  --bg: #fdfdfc;
-  --fg: #1a1d21;
-  --muted: #6b7280;
-  --accent: #2563eb;
-  --border: #e2e5ea;
-  --stripe: #f6f7f9;
-  --head-bg: #eef1f5;
-  --note-bg: #f2f6fd;
-  --tag-bg: #eef2ff;
-  --tag-fg: #4338ca;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #14171a;
-    --fg: #e4e7eb;
-    --muted: #9aa3ad;
-    --accent: #7aa2f7;
-    --border: #2c3138;
-    --stripe: #1b1f23;
-    --head-bg: #1f242a;
-    --note-bg: #1c2331;
-    --tag-bg: #232a3d;
-    --tag-fg: #a5b4fc;
-  }
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--fg);
-  font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
-  font-size: 16px;
-  line-height: 1.8;
-}
-main { max-width: 1080px; margin: 0 auto; padding: 32px 24px 64px; }
-header.page-head { border-bottom: 3px solid var(--accent); padding-bottom: 20px; margin-bottom: 28px; }
-header.page-head h1 { font-size: 1.65rem; line-height: 1.5; margin: 0 0 12px; }
-.meta-line { color: var(--muted); font-size: 0.88rem; display: flex; flex-wrap: wrap; gap: 6px 18px; }
-.meta-line .tag { background: var(--tag-bg); color: var(--tag-fg); border-radius: 4px; padding: 1px 8px; font-size: 0.8rem; }
-nav.toc { background: var(--note-bg); border: 1px solid var(--border); border-radius: 8px; padding: 14px 20px; margin: 0 0 32px; font-size: 0.9rem; }
-nav.toc strong { display: block; margin-bottom: 6px; }
-nav.toc ol { margin: 0; padding-left: 1.4em; columns: 2; column-gap: 32px; }
-nav.toc a { color: var(--accent); text-decoration: none; }
-nav.toc a:hover { text-decoration: underline; }
-h2 { font-size: 1.3rem; margin: 44px 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
-h3 { font-size: 1.08rem; margin: 30px 0 12px; }
-p { margin: 12px 0; }
-ul, ol { padding-left: 1.6em; margin: 12px 0; }
-li { margin: 6px 0; }
-a { color: var(--accent); }
-strong { font-weight: 700; }
-.table-wrap { overflow-x: auto; margin: 16px 0; border: 1px solid var(--border); border-radius: 8px; }
-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; line-height: 1.55; }
-th, td { padding: 7px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; white-space: nowrap; }
-td.wrap { white-space: normal; min-width: 180px; }
-thead th { background: var(--head-bg); font-weight: 600; position: sticky; top: 0; }
-tbody tr:nth-child(even) { background: var(--stripe); }
-tbody tr:last-child td { border-bottom: none; }
-td.num { text-align: right; font-variant-numeric: tabular-nums; }
-tr.hl td { background: var(--note-bg); }
-figure { margin: 22px 0; text-align: center; }
-figure img { max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 6px; }
-figcaption { color: var(--muted); font-size: 0.84rem; margin-top: 8px; line-height: 1.6; }
-.note { background: var(--note-bg); border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0; padding: 10px 14px; font-size: 0.9rem; color: var(--muted); margin: 14px 0; }
-.spec-list li { margin: 10px 0; }
-footer.page-foot { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; }
-@media print {
-  nav.toc { display: none; }
-  body { font-size: 12px; }
-  thead th { position: static; }
-  figure img { border: none; }
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>模型对比 · AI 工作台架构 · Skills123</title>
+  <meta name="description" content="2026-11 主流大模型横评：28 款模型的综合、编程、长程 Agent、前端与知识可靠性对比，Fable 5.2、Gemini 4 Neon、GPT-6.2、Qwen4 与 GLM-5.4 怎么选。">
+  <link rel="canonical" href="https://skills123.cc/workbench/model-comparisons/">
+  <meta property="og:title" content="模型对比 · AI 工作台架构 · Skills123">
+  <meta property="og:description" content="2026-11 主流大模型横评：28 款模型的综合、编程、长程 Agent、前端与知识可靠性对比，Fable 5.2、Gemini 4 Neon、GPT-6.2、Qwen4 与 GLM-5.4 怎么选。">
+  <meta property="og:type" content="article">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/package-navigation.css">
+  <link rel="stylesheet" href="/assets/css/workbench.css">
+  <style>
+    /* 模型对比报告页专用样式：只新增 mc- 前缀类，颜色一律取 site.css 的 token。 */
+    .mc-article { max-width: 980px; }
+    .mc-meta { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 4px 0 24px; color: var(--muted); font-size: 12px; }
+    .mc-meta .tag { padding: 3px 8px; border-radius: 4px; background: var(--blue-soft); color: var(--blue); font: 700 10px/1.7 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .04em; }
+    .mc-toc { margin: 0 0 32px; padding: 16px 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); font-size: 13px; }
+    .mc-toc strong { display: block; margin-bottom: 8px; }
+    .mc-toc ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 32px; }
+    .mc-toc a { color: var(--blue); }
+    .mc-article h2 { margin: 46px 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--line); font-size: 24px; }
+    .mc-article h3 { margin: 28px 0 12px; font-size: 17px; }
+    .mc-article p { margin: 12px 0; }
+    .mc-article ul, .mc-article ol { padding-left: 1.6em; margin: 12px 0; }
+    .mc-article li { margin: 7px 0; }
+    .mc-article a { color: var(--blue); text-decoration: underline; text-underline-offset: 2px; }
+    .mc-article code { padding: 1px 5px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); font: .92em ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .mc-table-wrap { overflow-x: auto; margin: 16px 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+    .mc-table-wrap table { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.6; }
+    .mc-table-wrap th, .mc-table-wrap td { padding: 8px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; white-space: nowrap; }
+    .mc-table-wrap td.mc-wrap { white-space: normal; min-width: 180px; }
+    .mc-table-wrap thead th { background: var(--blue-soft); color: var(--blue); font-weight: 700; }
+    .mc-table-wrap tbody tr:nth-child(even) { background: var(--paper); }
+    .mc-table-wrap tbody tr:last-child td { border-bottom: 0; }
+    .mc-table-wrap td.mc-num { text-align: right; font-variant-numeric: tabular-nums; }
+    .mc-table-wrap tr.mc-hl td { background: var(--blue-soft); }
+    .mc-article figure { margin: 24px 0; text-align: center; }
+    .mc-article figure img { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+    .mc-article figcaption { margin-top: 8px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .mc-note { margin: 14px 0; padding: 10px 14px; border-left: 3px solid var(--gold); border-radius: 0 var(--radius) var(--radius) 0; background: var(--surface); color: var(--muted); font-size: 13px; }
+    @media (max-width: 760px) {
+      .package-index-intro { grid-template-columns: 1fr; gap: 14px; }
+      .mc-toc ol { grid-template-columns: 1fr; }
+      .mc-article h2 { font-size: 20px; }
+    }
+  </style>
 </head>
 <body>
-<main>
+  <div class="package-index-shell">
+    <header class="site-header">
+      <a class="brand" href="/"><span class="mark">S</span>Skills123</a>
+      <nav class="nav" aria-label="主导航">
+        <a href="/">技能包</a>
+        <strong>工作台架构</strong>
+        <a href="/guides/shopify-handbook/">专题知识库</a>
+        <span>学习路径</span>
+        <span>关于</span>
+      </nav>
+    </header>
 
-<header class="page-head">
-  <h1>2026年11月主流大模型能力对比：Fable 5.2、Gemini 4 Neon、GPT-6.2、Qwen4 与 GLM-5.4 怎么选</h1>
-  <div class="meta-line">
-    <span class="tag">更新日期 2026.11.25</span>
-    <span class="tag">11/26 补全浏览器榜单与官网价目</span>
-    <span>原文：<a href="https://vibecoding.dreamfree.space/articles/model_comparisons/20261125/" target="_blank" rel="noopener">Coding Plan</a></span>
-    <span>本地存档生成于 2026-11-29</span>
+    <main>
+      <section class="package-index-intro">
+        <div>
+          <p class="eyebrow">MODEL LAYER · 模型层</p>
+          <h1>模型对比</h1>
+        </div>
+        <p>2026年11月主流大模型能力对比：Fable 5.2、Gemini 4 Neon、GPT-6.2、Qwen4 与 GLM-5.4 怎么选。数据来源 Artificial Analysis v5.0.2、LiveBench 2.0（11/06）、Arena WebDev（11/23）、AA-Omniscience v1.1，另附 KingBench 4 个人实测；仅据公开数据与官方文档整理，无主观打分。</p>
+      </section>
+
+      <p class="workbench-back"><a href="/workbench/#node-model-comparisons">← 返回架构图的模型对比节点</a></p>
+
+      <article class="mc-article">
+        <p class="mc-meta">
+          <span class="tag">原文更新 2026.11.25</span>
+          <span class="tag">11/26 补全浏览器榜单与官网价目</span>
+          <span>站内整理 2026-11-29</span>
+        </p>
+
+        <nav class="mc-toc" aria-label="文章目录">
+          <strong>目录</strong>
+          <ol>
+            <li><a href="#s-overview">一、格局总览：28 款主流模型四维速查表</a></li>
+            <li><a href="#s-flagship">二、旗舰对决与代际真相</a></li>
+            <li><a href="#s-coding">三、代码修复、长程 Agent 与前端成品</a></li>
+            <li><a href="#s-knowledge">四、知识可靠性与幻觉陷阱</a></li>
+            <li><a href="#s-domestic">五、国产阵营横评与海外主力速览</a></li>
+            <li><a href="#s-cost">六、成本与真实账单边界</a></li>
+            <li><a href="#s-pick">七、按任务选型与组合</a></li>
+            <li><a href="#s-summary">八、总结</a></li>
+          </ol>
+        </nav>
+
+        <p><strong>本期变化（2026-11-25，相较 2026-10-24）：</strong></p>
+        <ul>
+          <li><strong>海外三强换代，榜首分裂</strong>：<strong>Claude Fable 5.2</strong>（11/09）拿下 AA 综合与知识净分第一；<strong>Gemini 4 Neon</strong> 居 LiveBench 第一；<strong>GPT-6.2 Astra</strong>（11/17）居 LB Coding 第一，<strong>Sol</strong> 与 <strong>GPT-6.1 Terra</strong>（10/26）拉低日常开发成本。</li>
+          <li><strong>国产分化三条线</strong>：<strong>Qwen4-Max</strong>（11/16）居国产 LB 总分、长程与 WebDev 前十；<strong>Kimi K3.1 Pro</strong> 居国产 AA 与知识净分第一；<strong>DeepSeek 1017</strong> 稳居国产修代码与低价首位。</li>
+          <li><strong>GLM-5.4 开放套餐与多模态</strong>：11/23 发布并向 Coding Plan 全量开放，按量 API 与权重待安全评估；三项公开榜未收录，<a href="https://x.com/aicodeking/status/2124731584490111224" target="_blank" rel="noopener">KingBench 4</a> 排 <strong>第 7/19（33.2/60）</strong>，单列参考。</li>
+          <li><strong>国产权重落地</strong>：Kimi K3.1 Pro、MiniMax-M3.1-Flash 与正式版 <strong>Tencent Hy4</strong>（新增视觉）均已放出权重（非 MIT/Apache）；Qwen4-Max 仅云端 API。</li>
+          <li><strong>低价卷入 0.1–0.5 美元，知识幻觉成硬分水岭</strong>：Meta 新推 <strong>Muse Ember</strong>（11/09）拉低高频门槛，但多款低价代码模型无搜索知识净分趋零或为负。</li>
+          <li><strong>榜单改版与涨价节点</strong>：AA 升 v5.0.2、LB 升 11/06 加权版，不可跨期相减；Gemini 4 Carbon / Argon 优惠 <strong>11/30 到期</strong>，12/1 起翻倍。</li>
+        </ul>
+
+        <h2 id="s-restructure">11 月格局重构：没有通吃的冠军，先按任务分流</h2>
+        <p>11 月迎来下半年最密集换代，但各家优化重心彻底分化：<strong>Fable 5.2</strong> 擅长复杂知识与超长程 Agent，最高档任务费却是 Astra 的 6.6 倍且单步代码偏弱；<strong>Gemini 4 Neon</strong> 最全能但非前端榜首；<strong>DeepSeek 1017</strong> 修代码逼近海外主力，无搜索问答却容易胡编。再按“总榜第一一把切”必然多花钱或用错场景，下文按总表、综合/代际、编程、知识、厂商与成本拆解，文末给直接落地的组合。</p>
+
+        <h2 id="s-overview">一、格局总览：28 款主流模型四维速查表</h2>
+        <p>27 款按 <strong>AA v5.0.2</strong> 显示整数分降序排列（同分不判强弱），AA 未收录的 <strong>GLM-5.4</strong> 置末尾；4 款旧代见第二章代际表。“—”表示未收录，输入模态仅列已核实项。</p>
+
+        <div class="mc-table-wrap">
+        <table>
+        <thead>
+        <tr><th>模型</th><th>上下文（输出上限）</th><th>已核实输入</th><th class="mc-num">AA v5.0.2</th><th class="mc-num">LB 总分/Coding/长程</th><th class="mc-num">WebDev（名次）</th><th class="mc-num">知识净分</th></tr>
+        </thead>
+        <tbody>
+        <tr><td>Claude Fable 5.2</td><td>1M（128K）</td><td class="mc-wrap">文本、图像</td><td class="mc-num">65</td><td class="mc-num">84.9 / 79.2 / 82.9</td><td class="mc-num">1822（#1）</td><td class="mc-num">66.8</td></tr>
+        <tr><td>GPT-6.2 Astra</td><td>1,050,000（128K）</td><td class="mc-wrap">文本、图像</td><td class="mc-num">62</td><td class="mc-num">84.9 / 91.9 / 70.8</td><td class="mc-num">1761（#7）</td><td class="mc-num">50.0</td></tr>
+        <tr><td>Gemini 4 Neon</td><td>1,048,576 共享（默认 65K）</td><td class="mc-wrap">文本、图像、音频、视频、PDF</td><td class="mc-num">62</td><td class="mc-num">87.4 / 89.7 / 82.6</td><td class="mc-num">1765（#5）</td><td class="mc-num">54.8</td></tr>
+        <tr><td>Gemini 4 Carbon</td><td>1,048,576 共享（默认 65K）</td><td class="mc-wrap">文本、图像、音频、视频、PDF</td><td class="mc-num">60</td><td class="mc-num">83.3 / 91.0 / 71.8</td><td class="mc-num">1769（#4）</td><td class="mc-num">53.5</td></tr>
+        <tr><td>Claude Opus 5.5</td><td>1M（128K）</td><td class="mc-wrap">文本、图像</td><td class="mc-num">59</td><td class="mc-num">83.4 / 87.1 / 72.8</td><td class="mc-num">1820（#2）</td><td class="mc-num">48.1</td></tr>
+        <tr><td>GPT-6.2 Sol</td><td>1,050,000（128K）</td><td class="mc-wrap">文本、图像</td><td class="mc-num">57</td><td class="mc-num">80.3 / 83.7 / 63.6</td><td class="mc-num">1755（#8）</td><td class="mc-num">40.4</td></tr>
+        <tr><td>Claude Sonnet 5.5</td><td>1M（128K）</td><td class="mc-wrap">文本、图像</td><td class="mc-num">55</td><td class="mc-num">76.8 / 77.2 / 62.5</td><td class="mc-num">1773（#3）</td><td class="mc-num">30.5</td></tr>
+        <tr><td>Gemini 4 Hydrogen</td><td>1,048,576 共享（默认 65K）</td><td class="mc-wrap">文本、图像、音频、视频、PDF</td><td class="mc-num">54</td><td class="mc-num">77.0 / 78.5 / 61.8</td><td class="mc-num">1701（#14）</td><td class="mc-num">46.3</td></tr>
+        <tr><td>GPT-6.1 Terra</td><td>1,050,000（128K）</td><td class="mc-wrap">文本、图像</td><td class="mc-num">51</td><td class="mc-num">78.6 / 89.2 / 55.3</td><td class="mc-num">1686（#16）</td><td class="mc-num">29.6</td></tr>
+        <tr><td>Gemini 4 Argon</td><td>1,048,576 共享（默认 65K）</td><td class="mc-wrap">文本、图像、音频、视频、PDF</td><td class="mc-num">51</td><td class="mc-num">77.7 / 85.7 / 58.5</td><td class="mc-num">1682（#18）</td><td class="mc-num">—</td></tr>
+        <tr><td>Muse Wonder Full</td><td>1M（AA）</td><td class="mc-wrap">见官方说明</td><td class="mc-num">50</td><td class="mc-num">—</td><td class="mc-num">1724（#12）</td><td class="mc-num">30.6</td></tr>
+        <tr><td>Kimi K3.1 Pro</td><td>1,048,576</td><td class="mc-wrap">文本、图像</td><td class="mc-num">47</td><td class="mc-num">68.7 / 67.8 / 38.7</td><td class="mc-num">1683（#17）</td><td class="mc-num">29.9</td></tr>
+        <tr><td>Muse Wonder</td><td>1M（AA）</td><td class="mc-wrap">文本、图像、语音、视频（AA）</td><td class="mc-num">44</td><td class="mc-num">70.7 / 74.9 / 46.2</td><td class="mc-num">1646（#27）</td><td class="mc-num">25.1</td></tr>
+        <tr><td>Qwen4-Max</td><td>1,000,000（思考 262K）</td><td class="mc-wrap">文本、图像、视频</td><td class="mc-num">43</td><td class="mc-num">73.1 / 69.8 / 46.6</td><td class="mc-num">1752（#9）</td><td class="mc-num">27.7</td></tr>
+        <tr><td>Claude Haiku 5.5</td><td>1M（128K）</td><td class="mc-wrap">文本、图像</td><td class="mc-num">37</td><td class="mc-num">68.9 / 77.6 / 47.9</td><td class="mc-num">1595（#44）</td><td class="mc-num">12.3</td></tr>
+        <tr><td>Muse Ember</td><td>1M（512K）</td><td class="mc-wrap">文本、图像、音频、视频（官方）</td><td class="mc-num">36</td><td class="mc-num">—</td><td class="mc-num">1607（#42）</td><td class="mc-num">7.4</td></tr>
+        <tr><td>Grok 4.7</td><td>500,000</td><td class="mc-wrap">文本、图像</td><td class="mc-num">35</td><td class="mc-num">67.9 / 73.1 / 45.3</td><td class="mc-num">1639（#29）</td><td class="mc-num">31.2</td></tr>
+        <tr><td>Tencent Hy4</td><td>1,048,576</td><td class="mc-wrap">文本、图像、视频</td><td class="mc-num">35</td><td class="mc-num">—</td><td class="mc-num">1650（#26）</td><td class="mc-num">5.4</td></tr>
+        <tr><td>DeepSeek V4.1 Flash 1017</td><td>1M（384K）</td><td class="mc-wrap">文本、图像</td><td class="mc-num">32</td><td class="mc-num">70.3 / 80.4 / 38.8</td><td class="mc-num">1659（#22）</td><td class="mc-num">0.9</td></tr>
+        <tr><td>GLM-5.3</td><td>1M</td><td class="mc-wrap">文本</td><td class="mc-num">32</td><td class="mc-num">—</td><td class="mc-num">1623（#34）</td><td class="mc-num">6.0</td></tr>
+        <tr><td>MiMo-V2.6-Pro</td><td>1M（模型卡）</td><td class="mc-wrap">文本、图像、音频、视频（模型卡）</td><td class="mc-num">30</td><td class="mc-num">66.1 / 64.5 / 36.4</td><td class="mc-num">1622（#35）</td><td class="mc-num">-4.5</td></tr>
+        <tr><td>MiniMax-M3.1-Flash</td><td>最高 1M</td><td class="mc-wrap">文本、图像、视频</td><td class="mc-num">29</td><td class="mc-num">63.7 / 68.8 / 25.7</td><td class="mc-num">1582（#49）</td><td class="mc-num">—</td></tr>
+        <tr><td>Step 5 Preview</td><td>1M（托管输出 64K）</td><td class="mc-wrap">文本、图像、视频</td><td class="mc-num">29</td><td class="mc-num">54.9 / 67.6 / 19.4</td><td class="mc-num">1570（#53）</td><td class="mc-num">—</td></tr>
+        <tr><td>GPT-6 Luna</td><td>1,050,000（128K）</td><td class="mc-wrap">文本、图像</td><td class="mc-num">28</td><td class="mc-num">60.4 / 70.8 / 24.7</td><td class="mc-num">1579（#51）</td><td class="mc-num">-8.3</td></tr>
+        <tr><td>GLM-5.3-Flash</td><td>1M</td><td class="mc-wrap">文本、图像</td><td class="mc-num">28</td><td class="mc-num">60.7 / 70.9 / 20.7</td><td class="mc-num">1611（#40）</td><td class="mc-num">—</td></tr>
+        <tr><td>MiMo-V2.6-Flash</td><td>1M（模型卡）</td><td class="mc-wrap">文本、图像、音频、视频（模型卡）</td><td class="mc-num">27</td><td class="mc-num">—</td><td class="mc-num">1637（#30）</td><td class="mc-num">—</td></tr>
+        <tr><td>Qwen3.8 27B</td><td>256k（AA）</td><td class="mc-wrap">见官方说明</td><td class="mc-num">20</td><td class="mc-num">54.0 / 69.3 / 15.9</td><td class="mc-num">1590（#45）</td><td class="mc-num">-6.4</td></tr>
+        <tr class="mc-hl"><td>GLM-5.4（AA 暂未收录）</td><td>1M（128K）</td><td class="mc-wrap">文本、图像、视频、文件</td><td class="mc-num">—</td><td class="mc-num">—</td><td class="mc-num">—</td><td class="mc-num">—</td></tr>
+        </tbody>
+        </table>
+        </div>
+
+        <p class="mc-note">注：各榜思考档位（effort）不同，详见配图；Qwen3.8 27B 的 LB 精确加权值 54.05（网页显示 54.0），仅作小参数参照。</p>
+
+        <ul>
+          <li><strong>1M 分配不同</strong>：GPT-6.2 为 922K 输入+128K 输出；Gemini 4 共享 1M，默认同步输出 65K（开 long decode 可突破）。</li>
+          <li><strong>托管 ≠ 模型卡</strong>：Step 5 Preview 托管输出限 <strong>64K</strong>；Qwen4-Max 思考 262K/非思考 131K（AA 标 984k）；GLM-5.4 在 ZCode 约 966K 自动压缩属客户端策略。</li>
+          <li><strong>多模态以端点为准</strong>：Muse Ember、Hy4 官方含视频/音频，AA 页仅列图文；GLM-5.3 纯文本，5.3-Flash 含图，5.4 含图/视频/文件。</li>
+          <li><strong>权重、许可与 API 分开</strong>：Muse Wonder Full 仅限订阅、无公开 API；Kimi/MiniMax/Hy4/Step 为自定义或社区许可，MIT 代表为 DeepSeek 1017、MiMo-V2.6 RL。</li>
+          <li><strong>Fable 5.2 约束</strong>：自适应思考不可关、禁强制工具调用（报 400）、默认 30 天数据保留（未授权不适用 Legacy ZDR）；Mythos 5.2 仅面向验证机构。</li>
+        </ul>
+
+        <h2 id="s-flagship">二、旗舰对决与代际真相</h2>
+        <p>AA v5.0.2 等权测知识、编程、科学与推理（<a href="https://artificialanalysis.ai/methodology/intelligence-benchmarking" target="_blank" rel="noopener">方法</a>），<strong>Fable 5.2</strong>（65）领跑；偏工程设计的 <strong>LiveBench 2.0</strong> 由 <strong>Gemini 4 Neon</strong>（87.4）夺冠。三强分工明确：<strong>Fable 5.2</strong> 专攻复杂知识与超长程；<strong>Neon</strong> 最全能、原生全模态且任务费 6.44 美元；<strong>GPT-6.2 Astra</strong> 最偏纯代码工程（4.00 美元），长程偏弱。</p>
+
+        <figure>
+          <img src="assets/aa-intelligence.png" alt="AA Intelligence Index v5.0.2，2026年11月25日读取，27款有成绩候选模型按整数分降序">
+          <figcaption>图源：<a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener">AA 模型榜</a>（v5.0.2，11/25 重绘；GLM-5.4 未收录；斜纹示无公开 API）。</figcaption>
+        </figure>
+
+        <p><strong>不必死磕 <code>max</code></strong>：据 <a href="https://artificialanalysis.ai/models/comparisons" target="_blank" rel="noopener">AA 对比</a>，<strong>Fable 5.2</strong> 降到默认档 <code>high</code> 仍 62 分，费用从 26.54 降至 <strong>9.08 美元</strong>（-66%）；<strong>Astra</strong> 降到 <code>xhigh</code> 同为 62 分、费降至 <strong>2.52 美元</strong>，且 Terminal-Bench 4.1 与 FrontierCode-AA 2.0 反超 <code>max</code>。</p>
+
+        <p><strong>同版 LiveBench（11/06）代际实情</strong>：</p>
+
+        <div class="mc-table-wrap">
+        <table>
+        <thead>
+        <tr><th>代际对比（新 vs 旧）</th><th>Effort</th><th class="mc-num">总分</th><th class="mc-num">Coding</th><th class="mc-num">长程</th><th class="mc-num">Research</th><th class="mc-wrap">取舍</th></tr>
+        </thead>
+        <tbody>
+        <tr><td>Fable 5.2 vs 5.1</td><td>xhigh/max</td><td class="mc-num">+0.9</td><td class="mc-num">-10.5</td><td class="mc-num">+8.7</td><td class="mc-num">+6.0</td><td class="mc-wrap">倾斜长程与研究，单步代码降（effort 不同）</td></tr>
+        <tr><td>GPT-6.2 Astra vs 6</td><td>max/max</td><td class="mc-num">+0.6</td><td class="mc-num">+4.4</td><td class="mc-num">-3.9</td><td class="mc-num">+0.9</td><td class="mc-wrap">代码强、成功费 5.33→1.94 美元，长程略退</td></tr>
+        <tr><td>GPT-6.2 Sol vs 6.1</td><td>max/max</td><td class="mc-num">-0.9</td><td class="mc-num">+1.6</td><td class="mc-num">-1.1</td><td class="mc-num">+0.1</td><td class="mc-wrap">代码略升、折算费 0.83→0.52 美元</td></tr>
+        <tr><td>Kimi K3.1 Pro vs K3</td><td>max/max</td><td class="mc-num">+3.7</td><td class="mc-num">+14.7</td><td class="mc-num">+2.7</td><td class="mc-num">+2.3</td><td class="mc-wrap">升级最全面，编程短板大补</td></tr>
+        </tbody>
+        </table>
+        </div>
+
+        <p class="mc-note">来源：<a href="https://livebench.ai/" target="_blank" rel="noopener">LiveBench 2.0</a>（11/06）。Fable 5.1 切 5.2 前需测单步改代码；旧 Astra、Kimi K3 升级最稳。</p>
+
+        <h2 id="s-coding">三、代码修复、长程 Agent 与前端成品</h2>
+
+        <h3>修 Bug vs 跑长程</h3>
+        <figure>
+          <img src="assets/livebench-coding-agentic.png" alt="LiveBench 2.0 Coding 与 Long Agentic 分项对比，22款模型按 Long Agentic 降序" loading="lazy">
+          <figcaption>图源：<a href="https://livebench.ai/" target="_blank" rel="noopener">LiveBench 2.0</a>（11/06，11/26 核对重绘；6 款缺项）。</figcaption>
+        </figure>
+        <p><strong>长程 80+ 仅 Fable 5.2（82.9）和 Neon（82.6）</strong>，甩开 Opus 5.5 近 10 分；<strong>Terra</strong>、<strong>DeepSeek 1017</strong> 代码强但长程暴跌，适拆细+单测验收；<strong>国产最大差距在长程</strong>，最高 <strong>Qwen4-Max</strong>（46.6）仍略逊 Haiku 5.5（47.9）。其余亮点：<strong>Browser</strong> 看 Neon（95.6）、Terra（93.1）、Astra（93.0），低价档 Qwen4（80.7）/MiniMax（80.6）突出；<strong>Data Analysis</strong> Carbon（86.5）居首，Sonnet（59.5）/Haiku（53.1）偏弱；<strong>Reasoning</strong> Argon（95.1）第一，Qwen4（92.2）平 Opus 5.5。<a href="https://deepswe.datacurve.ai/" target="_blank" rel="noopener">DeepSWE</a> 停在 9/22，不搬运。</p>
+
+        <h3>KingBench 4：GLM-5.4 首批工程实测</h3>
+        <p><a href="https://x.com/aicodeking/status/2124731584490111224" target="_blank" rel="noopener">AICodeKing 11/23 的 KingBench 4 实测</a>中，<strong>GLM-5.4 Max（代号 <code>GLM X Preview</code>）得 33.2/60，排第 7/19</strong>，介于 Astra（33.6）与 Sol 6.1（33.0）之间。</p>
+        <figure>
+          <img src="assets/kingbench4-aicodeking.webp" alt="KingBench 4 个人早期工程实测：19款模型汇总成绩，含完整测试条件脚注" loading="lazy">
+          <figcaption>图源：<a href="https://x.com/aicodeking/status/2124731584490111224" target="_blank" rel="noopener">AICodeKing 原帖</a>（2026-11-23，strict-v2，6 任务满分 60，无赞助；图中 Qwen 4 Max 为 Preview）。</figcaption>
+        </figure>
+        <p>须连同脚注读：GLM-5.4 任务 01/02 用澄清提示词重跑，<strong>同提示词总分 31.8</strong>；01/02/03/05 由 Neon 评、04/06 自评，各模型条件未完全统一。第 7 名仅对应此图，不与 AA/LB 换算，但为 GLM 套餐用户提供了实测参考。</p>
+
+        <h3>前端网页开发：Claude 双雄领跑，Qwen4-Max 进前十</h3>
+        <figure>
+          <img src="assets/arena-webdev.png" alt="Arena WebDev Overall 27款候选模型得分与95%置信区间" loading="lazy">
+          <figcaption>图源：<a href="https://arena.ai/leaderboard/code/webdev" target="_blank" rel="noopener">Arena WebDev Overall</a>（11/23 全榜，11/26 展开 163 条人工排名重绘，不含 AutoEval；GLM-5.4 未上榜）。</figcaption>
+        </figure>
+        <p>按 95% 置信区间分三档（分数与区间见上图）：<strong>第一档</strong> Fable 5.2 与 Opus 5.5 区间重叠，Opus 5.5 单价减半、P50 费更低（8.99 vs 11.78 美元），纯前端性价比远胜；<strong>第二档</strong> Sonnet 5.5、Carbon、Neon、Astra、Sol 与 <strong>Qwen4-Max（#9）</strong> 共处 1737–1784 宽带，Qwen4-Max 已具海外主力级前端实力，但 P50 费 4.18 美元偏高；<strong>低价原型档</strong>看 Kimi Pro、DeepSeek 1017、Hy4 与 MiMo-V2.6-Flash（P50 仅 0.05 美元）。</p>
+
+        <h2 id="s-knowledge">四、知识可靠性与幻觉陷阱</h2>
+        <p><a href="https://artificialanalysis.ai/evaluations/omniscience" target="_blank" rel="noopener">AA-Omniscience v1.1</a>（3000 题）按<strong>答对加分、答错倒扣、弃答不扣</strong>计净分，负分即胡编多于答对。</p>
+        <figure>
+          <img src="assets/knowledge-reliability.png" alt="AA-Omniscience v1.1 知识准确率与知识净分对照，22款模型按知识净分降序" loading="lazy">
+          <figcaption>图源：<a href="https://artificialanalysis.ai/evaluations/omniscience" target="_blank" rel="noopener">AA-Omniscience v1.1</a>（11/25 复算一致；原站“幻觉率”分母为非正确回答，上图直出全题准确率与净分）。</figcaption>
+        </figure>
+        <ul>
+          <li><strong>懂得多 ≠ 不会就闭嘴</strong>：<strong>Fable 5.2</strong> 靠 79.1% 准确率第一；<strong>Gemini 4 Neon/Carbon/Hydrogen</strong> 准确率低于 Astra/Opus，但非正确题胡猜仅 8.5%–14.4%，净分大幅反超。</li>
+          <li><strong>Hydrogen vs Hy4 警示</strong>：两者答对率几乎相同（50.5% vs 50.0%），净分却为 <strong>46.3 vs 5.4</strong>——无搜索兜底时，后者人工核查成本会明显高出。</li>
+          <li><strong>低价代码模型严禁无搜索直出</strong>：<strong>DeepSeek 1017</strong>（0.9）、<strong>MiMo-Pro</strong>（-4.5）、<strong>Luna</strong>（-8.3）必须配检索/RAG；国产无搜索优先 <strong>Kimi Pro</strong>（29.9）和 <strong>Qwen4-Max</strong>（27.7）。</li>
+        </ul>
+
+        <h2 id="s-domestic">五、国产阵营横评与海外主力速览</h2>
+        <p>以下按同一任务质量、长程、知识可靠性与接入成本标准横评（分数见总表，API 实时价见第六章）：</p>
+        <ul>
+          <li><strong>Qwen4-Max（国产综合/长程/前端标杆）</strong>：<a href="https://www.alibabagroup.com/en-US/document-2060139246777270272" target="_blank" rel="noopener">11/16 发布</a>（2.4T/71B MoE，图/视频输入，思考输出 262K），在国产组五线领先，是最全面的国产云端主力。仅开放 API，且 AA 评测累计输出 127M tokens 偏多，高思考档需实测账单。入口：<a href="https://api.dreamfree.space/c/s/cpyqbailianc/20261125" target="_blank" rel="noopener">百炼 Coding Plan</a>、<a href="https://api.dreamfree.space/c/s/cpyqbailiant/20261125" target="_blank" rel="noopener">百炼 Token Plan</a>。</li>
+          <li><strong>Kimi K3.1 Pro（国产 AA 与知识第一）</strong>：<a href="https://huggingface.co/moonshotai/Kimi-K3.1-Pro" target="_blank" rel="noopener">96 片权重</a>落地（自定义许可），擅长复杂理解与带图文档；短板是标准版慢（35 tok/s），提速须切翻倍价 Highspeed。了解：<a href="https://vibecoding.dreamfree.space/platforms/kimi/" target="_blank" rel="noopener">Kimi Code 介绍</a>；入口：<a href="https://api.dreamfree.space/c/s/cpyqkimi/20261125" target="_blank" rel="noopener">Kimi / Kimi Code</a>。</li>
+          <li><strong>DeepSeek 1017（国产修代码首选）</strong>：MIT 开源、170 tok/s，<a href="https://api-docs.deepseek.com/quick_start/pricing/" target="_blank" rel="noopener">11/18 起</a>搜索抓取免调用费叠加非高峰半价，修 Bug/补单测极强；避开长程与无搜索问答。了解：<a href="https://vibecoding.dreamfree.space/platforms/deepseek-official/" target="_blank" rel="noopener">DeepSeek API 介绍</a>；入口：<a href="https://api.dreamfree.space/c/s/cpyqdeepseek/20261125" target="_blank" rel="noopener">DeepSeek 按量入口</a>。</li>
+          <li><strong>GLM-5.4 / 5.3（套餐先测多模态，按量等开放）</strong>：11/23 发布的 <a href="https://z.ai/blog/glm-5.4" target="_blank" rel="noopener">GLM-5.4</a> 补齐图/视频/文件输入，国内 Coding Plan 与 <a href="https://docs.z.ai/devpack/latest-model" target="_blank" rel="noopener">Z.ai 国际套餐</a>已可用（<a href="https://zcode.z.ai/en/docs/qa" target="_blank" rel="noopener">FAQ</a> 注明有周限额用户使用 5.4 的可用额度为 5.3 的 1.5 倍，旧 V1 不参与）；按量 API 与权重待评估，公开榜未收录（KingBench 见第三章）。5.3 仅作存量过渡。了解：<a href="https://vibecoding.dreamfree.space/platforms/zhipu/" target="_blank" rel="noopener">GLM Coding Plan 介绍</a>；入口：<a href="https://api.dreamfree.space/c/s/cpyqzhipu/20261125" target="_blank" rel="noopener">GLM 国内</a>、<a href="https://api.dreamfree.space/c/s/cpyqzai/20261125" target="_blank" rel="noopener">智谱国际版</a>。</li>
+          <li><strong>Tencent Hy4 正式版（开源 AA 第二）</strong>：<a href="https://github.com/Tencent-Hunyuan/Hy4" target="_blank" rel="noopener">770B/49B 权重</a>（Tencent Hy License）新增视觉、97 tok/s，但缺 LB 且知识净分 5.4，事实类需配搜索。入口：<a href="https://api.dreamfree.space/c/s/cpyqtengxun/20261125" target="_blank" rel="noopener">腾讯云入口</a>。</li>
+          <li><strong>低价国产三选</strong>：<strong>MiMo-V2.6</strong>（MIT 全模态）极便宜但极慢（AA 估算 48.8/60.9 分钟），仅适离线批处理（入口：<a href="https://api.dreamfree.space/c/s/cpyqmimo/20261125" target="_blank" rel="noopener">小米 MiMo</a>）；<strong>MiniMax-M3.1-Flash</strong>（48 片社区许可权重）131 tok/s 且 Browser 80.6，适合轻量浏览器自动化（了解：<a href="https://vibecoding.dreamfree.space/platforms/minimax/" target="_blank" rel="noopener">MiniMax M Plan 介绍</a>；入口：<a href="https://api.dreamfree.space/c/s/cpyqminimax/20261125" target="_blank" rel="noopener">MiniMax 套餐</a>）；<strong>Step 5 Preview</strong> 托管限 64K、长程弱，仅留存量短任务（入口：<a href="https://api.dreamfree.space/c/s/cpyqstepfun/20261125" target="_blank" rel="noopener">阶跃星辰</a>）。</li>
+          <li><strong>海外日常与高频主力</strong>：<strong>GPT-6.2 Sol</strong>（任务费 1.01 美元）为日常默认基准，<strong>Terra</strong>（限 API/Work/Codex）专打明确代码与屏幕操作（了解：<a href="https://vibecoding.dreamfree.space/platforms/codex/" target="_blank" rel="noopener">Codex 介绍</a>；入口：<a href="https://api.dreamfree.space/c/s/cpyqchatgpt/20261125" target="_blank" rel="noopener">ChatGPT / Codex</a>）。<strong>Carbon</strong> 11/30 前优惠性价比极高，<strong>Hydrogen</strong>（含免费层）为低预算高可靠文档黑马。<strong>Opus 5.5</strong> 是前端/修代码半价旗舰，<strong>Haiku 5.5</strong> 100K 内极省且长程压国产（了解：<a href="https://vibecoding.dreamfree.space/platforms/claude/" target="_blank" rel="noopener">Claude Code 介绍</a>；入口：<a href="https://api.dreamfree.space/c/s/cpyqclaudeup/20261125" target="_blank" rel="noopener">Claude 订阅</a>）。<strong>Muse Ember</strong>（AA 估算仅 3.4 分钟、0.14 美元）是高频极速黑马；<strong>Muse Wonder</strong> 与 <strong>Grok 4.7</strong> 偏贵。</li>
+        </ul>
+
+        <h2 id="s-cost">六、成本与真实账单边界</h2>
+        <p>单价低不等于账单低，思考啰嗦会成倍放大 token。同快照 AA 任务费对比：<strong>Fable max / Astra max ≈ 6.64 倍</strong>（26.54 vs 4.00 美元），<strong>Sol max ≈ Astra 的 25.3%</strong>（1.01 美元），<strong>DeepSeek 1017 ≈ Sol 的 59.4%</strong>（0.60 美元）。</p>
+        <figure>
+          <img src="assets/aa-cost-quality.png" alt="AA v5.0.2 加权任务费用（对数轴）与综合分并列对比，26款有费用模型按费用升序" loading="lazy">
+          <figcaption>图源：<a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener">AA 模型榜</a>（v5.0.2，11/25 重绘；左轴对数刻度；Wonder Full 与 GLM-5.4 缺费）。</figcaption>
+        </figure>
+
+        <p>官网实时 API 价目（<strong>输入 / 缓存命中 / 输出</strong>，每百万 tokens，原币种不折算，11/25–26 核对）：</p>
+
+        <div class="mc-table-wrap">
+        <table>
+        <thead>
+        <tr><th>模型</th><th class="mc-wrap">实时价（输入/缓存/输出）</th><th class="mc-wrap">关键门槛与生效条件</th><th>来源</th></tr>
+        </thead>
+        <tbody>
+        <tr><td>Claude Fable / Opus / Sonnet</td><td class="mc-wrap">8/0.20/40、4/—/20、2/—/10 美元</td><td class="mc-wrap">Fable Batch 半价、Fast 16/80、缓存写 10/16</td><td>Anthropic</td></tr>
+        <tr><td>GPT-6.2 Astra / Sol / 6.1 Terra</td><td class="mc-wrap">8/0.40/40、2/0.10/10、1/0.05/5 美元</td><td class="mc-wrap">&gt;272K 整请求输入缓存 ×2、输出 ×1.5；Batch 半价</td><td>OpenAI</td></tr>
+        <tr><td>Gemini 4 Neon / Hydrogen</td><td class="mc-wrap">3/0.15/15、1.50/0.075/7.50 美元</td><td class="mc-wrap">Neon 无免费层；Hydrogen 有免费层、Batch 半价</td><td>Google</td></tr>
+        <tr><td>Gemini 4 Carbon / Argon</td><td class="mc-wrap">2/0.10/10 美元（至 11/30）</td><td class="mc-wrap">12/1 起翻倍至 4/0.20/20（AA 按 4/20 计）</td><td>Google</td></tr>
+        <tr><td>Kimi K3.1 Pro</td><td class="mc-wrap">2/0.20/10 美元</td><td class="mc-wrap">Highspeed 翻倍至 4/0.20/20</td><td>Kimi</td></tr>
+        <tr><td>Qwen4-Max</td><td class="mc-wrap">1.413/—/4.24 美元（香港）</td><td class="mc-wrap">0–1M 统一价；Virginia 1.50/4.50</td><td>Model Studio</td></tr>
+        <tr><td>Grok 4.7</td><td class="mc-wrap">2/0.50/6 美元（&lt;200K）</td><td class="mc-wrap">≥200K 整请求翻倍至 4/1/12 美元</td><td>xAI</td></tr>
+        <tr><td>DeepSeek 1017</td><td class="mc-wrap">0.30/0.006/1.20 美元</td><td class="mc-wrap">非高峰半价 0.15/0.003/0.60；搜索免调用费</td><td>DeepSeek</td></tr>
+        <tr><td>Claude Haiku 5.5</td><td class="mc-wrap">0.10/0.01/0.50 美元（≤100K）</td><td class="mc-wrap">&gt;100K 暴涨 5 倍至 0.50/0.05/2.50</td><td>Anthropic</td></tr>
+        <tr><td>Muse Ember / GPT-6 Luna</td><td class="mc-wrap">0.10/0.004/0.50、0.10/0.01/0.50</td><td class="mc-wrap">高频极低价档</td><td>Meta / OpenAI</td></tr>
+        <tr><td>MiMo Pro/Flash / MiniMax / Step</td><td class="mc-wrap">3/0.025/6、1/0.02/2 元；0.15/0.015/0.60 美元；7/0.70/20 元</td><td class="mc-wrap">MiMo 按量与套餐不通用；MiniMax 强制思考；Step 输出限 64K，老用户缓存命中 0.35 元</td><td>MiMo / MiniMax / Step</td></tr>
+        </tbody>
+        </table>
+        </div>
+
+        <p class="mc-note">注：AA、Arena、LiveBench 费用分母独立不可互除；包月套餐额度无法由单价反推，重度用户建议实测月账单。</p>
+
+        <h2 id="s-pick">七、按任务选型与组合</h2>
+        <div class="mc-table-wrap">
+        <table>
+        <thead>
+        <tr><th>场景</th><th class="mc-wrap">优先候选</th><th class="mc-wrap">关键取舍</th></tr>
+        </thead>
+        <tbody>
+        <tr><td>长程 / 深度研究</td><td class="mc-wrap">Neon、Fable 5.2（high）、Astra（xhigh）、Opus 5.5</td><td class="mc-wrap">长程看 Neon/Fable，重构看 Astra；记耗时与人工接管</td></tr>
+        <tr><td>日常修 Bug / 单测</td><td class="mc-wrap">Sol、Terra、DeepSeek 1017、Carbon（11/30 前）</td><td class="mc-wrap">Sol 最均衡；拆细+有单测时 Terra、DeepSeek 极省</td></tr>
+        <tr><td>前端 / Vibe Coding</td><td class="mc-wrap">Opus 5.5、Fable 5.2、Carbon/Neon、Sol、Qwen4-Max</td><td class="mc-wrap">顶级观感优先 Opus（半价）；平价档比 Sol 与 Qwen4</td></tr>
+        <tr><td>高可靠知识 / 文档</td><td class="mc-wrap">Fable 5.2、Gemini 4 全系；国产 Kimi Pro、Qwen4</td><td class="mc-wrap">看弃答校准；无搜索禁直出 DeepSeek/Hy4/MiMo/Luna</td></tr>
+        <tr><td>浏览器与多模态</td><td class="mc-wrap">浏览器：Neon/Terra/Astra/MiniMax；音视频：Gemini 4/Ember（图视频加 Qwen4/GLM-5.4）</td><td class="mc-wrap">核对端点模态；GLM-5.3 纯文本不接截图</td></tr>
+        <tr><td>高频 API / 批处理</td><td class="mc-wrap">Ember、Haiku（≤100K）、DeepSeek、MiMo、MiniMax</td><td class="mc-wrap">Ember 最快；Haiku 控 100K；MiMo 仅离线；算含返工费</td></tr>
+        </tbody>
+        </table>
+        </div>
+
+        <p><strong>三套落地组合：</strong></p>
+        <ol>
+          <li><strong>效率优先</strong>：日常 <strong>Sol</strong>（月底前 Carbon），长程/审核切 <strong>Neon</strong> 或 <strong>Fable <code>high</code></strong>，前端 <strong>Opus 5.5</strong>，高频 <strong>Ember / Haiku（≤100K）</strong>。</li>
+          <li><strong>成本优先</strong>：可验收代码 <strong>DeepSeek 1017 / Terra</strong>，前端与多模态 <strong>Qwen4-Max</strong>，遇硬骨头升 <strong>Neon / Astra <code>xhigh</code></strong>。</li>
+          <li><strong>纯国产直连</strong>：综合/前端 <strong>Qwen4-Max</strong>，文档知识 <strong>Kimi Pro</strong>，高频修代码 <strong>DeepSeek 1017</strong>；GLM 套餐用户实测 <strong>GLM-5.4</strong>。</li>
+        </ol>
+
+        <h2 id="s-summary">八、总结</h2>
+        <ol>
+          <li><strong>旗舰按专长买单</strong>：<strong>Gemini 4 Neon</strong> 是综合胜面最大的全能旗舰，<strong>GPT-6.2 Sol</strong> 是最稳日常主力；<strong>Fable 5.2</strong> 与 <strong>Astra</strong> 日常用 <code>high</code>/<code>xhigh</code> 即可。</li>
+          <li><strong>国产三足分工</strong>：Qwen4 守综合/前端、Kimi Pro 守 AA/知识、DeepSeek 1017 守修代码，但长程与海外第一梯队仍有硬差距；GLM-5.4 全市场排位待 API 与独立榜落地。</li>
+          <li><strong>两件实操</strong>：用 3–5 个真实任务同测“首次通过率+返工+账单”；<strong>11/30 优惠到期前</strong>评估 Carbon/Argon 切换，排查 Haiku（100K）与 GPT-6.2（272K）长输入加价。</li>
+        </ol>
+      </article>
+
+      <p class="workbench-source">数据与图源来自原文：<a href="https://vibecoding.dreamfree.space/articles/model_comparisons/20261125/" target="_blank" rel="noopener">Coding Plan《2026年11月主流大模型能力对比》</a>（2026-11-25），版权归原文所有；本页为站内整理存档，图表在本地 assets/ 目录。</p>
+    </main>
+
+    <footer class="site-footer">Skills123 · 以技能包组织可连续使用的 AI 工作技能</footer>
   </div>
-</header>
-
-<nav class="toc">
-  <strong>目录</strong>
-  <ol>
-    <li><a href="#s-overview">一、格局总览：28 款主流模型四维速查表</a></li>
-    <li><a href="#s-flagship">二、旗舰对决与代际真相</a></li>
-    <li><a href="#s-coding">三、代码修复、长程 Agent 与前端成品</a></li>
-    <li><a href="#s-knowledge">四、知识可靠性与幻觉陷阱</a></li>
-    <li><a href="#s-domestic">五、国产阵营横评与海外主力速览</a></li>
-    <li><a href="#s-cost">六、成本与真实账单边界</a></li>
-    <li><a href="#s-pick">七、按任务选型与组合</a></li>
-    <li><a href="#s-summary">八、总结</a></li>
-  </ol>
-</nav>
-
-<p><strong>更新日期 2026.11.25（11/26 补全浏览器榜单与官网价目）。</strong> 数据来源：<a href="https://vibecoding.dreamfree.space/" target="_blank" rel="noopener">Coding Plan</a>，主评测取自 <a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener">Artificial Analysis</a>（v5.0.2）、<a href="https://livebench.ai/" target="_blank" rel="noopener">LiveBench 2.0</a>（11/06）、<a href="https://arena.ai/leaderboard/code/webdev" target="_blank" rel="noopener">Arena WebDev</a>（11/23）及 <a href="https://artificialanalysis.ai/evaluations/omniscience" target="_blank" rel="noopener">AA-Omniscience v1.1</a>；另附 <a href="https://x.com/aicodeking/status/2124731584490111224" target="_blank" rel="noopener">KingBench 4 个人实测</a>（11/23）。本文仅据公开数据与官方文档整理，无主观打分。</p>
-
-<p><strong>本期变化（2026-11-25，相较 2026-10-24）：</strong></p>
-<ul>
-  <li><strong>海外三强换代，榜首分裂</strong>：<strong>Claude Fable 5.2</strong>（11/09）拿下 AA 综合与知识净分第一；<strong>Gemini 4 Neon</strong> 居 LiveBench 第一；<strong>GPT-6.2 Astra</strong>（11/17）居 LB Coding 第一，<strong>Sol</strong> 与 <strong>GPT-6.1 Terra</strong>（10/26）拉低日常开发成本。</li>
-  <li><strong>国产分化三条线</strong>：<strong>Qwen4-Max</strong>（11/16）居国产 LB 总分、长程与 WebDev 前十；<strong>Kimi K3.1 Pro</strong> 居国产 AA 与知识净分第一；<strong>DeepSeek 1017</strong> 稳居国产修代码与低价首位。</li>
-  <li><strong>GLM-5.4 开放套餐与多模态</strong>：11/23 发布并向 Coding Plan 全量开放，按量 API 与权重待安全评估；三项公开榜未收录，<a href="https://x.com/aicodeking/status/2124731584490111224" target="_blank" rel="noopener">KingBench 4</a> 排 <strong>第 7/19（33.2/60）</strong>，单列参考。</li>
-  <li><strong>国产权重落地</strong>：Kimi K3.1 Pro、MiniMax-M3.1-Flash 与正式版 <strong>Tencent Hy4</strong>（新增视觉）均已放出权重（非 MIT/Apache）；Qwen4-Max 仅云端 API。</li>
-  <li><strong>低价卷入 0.1–0.5 美元，知识幻觉成硬分水岭</strong>：Meta 新推 <strong>Muse Ember</strong>（11/09）拉低高频门槛，但多款低价代码模型无搜索知识净分趋零或为负。</li>
-  <li><strong>榜单改版与涨价节点</strong>：AA 升 v5.0.2、LB 升 11/06 加权版，不可跨期相减；Gemini 4 Carbon / Argon 优惠 <strong>11/30 到期</strong>，12/1 起翻倍。</li>
-</ul>
-
-<h2 id="s-restructure">11 月格局重构：没有通吃的冠军，先按任务分流</h2>
-<p>11 月迎来下半年最密集换代，但各家优化重心彻底分化：<strong>Fable 5.2</strong> 擅长复杂知识与超长程 Agent，最高档任务费却是 Astra 的 6.6 倍且单步代码偏弱；<strong>Gemini 4 Neon</strong> 最全能但非前端榜首；<strong>DeepSeek 1017</strong> 修代码逼近海外主力，无搜索问答却容易胡编。再按“总榜第一一把切”必然多花钱或用错场景，下文按总表、综合/代际、编程、知识、厂商与成本拆解，文末给直接落地的组合。</p>
-
-<h2 id="s-overview">一、格局总览：28 款主流模型四维速查表</h2>
-<p>27 款按 <strong>AA v5.0.2</strong> 显示整数分降序排列（同分不判强弱），AA 未收录的 <strong>GLM-5.4</strong> 置末尾；4 款旧代见第二章代际表。“—”表示未收录，输入模态仅列已核实项。</p>
-
-<div class="table-wrap">
-<table>
-<thead>
-<tr><th>模型</th><th>上下文（输出上限）</th><th>已核实输入</th><th class="num">AA v5.0.2</th><th class="num">LB 总分/Coding/长程</th><th class="num">WebDev（名次）</th><th class="num">知识净分</th></tr>
-</thead>
-<tbody>
-<tr><td>Claude Fable 5.2</td><td>1M（128K）</td><td class="wrap">文本、图像</td><td class="num">65</td><td class="num">84.9 / 79.2 / 82.9</td><td class="num">1822（#1）</td><td class="num">66.8</td></tr>
-<tr><td>GPT-6.2 Astra</td><td>1,050,000（128K）</td><td class="wrap">文本、图像</td><td class="num">62</td><td class="num">84.9 / 91.9 / 70.8</td><td class="num">1761（#7）</td><td class="num">50.0</td></tr>
-<tr><td>Gemini 4 Neon</td><td>1,048,576 共享（默认 65K）</td><td class="wrap">文本、图像、音频、视频、PDF</td><td class="num">62</td><td class="num">87.4 / 89.7 / 82.6</td><td class="num">1765（#5）</td><td class="num">54.8</td></tr>
-<tr><td>Gemini 4 Carbon</td><td>1,048,576 共享（默认 65K）</td><td class="wrap">文本、图像、音频、视频、PDF</td><td class="num">60</td><td class="num">83.3 / 91.0 / 71.8</td><td class="num">1769（#4）</td><td class="num">53.5</td></tr>
-<tr><td>Claude Opus 5.5</td><td>1M（128K）</td><td class="wrap">文本、图像</td><td class="num">59</td><td class="num">83.4 / 87.1 / 72.8</td><td class="num">1820（#2）</td><td class="num">48.1</td></tr>
-<tr><td>GPT-6.2 Sol</td><td>1,050,000（128K）</td><td class="wrap">文本、图像</td><td class="num">57</td><td class="num">80.3 / 83.7 / 63.6</td><td class="num">1755（#8）</td><td class="num">40.4</td></tr>
-<tr><td>Claude Sonnet 5.5</td><td>1M（128K）</td><td class="wrap">文本、图像</td><td class="num">55</td><td class="num">76.8 / 77.2 / 62.5</td><td class="num">1773（#3）</td><td class="num">30.5</td></tr>
-<tr><td>Gemini 4 Hydrogen</td><td>1,048,576 共享（默认 65K）</td><td class="wrap">文本、图像、音频、视频、PDF</td><td class="num">54</td><td class="num">77.0 / 78.5 / 61.8</td><td class="num">1701（#14）</td><td class="num">46.3</td></tr>
-<tr><td>GPT-6.1 Terra</td><td>1,050,000（128K）</td><td class="wrap">文本、图像</td><td class="num">51</td><td class="num">78.6 / 89.2 / 55.3</td><td class="num">1686（#16）</td><td class="num">29.6</td></tr>
-<tr><td>Gemini 4 Argon</td><td>1,048,576 共享（默认 65K）</td><td class="wrap">文本、图像、音频、视频、PDF</td><td class="num">51</td><td class="num">77.7 / 85.7 / 58.5</td><td class="num">1682（#18）</td><td class="num">—</td></tr>
-<tr><td>Muse Wonder Full</td><td>1M（AA）</td><td class="wrap">见官方说明</td><td class="num">50</td><td class="num">—</td><td class="num">1724（#12）</td><td class="num">30.6</td></tr>
-<tr><td>Kimi K3.1 Pro</td><td>1,048,576</td><td class="wrap">文本、图像</td><td class="num">47</td><td class="num">68.7 / 67.8 / 38.7</td><td class="num">1683（#17）</td><td class="num">29.9</td></tr>
-<tr><td>Muse Wonder</td><td>1M（AA）</td><td class="wrap">文本、图像、语音、视频（AA）</td><td class="num">44</td><td class="num">70.7 / 74.9 / 46.2</td><td class="num">1646（#27）</td><td class="num">25.1</td></tr>
-<tr><td>Qwen4-Max</td><td>1,000,000（思考 262K）</td><td class="wrap">文本、图像、视频</td><td class="num">43</td><td class="num">73.1 / 69.8 / 46.6</td><td class="num">1752（#9）</td><td class="num">27.7</td></tr>
-<tr><td>Claude Haiku 5.5</td><td>1M（128K）</td><td class="wrap">文本、图像</td><td class="num">37</td><td class="num">68.9 / 77.6 / 47.9</td><td class="num">1595（#44）</td><td class="num">12.3</td></tr>
-<tr><td>Muse Ember</td><td>1M（512K）</td><td class="wrap">文本、图像、音频、视频（官方）</td><td class="num">36</td><td class="num">—</td><td class="num">1607（#42）</td><td class="num">7.4</td></tr>
-<tr><td>Grok 4.7</td><td>500,000</td><td class="wrap">文本、图像</td><td class="num">35</td><td class="num">67.9 / 73.1 / 45.3</td><td class="num">1639（#29）</td><td class="num">31.2</td></tr>
-<tr><td>Tencent Hy4</td><td>1,048,576</td><td class="wrap">文本、图像、视频</td><td class="num">35</td><td class="num">—</td><td class="num">1650（#26）</td><td class="num">5.4</td></tr>
-<tr><td>DeepSeek V4.1 Flash 1017</td><td>1M（384K）</td><td class="wrap">文本、图像</td><td class="num">32</td><td class="num">70.3 / 80.4 / 38.8</td><td class="num">1659（#22）</td><td class="num">0.9</td></tr>
-<tr><td>GLM-5.3</td><td>1M</td><td class="wrap">文本</td><td class="num">32</td><td class="num">—</td><td class="num">1623（#34）</td><td class="num">6.0</td></tr>
-<tr><td>MiMo-V2.6-Pro</td><td>1M（模型卡）</td><td class="wrap">文本、图像、音频、视频（模型卡）</td><td class="num">30</td><td class="num">66.1 / 64.5 / 36.4</td><td class="num">1622（#35）</td><td class="num">-4.5</td></tr>
-<tr><td>MiniMax-M3.1-Flash</td><td>最高 1M</td><td class="wrap">文本、图像、视频</td><td class="num">29</td><td class="num">63.7 / 68.8 / 25.7</td><td class="num">1582（#49）</td><td class="num">—</td></tr>
-<tr><td>Step 5 Preview</td><td>1M（托管输出 64K）</td><td class="wrap">文本、图像、视频</td><td class="num">29</td><td class="num">54.9 / 67.6 / 19.4</td><td class="num">1570（#53）</td><td class="num">—</td></tr>
-<tr><td>GPT-6 Luna</td><td>1,050,000（128K）</td><td class="wrap">文本、图像</td><td class="num">28</td><td class="num">60.4 / 70.8 / 24.7</td><td class="num">1579（#51）</td><td class="num">-8.3</td></tr>
-<tr><td>GLM-5.3-Flash</td><td>1M</td><td class="wrap">文本、图像</td><td class="num">28</td><td class="num">60.7 / 70.9 / 20.7</td><td class="num">1611（#40）</td><td class="num">—</td></tr>
-<tr><td>MiMo-V2.6-Flash</td><td>1M（模型卡）</td><td class="wrap">文本、图像、音频、视频（模型卡）</td><td class="num">27</td><td class="num">—</td><td class="num">1637（#30）</td><td class="num">—</td></tr>
-<tr><td>Qwen3.8 27B</td><td>256k（AA）</td><td class="wrap">见官方说明</td><td class="num">20</td><td class="num">54.0 / 69.3 / 15.9</td><td class="num">1590（#45）</td><td class="num">-6.4</td></tr>
-<tr class="hl"><td>GLM-5.4（AA 暂未收录）</td><td>1M（128K）</td><td class="wrap">文本、图像、视频、文件</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
-</tbody>
-</table>
-</div>
-
-<p class="note">注：各榜思考档位（effort）不同，详见配图；Qwen3.8 27B 的 LB 精确加权值 54.05（网页显示 54.0），仅作小参数参照。</p>
-
-<ul class="spec-list">
-  <li><strong>1M 分配不同</strong>：GPT-6.2 为 922K 输入+128K 输出；Gemini 4 共享 1M，默认同步输出 65K（开 long decode 可突破）。</li>
-  <li><strong>托管 ≠ 模型卡</strong>：Step 5 Preview 托管输出限 <strong>64K</strong>；Qwen4-Max 思考 262K/非思考 131K（AA 标 984k）；GLM-5.4 在 ZCode 约 966K 自动压缩属客户端策略。</li>
-  <li><strong>多模态以端点为准</strong>：Muse Ember、Hy4 官方含视频/音频，AA 页仅列图文；GLM-5.3 纯文本，5.3-Flash 含图，5.4 含图/视频/文件。</li>
-  <li><strong>权重、许可与 API 分开</strong>：Muse Wonder Full 仅限订阅、无公开 API；Kimi/MiniMax/Hy4/Step 为自定义或社区许可，MIT 代表为 DeepSeek 1017、MiMo-V2.6 RL。</li>
-  <li><strong>Fable 5.2 约束</strong>：自适应思考不可关、禁强制工具调用（报 400）、默认 30 天数据保留（未授权不适用 Legacy ZDR）；Mythos 5.2 仅面向验证机构。</li>
-</ul>
-
-<h2 id="s-flagship">二、旗舰对决与代际真相</h2>
-<p>AA v5.0.2 等权测知识、编程、科学与推理（<a href="https://artificialanalysis.ai/methodology/intelligence-benchmarking" target="_blank" rel="noopener">方法</a>），<strong>Fable 5.2</strong>（65）领跑；偏工程设计的 <strong>LiveBench 2.0</strong> 由 <strong>Gemini 4 Neon</strong>（87.4）夺冠。三强分工明确：<strong>Fable 5.2</strong> 专攻复杂知识与超长程；<strong>Neon</strong> 最全能、原生全模态且任务费 6.44 美元；<strong>GPT-6.2 Astra</strong> 最偏纯代码工程（4.00 美元），长程偏弱。</p>
-
-<figure>
-  <img src="assets/aa-intelligence.png" alt="AA Intelligence Index v5.0.2，2026年11月25日读取，27款有成绩候选模型按整数分降序">
-  <figcaption>图源：<a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener">AA 模型榜</a>（v5.0.2，11/25 重绘；GLM-5.4 未收录；斜纹示无公开 API）。</figcaption>
-</figure>
-
-<p><strong>不必死磕 <code>max</code></strong>：据 <a href="https://artificialanalysis.ai/models/comparisons" target="_blank" rel="noopener">AA 对比</a>，<strong>Fable 5.2</strong> 降到默认档 <code>high</code> 仍 62 分，费用从 26.54 降至 <strong>9.08 美元</strong>（-66%）；<strong>Astra</strong> 降到 <code>xhigh</code> 同为 62 分、费降至 <strong>2.52 美元</strong>，且 Terminal-Bench 4.1 与 FrontierCode-AA 2.0 反超 <code>max</code>。</p>
-
-<p><strong>同版 LiveBench（11/06）代际实情</strong>：</p>
-
-<div class="table-wrap">
-<table>
-<thead>
-<tr><th>代际对比（新 vs 旧）</th><th>Effort</th><th class="num">总分</th><th class="num">Coding</th><th class="num">长程</th><th class="num">Research</th><th class="wrap">取舍</th></tr>
-</thead>
-<tbody>
-<tr><td>Fable 5.2 vs 5.1</td><td>xhigh/max</td><td class="num">+0.9</td><td class="num">-10.5</td><td class="num">+8.7</td><td class="num">+6.0</td><td class="wrap">倾斜长程与研究，单步代码降（effort 不同）</td></tr>
-<tr><td>GPT-6.2 Astra vs 6</td><td>max/max</td><td class="num">+0.6</td><td class="num">+4.4</td><td class="num">-3.9</td><td class="num">+0.9</td><td class="wrap">代码强、成功费 5.33→1.94 美元，长程略退</td></tr>
-<tr><td>GPT-6.2 Sol vs 6.1</td><td>max/max</td><td class="num">-0.9</td><td class="num">+1.6</td><td class="num">-1.1</td><td class="num">+0.1</td><td class="wrap">代码略升、折算费 0.83→0.52 美元</td></tr>
-<tr><td>Kimi K3.1 Pro vs K3</td><td>max/max</td><td class="num">+3.7</td><td class="num">+14.7</td><td class="num">+2.7</td><td class="num">+2.3</td><td class="wrap">升级最全面，编程短板大补</td></tr>
-</tbody>
-</table>
-</div>
-
-<p class="note">来源：<a href="https://livebench.ai/" target="_blank" rel="noopener">LiveBench 2.0</a>（11/06）。Fable 5.1 切 5.2 前需测单步改代码；旧 Astra、Kimi K3 升级最稳。</p>
-
-<h2 id="s-coding">三、代码修复、长程 Agent 与前端成品</h2>
-
-<h3>修 Bug vs 跑长程</h3>
-<figure>
-  <img src="assets/livebench-coding-agentic.png" alt="LiveBench 2.0 Coding 与 Long Agentic 分项对比，22款模型按 Long Agentic 降序" loading="lazy">
-  <figcaption>图源：<a href="https://livebench.ai/" target="_blank" rel="noopener">LiveBench 2.0</a>（11/06，11/26 核对重绘；6 款缺项）。</figcaption>
-</figure>
-<p><strong>长程 80+ 仅 Fable 5.2（82.9）和 Neon（82.6）</strong>，甩开 Opus 5.5 近 10 分；<strong>Terra</strong>、<strong>DeepSeek 1017</strong> 代码强但长程暴跌，适拆细+单测验收；<strong>国产最大差距在长程</strong>，最高 <strong>Qwen4-Max</strong>（46.6）仍略逊 Haiku 5.5（47.9）。其余亮点：<strong>Browser</strong> 看 Neon（95.6）、Terra（93.1）、Astra（93.0），低价档 Qwen4（80.7）/MiniMax（80.6）突出；<strong>Data Analysis</strong> Carbon（86.5）居首，Sonnet（59.5）/Haiku（53.1）偏弱；<strong>Reasoning</strong> Argon（95.1）第一，Qwen4（92.2）平 Opus 5.5。<a href="https://deepswe.datacurve.ai/" target="_blank" rel="noopener">DeepSWE</a> 停在 9/22，不搬运。</p>
-
-<h3>KingBench 4：GLM-5.4 首批工程实测</h3>
-<p><a href="https://x.com/aicodeking/status/2124731584490111224" target="_blank" rel="noopener">AICodeKing 11/23 的 KingBench 4 实测</a>中，<strong>GLM-5.4 Max（代号 <code>GLM X Preview</code>）得 33.2/60，排第 7/19</strong>，介于 Astra（33.6）与 Sol 6.1（33.0）之间。</p>
-<figure>
-  <img src="assets/kingbench4-aicodeking.webp" alt="KingBench 4 个人早期工程实测：19款模型汇总成绩，含完整测试条件脚注" loading="lazy">
-  <figcaption>图源：<a href="https://x.com/aicodeking/status/2124731584490111224" target="_blank" rel="noopener">AICodeKing 原帖</a>（2026-11-23，strict-v2，6 任务满分 60，无赞助；图中 Qwen 4 Max 为 Preview）。</figcaption>
-</figure>
-<p>须连同脚注读：GLM-5.4 任务 01/02 用澄清提示词重跑，<strong>同提示词总分 31.8</strong>；01/02/03/05 由 Neon 评、04/06 自评，各模型条件未完全统一。第 7 名仅对应此图，不与 AA/LB 换算，但为 GLM 套餐用户提供了实测参考。</p>
-
-<h3>前端网页开发：Claude 双雄领跑，Qwen4-Max 进前十</h3>
-<figure>
-  <img src="assets/arena-webdev.png" alt="Arena WebDev Overall 27款候选模型得分与95%置信区间" loading="lazy">
-  <figcaption>图源：<a href="https://arena.ai/leaderboard/code/webdev" target="_blank" rel="noopener">Arena WebDev Overall</a>（11/23 全榜，11/26 展开 163 条人工排名重绘，不含 AutoEval；GLM-5.4 未上榜）。</figcaption>
-</figure>
-<p>按 95% 置信区间分三档（分数与区间见上图）：<strong>第一档</strong> Fable 5.2 与 Opus 5.5 区间重叠，Opus 5.5 单价减半、P50 费更低（8.99 vs 11.78 美元），纯前端性价比远胜；<strong>第二档</strong> Sonnet 5.5、Carbon、Neon、Astra、Sol 与 <strong>Qwen4-Max（#9）</strong> 共处 1737–1784 宽带，Qwen4-Max 已具海外主力级前端实力，但 P50 费 4.18 美元偏高；<strong>低价原型档</strong>看 Kimi Pro、DeepSeek 1017、Hy4 与 MiMo-V2.6-Flash（P50 仅 0.05 美元）。</p>
-
-<h2 id="s-knowledge">四、知识可靠性与幻觉陷阱</h2>
-<p><a href="https://artificialanalysis.ai/evaluations/omniscience" target="_blank" rel="noopener">AA-Omniscience v1.1</a>（3000 题）按<strong>答对加分、答错倒扣、弃答不扣</strong>计净分，负分即胡编多于答对。</p>
-<figure>
-  <img src="assets/knowledge-reliability.png" alt="AA-Omniscience v1.1 知识准确率与知识净分对照，22款模型按知识净分降序" loading="lazy">
-  <figcaption>图源：<a href="https://artificialanalysis.ai/evaluations/omniscience" target="_blank" rel="noopener">AA-Omniscience v1.1</a>（11/25 复算一致；原站“幻觉率”分母为非正确回答，上图直出全题准确率与净分）。</figcaption>
-</figure>
-<ul>
-  <li><strong>懂得多 ≠ 不会就闭嘴</strong>：<strong>Fable 5.2</strong> 靠 79.1% 准确率第一；<strong>Gemini 4 Neon/Carbon/Hydrogen</strong> 准确率低于 Astra/Opus，但非正确题胡猜仅 8.5%–14.4%，净分大幅反超。</li>
-  <li><strong>Hydrogen vs Hy4 警示</strong>：两者答对率几乎相同（50.5% vs 50.0%），净分却为 <strong>46.3 vs 5.4</strong>——无搜索兜底时，后者人工核查成本会明显高出。</li>
-  <li><strong>低价代码模型严禁无搜索直出</strong>：<strong>DeepSeek 1017</strong>（0.9）、<strong>MiMo-Pro</strong>（-4.5）、<strong>Luna</strong>（-8.3）必须配检索/RAG；国产无搜索优先 <strong>Kimi Pro</strong>（29.9）和 <strong>Qwen4-Max</strong>（27.7）。</li>
-</ul>
-
-<h2 id="s-domestic">五、国产阵营横评与海外主力速览</h2>
-<p>以下按同一任务质量、长程、知识可靠性与接入成本标准横评（分数见总表，API 实时价见第六章）：</p>
-<ul>
-  <li><strong>Qwen4-Max（国产综合/长程/前端标杆）</strong>：<a href="https://www.alibabagroup.com/en-US/document-2060139246777270272" target="_blank" rel="noopener">11/16 发布</a>（2.4T/71B MoE，图/视频输入，思考输出 262K），在国产组五线领先，是最全面的国产云端主力。仅开放 API，且 AA 评测累计输出 127M tokens 偏多，高思考档需实测账单。入口：<a href="https://api.dreamfree.space/c/s/cpyqbailianc/20261125" target="_blank" rel="noopener">百炼 Coding Plan</a>、<a href="https://api.dreamfree.space/c/s/cpyqbailiant/20261125" target="_blank" rel="noopener">百炼 Token Plan</a>。</li>
-  <li><strong>Kimi K3.1 Pro（国产 AA 与知识第一）</strong>：<a href="https://huggingface.co/moonshotai/Kimi-K3.1-Pro" target="_blank" rel="noopener">96 片权重</a>落地（自定义许可），擅长复杂理解与带图文档；短板是标准版慢（35 tok/s），提速须切翻倍价 Highspeed。了解：<a href="https://vibecoding.dreamfree.space/platforms/kimi/" target="_blank" rel="noopener">Kimi Code 介绍</a>；入口：<a href="https://api.dreamfree.space/c/s/cpyqkimi/20261125" target="_blank" rel="noopener">Kimi / Kimi Code</a>。</li>
-  <li><strong>DeepSeek 1017（国产修代码首选）</strong>：MIT 开源、170 tok/s，<a href="https://api-docs.deepseek.com/quick_start/pricing/" target="_blank" rel="noopener">11/18 起</a>搜索抓取免调用费叠加非高峰半价，修 Bug/补单测极强；避开长程与无搜索问答。了解：<a href="https://vibecoding.dreamfree.space/platforms/deepseek-official/" target="_blank" rel="noopener">DeepSeek API 介绍</a>；入口：<a href="https://api.dreamfree.space/c/s/cpyqdeepseek/20261125" target="_blank" rel="noopener">DeepSeek 按量入口</a>。</li>
-  <li><strong>GLM-5.4 / 5.3（套餐先测多模态，按量等开放）</strong>：11/23 发布的 <a href="https://z.ai/blog/glm-5.4" target="_blank" rel="noopener">GLM-5.4</a> 补齐图/视频/文件输入，国内 Coding Plan 与 <a href="https://docs.z.ai/devpack/latest-model" target="_blank" rel="noopener">Z.ai 国际套餐</a>已可用（<a href="https://zcode.z.ai/en/docs/qa" target="_blank" rel="noopener">FAQ</a> 注明有周限额用户使用 5.4 的可用额度为 5.3 的 1.5 倍，旧 V1 不参与）；按量 API 与权重待评估，公开榜未收录（KingBench 见第三章）。5.3 仅作存量过渡。了解：<a href="https://vibecoding.dreamfree.space/platforms/zhipu/" target="_blank" rel="noopener">GLM Coding Plan 介绍</a>；入口：<a href="https://api.dreamfree.space/c/s/cpyqzhipu/20261125" target="_blank" rel="noopener">GLM 国内</a>、<a href="https://api.dreamfree.space/c/s/cpyqzai/20261125" target="_blank" rel="noopener">智谱国际版</a>。</li>
-  <li><strong>Tencent Hy4 正式版（开源 AA 第二）</strong>：<a href="https://github.com/Tencent-Hunyuan/Hy4" target="_blank" rel="noopener">770B/49B 权重</a>（Tencent Hy License）新增视觉、97 tok/s，但缺 LB 且知识净分 5.4，事实类需配搜索。入口：<a href="https://api.dreamfree.space/c/s/cpyqtengxun/20261125" target="_blank" rel="noopener">腾讯云入口</a>。</li>
-  <li><strong>低价国产三选</strong>：<strong>MiMo-V2.6</strong>（MIT 全模态）极便宜但极慢（AA 估算 48.8/60.9 分钟），仅适离线批处理（入口：<a href="https://api.dreamfree.space/c/s/cpyqmimo/20261125" target="_blank" rel="noopener">小米 MiMo</a>）；<strong>MiniMax-M3.1-Flash</strong>（48 片社区许可权重）131 tok/s 且 Browser 80.6，适合轻量浏览器自动化（了解：<a href="https://vibecoding.dreamfree.space/platforms/minimax/" target="_blank" rel="noopener">MiniMax M Plan 介绍</a>；入口：<a href="https://api.dreamfree.space/c/s/cpyqminimax/20261125" target="_blank" rel="noopener">MiniMax 套餐</a>）；<strong>Step 5 Preview</strong> 托管限 64K、长程弱，仅留存量短任务（入口：<a href="https://api.dreamfree.space/c/s/cpyqstepfun/20261125" target="_blank" rel="noopener">阶跃星辰</a>）。</li>
-  <li><strong>海外日常与高频主力</strong>：<strong>GPT-6.2 Sol</strong>（任务费 1.01 美元）为日常默认基准，<strong>Terra</strong>（限 API/Work/Codex）专打明确代码与屏幕操作（了解：<a href="https://vibecoding.dreamfree.space/platforms/codex/" target="_blank" rel="noopener">Codex 介绍</a>；入口：<a href="https://api.dreamfree.space/c/s/cpyqchatgpt/20261125" target="_blank" rel="noopener">ChatGPT / Codex</a>）。<strong>Carbon</strong> 11/30 前优惠性价比极高，<strong>Hydrogen</strong>（含免费层）为低预算高可靠文档黑马。<strong>Opus 5.5</strong> 是前端/修代码半价旗舰，<strong>Haiku 5.5</strong> 100K 内极省且长程压国产（了解：<a href="https://vibecoding.dreamfree.space/platforms/claude/" target="_blank" rel="noopener">Claude Code 介绍</a>；入口：<a href="https://api.dreamfree.space/c/s/cpyqclaudeup/20261125" target="_blank" rel="noopener">Claude 订阅</a>）。<strong>Muse Ember</strong>（AA 估算仅 3.4 分钟、0.14 美元）是高频极速黑马；<strong>Muse Wonder</strong> 与 <strong>Grok 4.7</strong> 偏贵。</li>
-</ul>
-
-<h2 id="s-cost">六、成本与真实账单边界</h2>
-<p>单价低不等于账单低，思考啰嗦会成倍放大 token。同快照 AA 任务费对比：<strong>Fable max / Astra max ≈ 6.64 倍</strong>（26.54 vs 4.00 美元），<strong>Sol max ≈ Astra 的 25.3%</strong>（1.01 美元），<strong>DeepSeek 1017 ≈ Sol 的 59.4%</strong>（0.60 美元）。</p>
-<figure>
-  <img src="assets/aa-cost-quality.png" alt="AA v5.0.2 加权任务费用（对数轴）与综合分并列对比，26款有费用模型按费用升序" loading="lazy">
-  <figcaption>图源：<a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener">AA 模型榜</a>（v5.0.2，11/25 重绘；左轴对数刻度；Wonder Full 与 GLM-5.4 缺费）。</figcaption>
-</figure>
-
-<p>官网实时 API 价目（<strong>输入 / 缓存命中 / 输出</strong>，每百万 tokens，原币种不折算，11/25–26 核对）：</p>
-
-<div class="table-wrap">
-<table>
-<thead>
-<tr><th>模型</th><th class="wrap">实时价（输入/缓存/输出）</th><th class="wrap">关键门槛与生效条件</th><th>来源</th></tr>
-</thead>
-<tbody>
-<tr><td>Claude Fable / Opus / Sonnet</td><td class="wrap">8/0.20/40、4/—/20、2/—/10 美元</td><td class="wrap">Fable Batch 半价、Fast 16/80、缓存写 10/16</td><td>Anthropic</td></tr>
-<tr><td>GPT-6.2 Astra / Sol / 6.1 Terra</td><td class="wrap">8/0.40/40、2/0.10/10、1/0.05/5 美元</td><td class="wrap">&gt;272K 整请求输入缓存 ×2、输出 ×1.5；Batch 半价</td><td>OpenAI</td></tr>
-<tr><td>Gemini 4 Neon / Hydrogen</td><td class="wrap">3/0.15/15、1.50/0.075/7.50 美元</td><td class="wrap">Neon 无免费层；Hydrogen 有免费层、Batch 半价</td><td>Google</td></tr>
-<tr><td>Gemini 4 Carbon / Argon</td><td class="wrap">2/0.10/10 美元（至 11/30）</td><td class="wrap">12/1 起翻倍至 4/0.20/20（AA 按 4/20 计）</td><td>Google</td></tr>
-<tr><td>Kimi K3.1 Pro</td><td class="wrap">2/0.20/10 美元</td><td class="wrap">Highspeed 翻倍至 4/0.20/20</td><td>Kimi</td></tr>
-<tr><td>Qwen4-Max</td><td class="wrap">1.413/—/4.24 美元（香港）</td><td class="wrap">0–1M 统一价；Virginia 1.50/4.50</td><td>Model Studio</td></tr>
-<tr><td>Grok 4.7</td><td class="wrap">2/0.50/6 美元（&lt;200K）</td><td class="wrap">≥200K 整请求翻倍至 4/1/12 美元</td><td>xAI</td></tr>
-<tr><td>DeepSeek 1017</td><td class="wrap">0.30/0.006/1.20 美元</td><td class="wrap">非高峰半价 0.15/0.003/0.60；搜索免调用费</td><td>DeepSeek</td></tr>
-<tr><td>Claude Haiku 5.5</td><td class="wrap">0.10/0.01/0.50 美元（≤100K）</td><td class="wrap">&gt;100K 暴涨 5 倍至 0.50/0.05/2.50</td><td>Anthropic</td></tr>
-<tr><td>Muse Ember / GPT-6 Luna</td><td class="wrap">0.10/0.004/0.50、0.10/0.01/0.50</td><td class="wrap">高频极低价档</td><td>Meta / OpenAI</td></tr>
-<tr><td>MiMo Pro/Flash / MiniMax / Step</td><td class="wrap">3/0.025/6、1/0.02/2 元；0.15/0.015/0.60 美元；7/0.70/20 元</td><td class="wrap">MiMo 按量与套餐不通用；MiniMax 强制思考；Step 输出限 64K，老用户缓存命中 0.35 元</td><td>MiMo / MiniMax / Step</td></tr>
-</tbody>
-</table>
-</div>
-
-<p class="note">注：AA、Arena、LiveBench 费用分母独立不可互除；包月套餐额度无法由单价反推，重度用户建议实测月账单。</p>
-
-<h2 id="s-pick">七、按任务选型与组合</h2>
-<div class="table-wrap">
-<table>
-<thead>
-<tr><th>场景</th><th class="wrap">优先候选</th><th class="wrap">关键取舍</th></tr>
-</thead>
-<tbody>
-<tr><td>长程 / 深度研究</td><td class="wrap">Neon、Fable 5.2（high）、Astra（xhigh）、Opus 5.5</td><td class="wrap">长程看 Neon/Fable，重构看 Astra；记耗时与人工接管</td></tr>
-<tr><td>日常修 Bug / 单测</td><td class="wrap">Sol、Terra、DeepSeek 1017、Carbon（11/30 前）</td><td class="wrap">Sol 最均衡；拆细+有单测时 Terra、DeepSeek 极省</td></tr>
-<tr><td>前端 / Vibe Coding</td><td class="wrap">Opus 5.5、Fable 5.2、Carbon/Neon、Sol、Qwen4-Max</td><td class="wrap">顶级观感优先 Opus（半价）；平价档比 Sol 与 Qwen4</td></tr>
-<tr><td>高可靠知识 / 文档</td><td class="wrap">Fable 5.2、Gemini 4 全系；国产 Kimi Pro、Qwen4</td><td class="wrap">看弃答校准；无搜索禁直出 DeepSeek/Hy4/MiMo/Luna</td></tr>
-<tr><td>浏览器与多模态</td><td class="wrap">浏览器：Neon/Terra/Astra/MiniMax；音视频：Gemini 4/Ember（图视频加 Qwen4/GLM-5.4）</td><td class="wrap">核对端点模态；GLM-5.3 纯文本不接截图</td></tr>
-<tr><td>高频 API / 批处理</td><td class="wrap">Ember、Haiku（≤100K）、DeepSeek、MiMo、MiniMax</td><td class="wrap">Ember 最快；Haiku 控 100K；MiMo 仅离线；算含返工费</td></tr>
-</tbody>
-</table>
-</div>
-
-<p><strong>三套落地组合：</strong></p>
-<ol>
-  <li><strong>效率优先</strong>：日常 <strong>Sol</strong>（月底前 Carbon），长程/审核切 <strong>Neon</strong> 或 <strong>Fable <code>high</code></strong>，前端 <strong>Opus 5.5</strong>，高频 <strong>Ember / Haiku（≤100K）</strong>。</li>
-  <li><strong>成本优先</strong>：可验收代码 <strong>DeepSeek 1017 / Terra</strong>，前端与多模态 <strong>Qwen4-Max</strong>，遇硬骨头升 <strong>Neon / Astra <code>xhigh</code></strong>。</li>
-  <li><strong>纯国产直连</strong>：综合/前端 <strong>Qwen4-Max</strong>，文档知识 <strong>Kimi Pro</strong>，高频修代码 <strong>DeepSeek 1017</strong>；GLM 套餐用户实测 <strong>GLM-5.4</strong>。</li>
-</ol>
-
-<h2 id="s-summary">八、总结</h2>
-<ol>
-  <li><strong>旗舰按专长买单</strong>：<strong>Gemini 4 Neon</strong> 是综合胜面最大的全能旗舰，<strong>GPT-6.2 Sol</strong> 是最稳日常主力；<strong>Fable 5.2</strong> 与 <strong>Astra</strong> 日常用 <code>high</code>/<code>xhigh</code> 即可。</li>
-  <li><strong>国产三足分工</strong>：Qwen4 守综合/前端、Kimi Pro 守 AA/知识、DeepSeek 1017 守修代码，但长程与海外第一梯队仍有硬差距；GLM-5.4 全市场排位待 API 与独立榜落地。</li>
-  <li><strong>两件实操</strong>：用 3–5 个真实任务同测“首次通过率+返工+账单”；<strong>11/30 优惠到期前</strong>评估 Carbon/Argon 切换，排查 Haiku（100K）与 GPT-6.2（272K）长输入加价。</li>
-</ol>
-
-<footer class="page-foot">
-  <p>模型与产品信息：<a href="https://vibecoding.dreamfree.space/" target="_blank" rel="noopener">Coding Plan</a> · <a href="https://vibecoding.dreamfree.space/articles/model_comparisons/20261125/" target="_blank" rel="noopener">本期原文</a></p>
-  <p>本页为本地存档（2026-11-29 抓取生成），数据与图源版权归原文所有；图片已下载至本地 assets/ 目录，可离线浏览。</p>
-</footer>
-
-</main>
 </body>
 </html>
