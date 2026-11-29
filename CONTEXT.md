@@ -63,3 +63,19 @@
 `catalog.json` 中 `status` 为 `archived` 的技能包。数据、技能清单和 `/packages/<id>/` 工作台页面都保留，但不再出现在首页分组与全局搜索里，只能通过直接链接进入。用于「曾经收录、现在不想摆在首页」的来源，避免删除数据后无法复核；恢复展示只需把 `status` 改回 `active`。
 
 第一批归档：`addyosmani-agent-skills`（Addy Osmani 工程技能包）、`founder-project-evaluator`（Founder Project Evaluator 创业项目评估技能包）、`waza`（Waza 工程习惯技能包）。
+
+## AI 工作台架构
+
+网站中的一级导航对象，按六层组织 AI 工作台里的工具与本站内容：人类 IM 交互层、业务层、Harness 编排层、Harness 层、Skill 组合层、模型层。永久路由为 `/workbench/`，数据来自 `site/assets/data/workbench.json`，页面运行时不请求外部服务。首页在搜索框下方以六层摘要条呈现，每层可用 `/workbench/#<层 id>` 直达。
+
+## 架构节点
+
+架构层内的一个工具或产品。节点的 `origin` 为 `image` 表示来自用户提供的「AI 工作台架构图」，为 `site` 表示本站已收录、图中未画出的技能包，页面标注「站内补充」。节点通过 `siteRefs` 以 `type:id` 引用技能包或专题知识库，不复制名称与链接，且只能引用 `status` 为 `active` 的内容。架构节点进入全局技能搜索，结果类型为「工作台架构」，直达 `/workbench/#node-<节点 id>`。
+
+## 层间流向
+
+相邻两层之间的箭头说明，只允许连接相邻层且上层在前。`source` 为 `image` 表示文字来自架构图，为 `inferred` 表示按层职责补写、图中没有标注文字，页面标注「推断」。
+
+## 图中暂无对应层的站内内容
+
+`workbench.json` 的 `unmapped` 列表，收录六层中没有合适位置的专题知识库。每个 `active` 技能包和专题知识库必须被某个架构节点的 `siteRefs` 引用，或列入 `unmapped`；新增内容时先在架构中定位。该约束由 `tests/workbench-architecture.test.mjs` 检查。
