@@ -1,4 +1,4 @@
-/* AI 工作台架构：首页六层摘要条 + /workbench/ 六层结构图。 */
+/* AI 工作台架构：首页七层摘要条 + /workbench/ 七层结构图。 */
 
 /* ---------- 首页摘要条 ---------- */
 
@@ -44,7 +44,7 @@
 
 .workbench-strip {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(var(--layer-count, 6), 1fr);
   margin: 0;
   padding: 0;
   border: 1px solid var(--line);
@@ -158,6 +158,10 @@
 
 [data-layer="business"] {
   --layer-accent: #a97426;
+}
+
+[data-layer="personal-agent"] {
+  --layer-accent: #b5477d;
 }
 
 [data-layer="orchestration"] {
@@ -390,10 +394,10 @@ a.workbench-node-name:hover {
 
 @media (min-width: 721px) and (max-width: 1000px) {
   .workbench-strip {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
   }
 
-  .workbench-strip > li:nth-child(3n + 1) {
+  .workbench-strip > li:nth-child(4n + 1) {
     border-left: 0;
   }
 }

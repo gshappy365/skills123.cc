@@ -192,6 +192,39 @@ test("dsh tutorial desktop loads local assets, links and section search", async 
   await page.close();
 });
 
+test("craft-anything tutorial is reachable from home and its subpath assets load", async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const errors = [];
+  const failed = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  page.on("response", (response) => {
+    if (response.url().startsWith(`${baseUrl}/guides/craft-anything/`) && response.status() >= 400) {
+      failed.push(`${response.status()} ${response.url()}`);
+    }
+  });
+  await page.goto(`${baseUrl}/`, { waitUntil: "networkidle" });
+  // 从首页专题行进入新专题；窄屏下专题行在主内容里，不用展开目录。
+  await page.locator('.topic-guide-row[href="/guides/craft-anything/"]').click();
+  await page.waitForLoadState("networkidle");
+  assert.equal(new URL(page.url()).pathname, "/guides/craft-anything/");
+  await page.locator("#site-menu").click();
+  assert.equal(await page.locator("#site-menu").getAttribute("aria-expanded"), "true");
+  await page.locator('#site-nav a[href="/guides/craft-anything/start/"]').click();
+  await page.waitForLoadState("networkidle");
+  assert.equal(new URL(page.url()).pathname, "/guides/craft-anything/start/");
+  await page.locator("#site-search").click();
+  await page.getByPlaceholder("搜概念、命令、报错、场景……").fill("证据台账");
+  await page.keyboard.press("Enter");
+  await page.waitForURL("**/guides/craft-anything/wiki/ledger/");
+  assert.equal(
+    await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth),
+    false
+  );
+  assert.deepEqual(errors, []);
+  assert.deepEqual(failed, []);
+  await page.close();
+});
+
 test("grouped navigation searches owned skills and restores search on back", async () => {
   const page = await browser.newPage({ viewport: { width: 1280, height: 850 } });
   await page.goto(`${baseUrl}/`, { waitUntil: "networkidle" });
@@ -476,21 +509,28 @@ test("relationship graph maps the whole package and opens skill details", async 
 test("workbench architecture renders on home and its own page", async () => {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   await page.goto(`${baseUrl}/`, { waitUntil: "networkidle" });
-  assert.equal(await page.locator(".workbench-strip > li").count(), 6);
-  assert.match(await page.locator(".workbench-strip > li").first().innerText(), /人类 IM 交互层/);
-  await page.locator(".workbench-strip a").nth(4).click();
+  assert.equal(await page.locator(".workbench-strip > li").count(), 7);
+  assert.match(await page.locator(".workbench-strip > li").first().innerText(), /业务层/);
+  assert.match(await page.locator(".workbench-strip > li").nth(1).innerText(), /IM 沟通层/);
+  assert.match(await page.locator(".workbench-strip > li").nth(2).innerText(), /Personal Agent 层/);
+  await page.locator(".workbench-strip a").nth(5).click();
   await page.waitForSelector(".workbench-layer");
   assert.equal(new URL(page.url()).pathname, "/workbench/");
   assert.equal(new URL(page.url()).hash, "#composition");
-  assert.equal(await page.locator(".workbench-layer").count(), 6);
-  assert.equal(await page.locator(".workbench-connector").count(), 5);
+  assert.equal(await page.locator(".workbench-layer").count(), 7);
+  assert.equal(await page.locator(".workbench-connector").count(), 6);
   assert.equal(await page.locator(".is-target").getAttribute("id"), "composition");
   const nodeCount = await page.locator(".workbench-node").count();
   const siteNodeCount = await page.locator(".workbench-node.has-site").count();
   assert.ok(siteNodeCount > 0 && siteNodeCount < nodeCount);
-  assert.equal(
-    await page.locator(".workbench-stack .workbench-inferred").count(),
-    await page.locator(".workbench-connector").count() - 3
+  // 来自图片的三条流向（业务↔IM 两条、编排→Harness 一条）不标「推断」，其余六条标。
+  assert.equal(await page.locator(".workbench-stack .workbench-inferred").count(), 6);
+  // Personal Agent 层在第 3 位，Muse 在其中；CAD 两个官网都带标签。
+  assert.match(await page.locator(".workbench-layer").nth(2).getAttribute("id"), /personal-agent/);
+  assert.equal(await page.locator("#personal-agent #node-muse a").getAttribute("href"), "https://muse.ai");
+  assert.deepEqual(
+    await page.locator("#node-cad .workbench-node-site a").evaluateAll((as) => as.map((a) => [a.innerText, a.href])),
+    [["嘉立创FA", "https://xc.jlcfa.com/"], ["乐玩 DIY", "https://lewandiy.com/"]]
   );
   assert.equal(await page.locator("#workbench-unmapped").innerText(), "");
   await page.locator("#workbench-site-toggle").click();
@@ -534,7 +574,7 @@ test("workbench architecture renders on home and its own page", async () => {
   assert.equal(await slow.locator(".workbench-strip > li").count(), 0);
   releaseWorkbench();
   await slow.waitForSelector(".workbench-strip > li");
-  assert.equal(await slow.locator(".workbench-strip > li").count(), 6);
+  assert.equal(await slow.locator(".workbench-strip > li").count(), 7);
   await slow.close();
 
   const mobile = await browser.newPage({ viewport: { width: 390, height: 844 } });
@@ -556,7 +596,7 @@ test("workbench architecture renders on home and its own page", async () => {
   // 无法解析的锚点不高亮任何内容，也不能让整页变成报错。
   await mobile.goto(`${baseUrl}/workbench/#%`, { waitUntil: "networkidle" });
   await mobile.waitForSelector(".workbench-layer");
-  assert.equal(await mobile.locator(".workbench-layer").count(), 6);
+  assert.equal(await mobile.locator(".workbench-layer").count(), 7);
   assert.equal(await mobile.locator(".is-target").count(), 0);
   assert.equal(await mobile.locator(".workbench-load-error").count(), 0);
   await mobile.close();

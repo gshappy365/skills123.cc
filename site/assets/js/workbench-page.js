@@ -4,7 +4,7 @@ import {
   renderWorkbenchLayers,
   renderWorkbenchList,
   renderWorkbenchUnmapped,
-} from "./workbench-architecture.js?v=20261129-2";
+} from "./workbench-architecture.js?v=20261129-3";
 
 // 架构页有 #workbench-stack；业务列表页有 #workbench-list[data-node]。
 const elements = {
@@ -20,7 +20,7 @@ async function fetchJson(url) {
 
 async function loadModel() {
   const [workbench, catalog, guides] = await Promise.all([
-    fetchJson("/assets/data/workbench.json?v=20261129-2"),
+    fetchJson("/assets/data/workbench.json?v=20261129-3"),
     fetchJson("/assets/data/catalog.json?v=20261115-1"),
     fetchJson("/assets/data/guides.json?v=20261114-2"),
   ]);

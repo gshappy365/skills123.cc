@@ -19,3 +19,12 @@ Skills123 按「技能包 / 专题知识库」两类对象组织内容，但读�
 ## Verification
 
 数据完整性、覆盖约束、引用校验、HTML 转义、搜索命中、缓存版本传播和业务列表页的生成内容由 `tests/workbench-architecture.test.mjs` 覆盖；桌面与移动端的渲染、摘要条、搜索结果、高亮、开关，以及从节点进入列表页再进入技能包工作台的路径由 `tests/e2e/package-workspace.test.cjs` 覆盖。
+
+## Amendments
+
+### 2026-11-29：七层与多链接节点
+
+- Layer order follows the owner's second diagram: 业务层 first, then IM 沟通层, then a new Personal Agent 层 (Muse, Grok Bot, ChatGPT GPTs — personal agents that a person addresses directly), followed by the unchanged Harness 编排层、Harness 层、Skill 组合层、模型层. Personal agents are no longer a node inside the IM layer. Flows only connect adjacent layers, so the new layer required rewriting the flows above and below it; the three flows from the diagram are kept as `image`, the rest stay `inferred`.
+- Nodes moved off `href` onto `links: [{ label?, href }]`. A node with one link keeps rendering its name as the link; a node with several links must label every one of them and renders the labelled links under the name (CAD → 嘉立创FA / 乐玩 DIY). Labels are required rather than optional for multi-link nodes because an unlabelled bare URL is unreadable in the diagram.
+- Research skill packages (Wigolo, Last 30 Days, Serenity.skill) sit under the business node 资产调研 and are listed on its list page, not drawn in the Skill 组合层. 资产调研 was extended to a generic pattern (any node with `listPage` and `siteRefs`), so no second list page was needed.
+- 节点 site content is the only way a guide enters the diagram: the new craft-anything tutorial is referenced from the 反编译 node, which keeps the "every active guide must be placed" constraint satisfied without a new node type.

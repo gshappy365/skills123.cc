@@ -26,9 +26,21 @@ async function loadFixtures() {
   return { workbench, catalog, guides, lookup, model: buildWorkbenchModel(workbench, lookup) };
 }
 
-test("architecture keeps six ordered layers with unique nodes and adjacent flows", async () => {
-  const { workbench } = await loadFixtures();
-  assert.deepEqual(workbench.layers.map((layer) => layer.order), [1, 2, 3, 4, 5, 6]);
+test("architecture keeps seven ordered layers with unique nodes and adjacent flows", async () => {
+  const { workbench, model } = await loadFixtures();
+  assert.deepEqual(workbench.layers.map((layer) => layer.order), [1, 2, 3, 4, 5, 6, 7]);
+  assert.deepEqual(
+    model.layers.map((layer) => [layer.order, layer.id]),
+    [
+      [1, "business"],
+      [2, "im"],
+      [3, "personal-agent"],
+      [4, "orchestration"],
+      [5, "harness"],
+      [6, "composition"],
+      [7, "model"],
+    ]
+  );
 
   const layerIds = workbench.layers.map((layer) => layer.id);
   assert.equal(new Set(layerIds).size, layerIds.length);
@@ -93,6 +105,60 @@ test("a node with a list page leads to a page that lists its site content", asyn
   assert.ok(html.includes('href="https://www.shopify.com/" target="_blank" rel="noopener"'));
 });
 
+test("the personal agent layer sits between IM and orchestration, and multi-link nodes label every link", async () => {
+  const { workbench, lookup, model } = await loadFixtures();
+  const layer = model.layers.find((item) => item.id === "personal-agent");
+  assert.equal(layer.order, 3);
+  assert.equal(layer.name, "Personal Agent 层");
+  assert.deepEqual(layer.nodes.map((node) => node.id), ["muse", "grok-bot", "chatgpt-gpts"]);
+  // Personal Agent 不再是 IM 沟通层里的节点。
+  assert.ok(!model.layers.find((item) => item.id === "im").nodes.some((node) => node.id === "personal-agent"));
+
+  const html = renderWorkbenchLayers(model);
+  // CAD 两个官网都带标签，名称本身不再链接到某一个官网。
+  const cad = findWorkbenchNode(model, "cad");
+  assert.equal(cad.listPath, null);
+  assert.deepEqual(cad.links, [
+    { label: "嘉立创FA", href: "https://xc.jlcfa.com/" },
+    { label: "乐玩 DIY", href: "https://lewandiy.com/" },
+  ]);
+  assert.ok(html.includes('<span class="workbench-node-name">CAD</span>'));
+  assert.ok(html.includes('<a href="https://xc.jlcfa.com/" target="_blank" rel="noopener">嘉立创FA</a>'));
+  assert.ok(html.includes('<a href="https://lewandiy.com/" target="_blank" rel="noopener">乐玩 DIY</a>'));
+
+  // 单链接节点沿用「名称即官网」的写法。
+  assert.ok(html.includes('<a class="workbench-node-name" href="https://baocut.com/" target="_blank" rel="noopener">AIGC</a>'));
+  assert.ok(html.includes('<a class="workbench-node-name" href="https://muse.ai" target="_blank" rel="noopener">Muse</a>'));
+
+  // 反编译：官网 + 两个站内教程。
+  const decompile = findWorkbenchNode(model, "decompile");
+  assert.deepEqual(
+    decompile.links.map((link) => link.href),
+    ["https://github.com/storytold/craft-anything"]
+  );
+  assert.deepEqual(
+    decompile.siteLinks.map((link) => link.href),
+    ["/guides/rea-handbook/", "/guides/craft-anything/"]
+  );
+
+  const withUnlabeled = (links) => ({
+    ...workbench,
+    layers: workbench.layers.map((item) =>
+      item.id === "business"
+        ? { ...item, nodes: item.nodes.map((node) => (node.id === "cad" ? { ...node, links } : node)) }
+        : item
+    ),
+  });
+  assert.throws(
+    () => buildWorkbenchModel(withUnlabeled([{ href: "https://a.example/" }, { href: "https://b.example/" }]), lookup),
+    /node "cad" has several links; every link needs a label/
+  );
+  assert.throws(
+    () => buildWorkbenchModel(withUnlabeled([{ href: "http://a.example/" }]), lookup),
+    /node "cad" has a link without an https address/
+  );
+});
+
 test("the model refuses dangling or archived site references and non-adjacent flows", async () => {
   const { workbench, lookup, catalog } = await loadFixtures();
   const withArchivedRef = {
@@ -118,8 +184,12 @@ test("the model refuses dangling or archived site references and non-adjacent fl
   const skippingFlow = { ...workbench, flows: [{ from: "im", to: "model", direction: "down", label: "x" }] };
   assert.throws(() => buildWorkbenchModel(skippingFlow, lookup), /must connect adjacent layers/);
 
-  const reversedFlow = { ...workbench, flows: [{ from: "business", to: "im", direction: "down", label: "x" }] };
+  const reversedFlow = { ...workbench, flows: [{ from: "model", to: "composition", direction: "down", label: "x" }] };
   assert.throws(() => buildWorkbenchModel(reversedFlow, lookup), /must connect adjacent layers/);
+
+  // 业务层紧挨着 IM 沟通层：这是第三轮调整后的第 1 → 2 层，必须被接受。
+  const businessToIm = { ...workbench, flows: [{ from: "business", to: "im", direction: "down", label: "x", source: "image" }] };
+  assert.doesNotThrow(() => buildWorkbenchModel(businessToIm, lookup));
 
   const duplicatedNode = {
     ...workbench,

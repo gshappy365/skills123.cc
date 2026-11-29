@@ -2,13 +2,13 @@ import {
   buildPackageGroups,
   loadPackageSkills,
   searchCatalogue,
-} from "./catalogue-search.js?v=20261129-2";
+} from "./catalogue-search.js?v=20261129-3";
 import {
   buildWorkbenchModel,
   createWorkbenchLookup,
   renderWorkbenchStrip,
   searchWorkbench,
-} from "./workbench-architecture.js?v=20261129-2";
+} from "./workbench-architecture.js?v=20261129-3";
 
 const state = {
   catalog: null,
@@ -94,6 +94,7 @@ function renderWorkbenchStripIndex() {
   elements.workbenchLayers.innerHTML = state.workbench
     ? renderWorkbenchStrip(state.workbench)
     : '<li class="workbench-strip-load-error">架构图暂时无法加载，请稍后重试。</li>';
+  elements.workbenchLayers.style.setProperty("--layer-count", state.workbench?.layers.length ?? 1);
 }
 
 function resultSummary(skill) {
@@ -211,7 +212,7 @@ function resolveWorkbench(workbench) {
 
 async function renderWorkbenchStripWhenReady() {
   // 架构条是附加信息：数据缺失、站内引用失效、请求慢或挂起，都不影响技能包目录与搜索。
-  const workbench = await fetch("/assets/data/workbench.json?v=20261129-2")
+  const workbench = await fetch("/assets/data/workbench.json?v=20261129-3")
     .then((response) => response.json())
     .catch((error) => {
       console.error(error);

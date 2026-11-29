@@ -1,4 +1,4 @@
-// AI 工作台架构：六层结构的纯数据模块。
+// AI 工作台架构：七层结构的纯数据模块。
 // 数据来自 /assets/data/workbench.json，站内内容通过 catalog.json 与 guides.json 的 ID 解析，
 // 页面组件不持有任何节点专属判断。
 
@@ -72,6 +72,17 @@ export function workbenchListPath(nodeId) {
   return `${WORKBENCH_PATH}${encodeURIComponent(nodeId)}/`;
 }
 
+// 节点的外部链接。只有一个时名称本身就是链接；多个时每个链接必须带显示名称。
+function resolveLinks(links, node) {
+  return (links ?? []).map((link) => {
+    if (!/^https:\/\//.test(link.href ?? "")) throw new Error(`workbench node "${node.id}" has a link without an https address`);
+    if (links.length > 1 && !link.label) {
+      throw new Error(`workbench node "${node.id}" has several links; every link needs a label`);
+    }
+    return { label: link.label ?? node.name, href: link.href };
+  });
+}
+
 export function findWorkbenchNode(model, nodeId) {
   return model.layers.flatMap((layer) => layer.nodes).find((node) => node.id === nodeId) ?? null;
 }
@@ -88,10 +99,12 @@ export function buildWorkbenchModel(workbench, lookup) {
       seenNodes.add(node.id);
       const siteLinks = resolveSiteLinks(node.siteRefs, lookup, node.id);
       if (node.listPage && !siteLinks.length) throw new Error(`workbench node "${node.id}" declares a list page without site content`);
+      const links = resolveLinks(node.links, node);
       return {
         ...node,
         domId: workbenchNodeDomId(node.id),
         siteLinks,
+        links,
         listPath: node.listPage ? workbenchListPath(node.id) : null,
       };
     }),
@@ -140,14 +153,20 @@ export function findUncoveredWorkbenchContent(workbench, lookup) {
 }
 
 function nodeHtml(node) {
-  // 有列表页的节点名称指向站内列表页，其余有外链的节点在新标签页打开官网。
+  // 名称的链接顺序：列表页 → 唯一的外部链接 → 纯文本。
   const name = node.listPath
     ? `<a class="workbench-node-name" href="${escapeHtml(node.listPath)}">${escapeHtml(node.name)}</a>`
-    : node.href
-      ? `<a class="workbench-node-name" href="${escapeHtml(node.href)}" target="_blank" rel="noopener">${escapeHtml(node.name)}</a>`
+    : node.links.length === 1
+      ? `<a class="workbench-node-name" href="${escapeHtml(node.links[0].href)}" target="_blank" rel="noopener">${escapeHtml(node.name)}</a>`
       : `<span class="workbench-node-name">${escapeHtml(node.name)}</span>`;
   const vendor = node.vendor ? `<small>${escapeHtml(node.vendor)}</small>` : "";
   const detail = node.detail ? `<p>${escapeHtml(node.detail)}</p>` : "";
+  // 多个外部链接时名称不能是链接，改为在节点下方逐个列出。
+  const official = node.links.length > 1
+    ? `<div class="workbench-node-site"><span>官网</span>${node.links
+        .map((link) => `<a href="${escapeHtml(link.href)}" target="_blank" rel="noopener">${escapeHtml(link.label)}</a>`)
+        .join("")}</div>`
+    : "";
   const siteLinks = node.listPath
     ? `<div class="workbench-node-site"><a class="workbench-list-link" href="${escapeHtml(node.listPath)}">${node.siteLinks.length} 项站内内容 · 查看列表 →</a></div>`
       : node.siteLinks.length
@@ -157,7 +176,7 @@ function nodeHtml(node) {
         : "";
   return `<li class="workbench-node${node.siteLinks.length ? " has-site" : ""}" id="${escapeHtml(node.domId)}">
     <div class="workbench-node-head">${name}${vendor}</div>
-    ${detail}${siteLinks}
+    ${detail}${official}${siteLinks}
   </li>`;
 }
 
@@ -234,7 +253,7 @@ export function renderWorkbenchUnmapped(model) {
   </section>`;
 }
 
-// 首页用的六层摘要条，每层一个直达链接。调用方提供 <ol class="workbench-strip"> 容器。
+// 首页用的七层摘要条，每层一个直达链接。调用方提供 <ol class="workbench-strip"> 容器。
 export function renderWorkbenchStrip(model) {
   return model.layers
     .map(
@@ -259,6 +278,7 @@ export function searchWorkbench(model, query) {
           node.name,
           node.vendor,
           node.detail,
+          node.links.map((link) => link.label),
           layer.name,
           layer.nameEn,
           node.siteLinks.map((link) => link.label),

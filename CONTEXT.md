@@ -66,15 +66,15 @@
 
 ## AI 工作台架构
 
-网站中的一级导航对象（与技能包、专题知识库这两类一级收录对象并列，本身不是被收录的内容），按六层组织 AI 工作台里的工具与本站内容：人类 IM 交互层、业务层、Harness 编排层、Harness 层、Skill 组合层、模型层。永久路由为 `/workbench/`，数据来自 `site/assets/data/workbench.json`，页面运行时不请求外部服务。首页在搜索框下方以六层摘要条呈现，每层可用 `/workbench/#<层 id>` 直达。
+网站中的一级导航对象（与技能包、专题知识库这两类一级收录对象并列，本身不是被收录的内容），按七层组织 AI 工作台里的工具与本站内容，自上而下为：业务层、IM 沟通层、Personal Agent 层、Harness 编排层、Harness 层、Skill 组合层、模型层。永久路由为 `/workbench/`，数据来自 `site/assets/data/workbench.json`，页面运行时不请求外部服务。首页在搜索框下方以七层摘要条呈现，每层可用 `/workbench/#<层 id>` 直达。
 
 ## 架构节点
 
-架构层内的一个工具或产品。节点通过 `siteRefs` 以 `type:id` 引用技能包或专题知识库（下称「站内内容」），不复制名称与链接，且只能引用 `status` 为 `active` 的内容。架构节点进入全局技能搜索，结果类型为「工作台架构」，直达 `/workbench/#node-<节点 id>`。
+架构层内的一个工具或产品。节点通过 `siteRefs` 以 `type:id` 引用技能包或专题知识库（下称「站内内容」），不复制名称与链接，且只能引用 `status` 为 `active` 的内容。节点的站外链接写在 `links`（每项 `{ label?, href }`，`href` 必须是 `https://`）：只有一个链接时节点名称就是链接；有多个链接时每个链接必须带 `label`，名称不再可点，链接以带标签的形式列在节点下方（如 CAD 节点的「嘉立创FA」「乐玩 DIY」）。架构节点进入全局技能搜索，结果类型为「工作台架构」，直达 `/workbench/#node-<节点 id>`。
 
 ## 业务列表页
 
-声明了 `listPage` 的架构节点拥有的站内页面，永久路由为 `/workbench/<节点 id>/`。该节点的名称链接到这个页面而不是官网，页面按首页技能包行的样式列出节点引用的全部站内内容；节点必须至少引用一项站内内容。页面标题与说明写在该页面的静态 HTML 里，列表内容来自 `workbench.json`。第一版只有业务层的「资产调研」，列出 Wigolo、Last 30 Days 和 Serenity.skill 三个技能包。
+声明了 `listPage` 的架构节点拥有的站内页面，永久路由为 `/workbench/<节点 id>/`。该节点的名称链接到这个页面而不是官网，页面按首页技能包行的样式列出节点引用的全部站内内容；节点必须至少引用一项站内内容。页面标题与说明写在该页面的静态 HTML 里，列表内容来自 `workbench.json`。目前只有业务层的「资产调研」，列出 Wigolo、Last 30 Days 和 Serenity.skill 三个技能包。
 
 ## 层间流向
 
@@ -82,4 +82,8 @@
 
 ## 图中暂无对应层的站内内容
 
-`workbench.json` 的 `unmapped` 列表，收录六层中没有合适位置的站内内容，同样只能是 `active`。每个 `active` 技能包和专题知识库必须被某个架构节点的 `siteRefs` 引用，或列入 `unmapped`；新增内容时先在架构中定位。该约束由 `tests/workbench-architecture.test.mjs` 检查。
+`workbench.json` 的 `unmapped` 列表，收录七层中没有合适位置的站内内容，同样只能是 `active`。每个 `active` 技能包和专题知识库必须被某个架构节点的 `siteRefs` 引用，或列入 `unmapped`；新增内容时先在架构中定位。该约束由 `tests/workbench-architecture.test.mjs` 检查。
+
+## 专题知识库的归档源码
+
+`docs/<专题>-source/` 保存生成该专题静态页面的源码（`source/`）与逐文件 SHA-256 清单（`source-sha256.txt`）。清单不含 `node_modules/`、`dist/`、`.astro/` 这三类只在本机出现的目录，单测按清单逐字节核对，所以源码里的生成文件（如 `content/site-index.json`）不能写入时间戳之类的易变字段。
