@@ -83,6 +83,23 @@
     ]
   },
   {
+    "id": "orca-handbook",
+    "name": "Orca 新手教程",
+    "description": "一个任务一个工作树，三代理赛马挑优：从安装、第一次三代理会话到审查发布与远程运行的中文入门教程。",
+    "label": "入门与实践",
+    "articleCount": 44,
+    "topicCount": 6,
+    "href": "/guides/orca-handbook/",
+    "tags": [
+      "Orca",
+      "Stably AI",
+      "AI 编码代理",
+      "git worktree",
+      "Claude Code",
+      "Codex"
+    ]
+  },
+  {
     "id": "craft-anything",
     "name": "craft-anything 新手教程",
     "description": "看懂任何网站、应用或游戏怎么做出来，再让编码 agent 做一个自己的版本：从安装、接 agent 到净室与深度模式、证据与未知项的中文入门教程。",

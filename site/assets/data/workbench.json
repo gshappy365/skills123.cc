@@ -126,7 +126,8 @@
           "name": "orca",
           "vendor": "stablyai",
           "detail": "用自有订阅同时运行一组编码 Bot，支持桌面、移动端和远程运行时。",
-          "links": [{ "href": "https://github.com/stablyai/orca" }]
+          "links": [{ "href": "https://github.com/stablyai/orca" }],
+          "siteRefs": [{ "type": "guide", "id": "orca-handbook" }]
         },
         {
           "id": "first-tree",
