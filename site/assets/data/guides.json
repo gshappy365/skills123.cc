@@ -98,5 +98,22 @@
       "Claude Code",
       "AI 编码词典"
     ]
+  },
+  {
+    "id": "baocut-handbook",
+    "name": "BaoCut 新手教程",
+    "description": "把剪视频交给 Agent：转写、双语字幕、翻译配音、剪口播，做完还是一条能继续改的时间线的中文入门教程。",
+    "label": "入门与实践",
+    "articleCount": 37,
+    "topicCount": 6,
+    "href": "/guides/baocut-handbook/",
+    "tags": [
+      "BaoCut",
+      "AI 剪辑",
+      "Agent",
+      "视频编辑",
+      "字幕",
+      "配音"
+    ]
   }
 ]
