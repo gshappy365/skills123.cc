@@ -11,6 +11,7 @@
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="/assets/css/site.css">
   <link rel="stylesheet" href="/assets/css/package-navigation.css">
+  <link rel="stylesheet" href="/assets/css/workbench.css">
 </head>
 <body>
   <div class="package-index-shell">
@@ -18,6 +19,7 @@
       <a class="brand" href="/"><span class="mark">S</span>Skills123</a>
       <nav class="nav" aria-label="主导航">
         <strong id="skill-packages">技能包</strong>
+        <a href="/workbench/">工作台架构</a>
         <a href="/guides/shopify-handbook/">专题知识库</a>
         <span>学习路径</span>
         <span>关于</span>
@@ -47,11 +49,21 @@
         <div id="package-results"></div>
         <div id="skill-results"></div>
         <div id="guide-results"></div>
+        <div id="workbench-results"></div>
         <div class="catalogue-no-results" id="catalogue-no-results" hidden>
           <strong>没有找到匹配内容</strong>
           <p>尝试更短的名称、用途关键词或 slash command。</p>
           <button type="button" id="clear-catalogue-search">清除搜索</button>
         </div>
+      </section>
+
+      <section class="workbench-strip-index" id="workbench-strip" aria-labelledby="workbench-strip-title">
+        <header>
+          <div><span>AI WORKBENCH ARCHITECTURE</span><h2 id="workbench-strip-title">AI 工作台架构</h2></div>
+          <p>从人的 IM 入口、业务层、Harness 编排层到模型层，六层看清每个工具和本站技能包所在的位置。</p>
+          <a href="/workbench/">查看完整架构 →</a>
+        </header>
+        <ol class="workbench-strip" id="workbench-layers" role="list" aria-busy="true"></ol>
       </section>
 
       <div class="package-group-index" id="package-group-index" aria-busy="true"></div>
@@ -102,6 +114,6 @@
 
     <footer class="site-footer">Skills123 · 以技能包组织可连续使用的 AI 工作技能</footer>
   </div>
-  <script type="module" src="/assets/js/package-navigation.js?v=20261115-1"></script>
+  <script type="module" src="/assets/js/package-navigation.js?v=20261129-1"></script>
 </body>
 </html>

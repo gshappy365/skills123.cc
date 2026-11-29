@@ -473,6 +473,56 @@ test("relationship graph maps the whole package and opens skill details", async 
   assert.equal(new URL(page.url()).searchParams.get("view"), null);
   await page.close();
 });
+test("workbench architecture renders on home and its own page", async () => {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await page.goto(`${baseUrl}/`, { waitUntil: "networkidle" });
+  assert.equal(await page.locator(".workbench-strip > li").count(), 6);
+  assert.match(await page.locator(".workbench-strip > li").first().innerText(), /人类 IM 交互层/);
+  await page.locator(".workbench-strip a").nth(4).click();
+  await page.waitForSelector(".workbench-layer");
+  assert.equal(new URL(page.url()).pathname, "/workbench/");
+  assert.equal(new URL(page.url()).hash, "#composition");
+  assert.equal(await page.locator(".workbench-layer").count(), 6);
+  assert.equal(await page.locator(".workbench-connector").count(), 5);
+  assert.equal(await page.locator(".is-target").getAttribute("id"), "composition");
+  assert.equal(await page.locator(".workbench-node.has-site").count(), 8);
+  assert.equal(await page.locator(".workbench-node-origin").count(), 3);
+  assert.equal(await page.locator(".workbench-stack .workbench-inferred").count(), 2);
+  assert.equal(
+    await page.locator("#workbench-unmapped a").getAttribute("href"),
+    "/guides/rea-handbook/"
+  );
+  await page.locator("#workbench-site-toggle").click();
+  assert.equal(await page.locator("#workbench-site-toggle").getAttribute("aria-pressed"), "true");
+  assert.equal(
+    await page.locator(".workbench-stack.is-site-only .workbench-node:not(.has-site)").count(),
+    15
+  );
+  const horizontalOverflow = await page.evaluate(
+    () => document.documentElement.scrollWidth > document.documentElement.clientWidth
+  );
+  assert.equal(horizontalOverflow, false);
+  await page.close();
+
+  const mobile = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await mobile.goto(`${baseUrl}/`, { waitUntil: "networkidle" });
+  await mobile.locator("#catalogue-query").fill("zcode");
+  assert.equal(await mobile.locator("#workbench-strip").isHidden(), true);
+  assert.equal(await mobile.locator(".workbench-result").getAttribute("href"), "/workbench/#node-zcode");
+  assert.match(
+    await mobile.locator(".workbench-result").innerText().then((text) => text.replace(/\s+/g, " ")),
+    /^工作台架构 Zcode 面向 GLM 深度优化的 Agentic 开发环境。 Harness 层$/
+  );
+  await mobile.locator(".workbench-result").click();
+  await mobile.waitForSelector(".workbench-layer");
+  assert.equal(await mobile.locator(".is-target").getAttribute("id"), "node-zcode");
+  const mobileOverflow = await mobile.evaluate(
+    () => document.documentElement.scrollWidth > document.documentElement.clientWidth
+  );
+  assert.equal(mobileOverflow, false);
+  await mobile.close();
+});
+
 test("a direct graph URL opens the relationship map with the requested selection", async () => {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   await page.goto(`${baseUrl}/packages/development/?view=graph&skill=prototype`, {

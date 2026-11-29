@@ -2,12 +2,19 @@ import {
   buildPackageGroups,
   loadPackageSkills,
   searchCatalogue,
-} from "./catalogue-search.js?v=20261115-1";
+} from "./catalogue-search.js?v=20261129-1";
+import {
+  buildWorkbenchModel,
+  createWorkbenchLookup,
+  renderWorkbenchStrip,
+  searchWorkbench,
+} from "./workbench-architecture.js?v=20261129-1";
 
 const state = {
   catalog: null,
   packageSkills: {},
   guides: [],
+  workbench: null,
   query: new URL(location.href).searchParams.get("q") ?? "",
 };
 
@@ -16,11 +23,14 @@ const elements = {
   form: document.querySelector("#catalogue-search-form"),
   groups: document.querySelector("#package-group-index"),
   topicGuides: document.querySelector("#topic-guides"),
+  workbenchStrip: document.querySelector("#workbench-strip"),
+  workbenchLayers: document.querySelector("#workbench-layers"),
   results: document.querySelector("#catalogue-results"),
   resultCount: document.querySelector("#result-count"),
   packageResults: document.querySelector("#package-results"),
   skillResults: document.querySelector("#skill-results"),
   guideResults: document.querySelector("#guide-results"),
+  workbenchResults: document.querySelector("#workbench-results"),
   noResults: document.querySelector("#catalogue-no-results"),
   clearSearch: document.querySelector("#clear-catalogue-search"),
 };
@@ -79,6 +89,13 @@ function renderGroups() {
   elements.groups.setAttribute("aria-busy", "false");
 }
 
+function renderWorkbenchStripIndex() {
+  elements.workbenchLayers.setAttribute("aria-busy", "false");
+  elements.workbenchLayers.innerHTML = state.workbench
+    ? renderWorkbenchStrip(state.workbench)
+    : '<li class="workbench-strip-load-error">架构图暂时无法加载，请稍后重试。</li>';
+}
+
 function resultSummary(skill) {
   return skill.descriptionZh ?? skill.description ?? skill.descriptionEn ?? "";
 }
@@ -89,6 +106,7 @@ function renderSearchResults() {
   elements.results.hidden = !searching;
   elements.groups.hidden = searching;
   elements.topicGuides.hidden = searching;
+  elements.workbenchStrip.hidden = searching;
   if (!searching) return;
 
   const { packageMatches, skillMatches, guideMatches } = searchCatalogue({
@@ -97,7 +115,8 @@ function renderSearchResults() {
     guides: state.guides,
     query: normalizedQuery,
   });
-  const total = packageMatches.length + skillMatches.length + guideMatches.length;
+  const workbenchMatches = searchWorkbench(state.workbench, normalizedQuery);
+  const total = packageMatches.length + skillMatches.length + guideMatches.length + workbenchMatches.length;
   elements.resultCount.textContent = total;
   elements.noResults.hidden = total > 0;
 
@@ -136,6 +155,18 @@ function renderSearchResults() {
         )
         .join("")}</section>`
     : "";
+
+  elements.workbenchResults.innerHTML = workbenchMatches.length
+    ? `<section class="result-group"><h3>工作台架构 · ${workbenchMatches.length}</h3>${workbenchMatches
+        .map(
+          (node) => `<a class="catalogue-result workbench-result" href="${escapeHtml(node.href)}">
+            <span class="result-type">工作台架构</span>
+            <div><strong>${escapeHtml(node.name)}</strong><p>${escapeHtml(node.detail)}</p></div>
+            <small>${escapeHtml(node.layerName)}</small><b>查看 →</b>
+          </a>`
+        )
+        .join("")}</section>`
+    : "";
 }
 
 function syncQueryUrl() {
@@ -167,7 +198,24 @@ function bindEvents() {
   });
 }
 
+// 架构条是附加信息：数据缺失或站内引用失效时返回 null，首页只隐藏架构条，不影响技能包目录与搜索。
+function resolveWorkbench(workbench) {
+  if (!workbench) return null;
+  try {
+    return buildWorkbenchModel(workbench, createWorkbenchLookup({ catalog: state.catalog, guides: state.guides }));
+  } catch (error) {
+    console.error(error);
+    return null;
+  }
+}
+
 async function init() {
+  const workbenchRequest = fetch("/assets/data/workbench.json?v=20261129-1")
+    .then((response) => response.json())
+    .catch((error) => {
+      console.error(error);
+      return null;
+    });
   [state.catalog, state.guides] = await Promise.all([
     fetch("/assets/data/catalog.json?v=20261115-1").then((response) => response.json()),
     fetch("/assets/data/guides.json?v=20261114-2").then((response) => response.json()),
@@ -175,8 +223,10 @@ async function init() {
   state.packageSkills = await loadPackageSkills(state.catalog, (url) =>
     fetch(url).then((response) => response.json())
   );
+  state.workbench = resolveWorkbench(await workbenchRequest);
   elements.query.value = state.query;
   renderGroups();
+  renderWorkbenchStripIndex();
   renderSearchResults();
   bindEvents();
 }
