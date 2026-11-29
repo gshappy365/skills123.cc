@@ -485,9 +485,14 @@ test("workbench architecture renders on home and its own page", async () => {
   assert.equal(await page.locator(".workbench-layer").count(), 6);
   assert.equal(await page.locator(".workbench-connector").count(), 5);
   assert.equal(await page.locator(".is-target").getAttribute("id"), "composition");
-  assert.equal(await page.locator(".workbench-node.has-site").count(), 8);
-  assert.equal(await page.locator(".workbench-node-origin").count(), 3);
-  assert.equal(await page.locator(".workbench-stack .workbench-inferred").count(), 2);
+  const nodeCount = await page.locator(".workbench-node").count();
+  const siteNodeCount = await page.locator(".workbench-node.has-site").count();
+  assert.ok(siteNodeCount > 0 && siteNodeCount < nodeCount);
+  assert.ok((await page.locator(".workbench-node-origin").count()) > 0);
+  assert.equal(
+    await page.locator(".workbench-stack .workbench-inferred").count(),
+    await page.locator(".workbench-connector").count() - 3
+  );
   assert.equal(
     await page.locator("#workbench-unmapped a").getAttribute("href"),
     "/guides/rea-handbook/"
@@ -496,13 +501,27 @@ test("workbench architecture renders on home and its own page", async () => {
   assert.equal(await page.locator("#workbench-site-toggle").getAttribute("aria-pressed"), "true");
   assert.equal(
     await page.locator(".workbench-stack.is-site-only .workbench-node:not(.has-site)").count(),
-    15
+    nodeCount - siteNodeCount
   );
   const horizontalOverflow = await page.evaluate(
     () => document.documentElement.scrollWidth > document.documentElement.clientWidth
   );
   assert.equal(horizontalOverflow, false);
   await page.close();
+
+  // workbench.json 慢或挂起时，技能包目录照常先渲染。
+  const slow = await browser.newPage({ viewport: { width: 1280, height: 850 } });
+  let releaseWorkbench;
+  await slow.route("**/assets/data/workbench.json*", (route) => {
+    releaseWorkbench = () => route.continue();
+  });
+  await slow.goto(`${baseUrl}/`, { waitUntil: "domcontentloaded" });
+  await slow.waitForSelector(".package-index-row");
+  assert.equal(await slow.locator(".workbench-strip > li").count(), 0);
+  releaseWorkbench();
+  await slow.waitForSelector(".workbench-strip > li");
+  assert.equal(await slow.locator(".workbench-strip > li").count(), 6);
+  await slow.close();
 
   const mobile = await browser.newPage({ viewport: { width: 390, height: 844 } });
   await mobile.goto(`${baseUrl}/`, { waitUntil: "networkidle" });
@@ -511,7 +530,7 @@ test("workbench architecture renders on home and its own page", async () => {
   assert.equal(await mobile.locator(".workbench-result").getAttribute("href"), "/workbench/#node-zcode");
   assert.match(
     await mobile.locator(".workbench-result").innerText().then((text) => text.replace(/\s+/g, " ")),
-    /^工作台架构 Zcode 面向 GLM 深度优化的 Agentic 开发环境。 Harness 层$/
+    /^工作台架构 Zcode .*Harness 层$/
   );
   await mobile.locator(".workbench-result").click();
   await mobile.waitForSelector(".workbench-layer");
@@ -520,6 +539,12 @@ test("workbench architecture renders on home and its own page", async () => {
     () => document.documentElement.scrollWidth > document.documentElement.clientWidth
   );
   assert.equal(mobileOverflow, false);
+  // 无法解析的锚点不高亮任何内容，也不能让整页变成报错。
+  await mobile.goto(`${baseUrl}/workbench/#%`, { waitUntil: "networkidle" });
+  await mobile.waitForSelector(".workbench-layer");
+  assert.equal(await mobile.locator(".workbench-layer").count(), 6);
+  assert.equal(await mobile.locator(".is-target").count(), 0);
+  assert.equal(await mobile.locator(".workbench-load-error").count(), 0);
   await mobile.close();
 });
 

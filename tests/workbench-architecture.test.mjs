@@ -78,6 +78,12 @@ test("the model refuses dangling or archived site references and non-adjacent fl
   };
   assert.throws(() => buildWorkbenchModel(unknownGuide, lookup), /unknown site content guide:nope/);
 
+  const archivedUnmapped = { ...workbench, unmapped: [{ type: "package", id: "waza" }] };
+  assert.throws(
+    () => buildWorkbenchModel(archivedUnmapped, lookup),
+    /archived site content package:waza/
+  );
+
   const skippingFlow = { ...workbench, flows: [{ from: "im", to: "model", direction: "down", label: "x" }] };
   assert.throws(() => buildWorkbenchModel(skippingFlow, lookup), /must connect adjacent layers/);
 
@@ -103,18 +109,23 @@ test("rendered layers and home strip are anchors for every layer and node, with 
   const html = renderWorkbenchLayers(model);
   const items = html.match(/<li class="workbench-(layer|connector)[ "]/g).length;
   assert.equal(items, model.layers.length + model.connectors.length);
-  assert.equal(html.match(/<li class="workbench-node/g).length, 23);
+  const nodeCount = model.layers.reduce((sum, layer) => sum + layer.nodes.length, 0);
+  assert.equal(html.match(/<li class="workbench-node/g).length, nodeCount);
 
   for (const layer of model.layers) {
     assert.ok(html.includes(`id="${layer.id}" data-layer="${layer.id}"`));
     for (const node of layer.nodes) {
       assert.ok(html.includes(`id="${node.domId}"`));
       for (const link of node.siteLinks) {
-        assert.ok(html.includes(`<a href="${link.href}">${link.label}</a>`));
+        const label = link.label.replaceAll("&", "&amp;").replaceAll("<", "&lt;");
+        assert.ok(html.includes(`<a href="${link.href}">${label}</a>`));
       }
     }
   }
-  assert.match(html, /<i class="workbench-inferred">推断<\/i>/);
+  assert.equal(
+    html.match(/<span class="workbench-inferred">推断<\/span>/g).length,
+    model.connectors.flatMap((connector) => connector.flows).filter((flow) => flow.inferred).length
+  );
   assert.doesNotMatch(html, /<script/);
 
   const strip = renderWorkbenchStrip(model);

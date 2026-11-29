@@ -314,19 +314,9 @@ a.workbench-node-name:hover {
   color: var(--blue);
 }
 
-.workbench-connector:empty::before {
-  display: block;
-  width: 1px;
-  height: 24px;
-  margin: auto;
-  background: var(--line);
-  content: "";
-}
-
 .workbench-inferred {
   color: var(--gold);
   font: 700 9px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-style: normal;
 }
 
 .workbench-stack.is-site-only .workbench-node:not(.has-site) {
@@ -388,7 +378,7 @@ a.workbench-node-name:hover {
   font-size: 12px;
 }
 
-@media (max-width: 1000px) {
+@media (min-width: 721px) and (max-width: 1000px) {
   .workbench-strip {
     grid-template-columns: repeat(3, 1fr);
   }

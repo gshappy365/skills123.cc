@@ -101,6 +101,7 @@ export function buildWorkbenchModel(workbench, lookup) {
   const unmapped = (workbench.unmapped ?? []).map((entry) => {
     const target = lookup.get(siteKey(entry));
     if (!target) throw new Error(`workbench unmapped entry names unknown site content ${siteKey(entry)}`);
+    if (target.status !== "active") throw new Error(`workbench unmapped entry names archived site content ${siteKey(entry)}`);
     return { label: target.label, href: target.href, reason: entry.reason };
   });
 
@@ -143,7 +144,7 @@ function connectorHtml(connector) {
       .map(
         (flow) =>
           `<span><b aria-hidden="true">${flow.arrow}</b>${escapeHtml(flow.label)}${
-            flow.inferred ? '<i class="workbench-inferred">推断</i>' : ""
+            flow.inferred ? '<span class="workbench-inferred">推断</span>' : ""
           }</span>`
       )
       .join("")}

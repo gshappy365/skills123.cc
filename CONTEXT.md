@@ -66,11 +66,11 @@
 
 ## AI 工作台架构
 
-网站中的一级导航对象，按六层组织 AI 工作台里的工具与本站内容：人类 IM 交互层、业务层、Harness 编排层、Harness 层、Skill 组合层、模型层。永久路由为 `/workbench/`，数据来自 `site/assets/data/workbench.json`，页面运行时不请求外部服务。首页在搜索框下方以六层摘要条呈现，每层可用 `/workbench/#<层 id>` 直达。
+网站中的一级导航对象（与技能包、专题知识库这两类一级收录对象并列，本身不是被收录的内容），按六层组织 AI 工作台里的工具与本站内容：人类 IM 交互层、业务层、Harness 编排层、Harness 层、Skill 组合层、模型层。永久路由为 `/workbench/`，数据来自 `site/assets/data/workbench.json`，页面运行时不请求外部服务。首页在搜索框下方以六层摘要条呈现，每层可用 `/workbench/#<层 id>` 直达。
 
 ## 架构节点
 
-架构层内的一个工具或产品。节点的 `origin` 为 `image` 表示来自用户提供的「AI 工作台架构图」，为 `site` 表示本站已收录、图中未画出的技能包，页面标注「站内补充」。节点通过 `siteRefs` 以 `type:id` 引用技能包或专题知识库，不复制名称与链接，且只能引用 `status` 为 `active` 的内容。架构节点进入全局技能搜索，结果类型为「工作台架构」，直达 `/workbench/#node-<节点 id>`。
+架构层内的一个工具或产品。节点的 `origin` 为 `image` 表示来自维护者提供的「AI 工作台架构图」，为 `site` 表示本站已收录、图中未画出的技能包，页面标注「站内补充」；一个 `site` 节点只引用一个技能包，名称与该技能包一致。节点通过 `siteRefs` 以 `type:id` 引用技能包或专题知识库（下称「站内内容」），不复制名称与链接，且只能引用 `status` 为 `active` 的内容。架构节点进入全局技能搜索，结果类型为「工作台架构」，直达 `/workbench/#node-<节点 id>`。
 
 ## 层间流向
 
@@ -78,4 +78,4 @@
 
 ## 图中暂无对应层的站内内容
 
-`workbench.json` 的 `unmapped` 列表，收录六层中没有合适位置的专题知识库。每个 `active` 技能包和专题知识库必须被某个架构节点的 `siteRefs` 引用，或列入 `unmapped`；新增内容时先在架构中定位。该约束由 `tests/workbench-architecture.test.mjs` 检查。
+`workbench.json` 的 `unmapped` 列表，收录六层中没有合适位置的站内内容，同样只能是 `active`。每个 `active` 技能包和专题知识库必须被某个架构节点的 `siteRefs` 引用，或列入 `unmapped`；新增内容时先在架构中定位。该约束由 `tests/workbench-architecture.test.mjs` 检查。

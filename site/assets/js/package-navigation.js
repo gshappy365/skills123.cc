@@ -198,7 +198,7 @@ function bindEvents() {
   });
 }
 
-// 架构条是附加信息：数据缺失或站内引用失效时返回 null，首页只隐藏架构条，不影响技能包目录与搜索。
+// 数据缺失或站内引用失效时返回 null：首页在摘要条位置显示加载提示，不显示「工作台架构」搜索结果。
 function resolveWorkbench(workbench) {
   if (!workbench) return null;
   try {
@@ -209,13 +209,20 @@ function resolveWorkbench(workbench) {
   }
 }
 
-async function init() {
-  const workbenchRequest = fetch("/assets/data/workbench.json?v=20261129-1")
+async function renderWorkbenchStripWhenReady() {
+  // 架构条是附加信息：数据缺失、站内引用失效、请求慢或挂起，都不影响技能包目录与搜索。
+  const workbench = await fetch("/assets/data/workbench.json?v=20261129-1")
     .then((response) => response.json())
     .catch((error) => {
       console.error(error);
       return null;
     });
+  state.workbench = workbench ? resolveWorkbench(workbench) : null;
+  renderWorkbenchStripIndex();
+  renderSearchResults();
+}
+
+async function init() {
   [state.catalog, state.guides] = await Promise.all([
     fetch("/assets/data/catalog.json?v=20261115-1").then((response) => response.json()),
     fetch("/assets/data/guides.json?v=20261114-2").then((response) => response.json()),
@@ -223,16 +230,16 @@ async function init() {
   state.packageSkills = await loadPackageSkills(state.catalog, (url) =>
     fetch(url).then((response) => response.json())
   );
-  state.workbench = resolveWorkbench(await workbenchRequest);
   elements.query.value = state.query;
   renderGroups();
-  renderWorkbenchStripIndex();
   renderSearchResults();
   bindEvents();
+  renderWorkbenchStripWhenReady();
 }
 
 init().catch((error) => {
   console.error(error);
   elements.groups.innerHTML = '<p class="catalogue-load-error">技能包目录暂时无法加载，请稍后重试。</p>';
   elements.groups.setAttribute("aria-busy", "false");
+  elements.workbenchStrip.hidden = true;
 });
