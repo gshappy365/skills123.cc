@@ -1,0 +1,192 @@
+---
+// 首页：先讲清它解决什么问题，再把人分流到「新手三课」和「完整教程」。
+import Site from "../layouts/Site.astro";
+import { BRAND, TAGLINE, navGroups, articleCount, REPO } from "../data/nav.js";
+import { href, groupItems } from "../lib/content.js";
+
+const lessons = groupItems("start").filter((p) => p.href !== "/start");
+const headings = [
+  { id: "tu-pain", text: "你是不是也卡在这里", depth: 2 },
+  { id: "tu-diff", text: "有了它有什么不一样", depth: 2 },
+  { id: "tu-flow", text: "它怎么干活", depth: 2 },
+  { id: "tu-lessons", text: "新手只要三课", depth: 2 },
+  { id: "tu-paths", text: "两条路，自己选", depth: 2 },
+  { id: "tu-fit", text: "适不适合你", depth: 2 },
+  { id: "tu-inside", text: "站里有什么", depth: 2 },
+];
+
+const PAIN = [
+  { t: "「这个网站做得真好看，我也想要一个」", d: "截图存了一堆，真动手时不知道布局、字体、间距是怎么定的。" },
+  { t: "「这个小游戏是怎么做出来的？」", d: "想学它的玩法和结构，只能靠肉眼一帧一帧看，看完还是说不清。" },
+  { t: "「让 AI 照着做一个」", d: "它没看过原件，做出来的只是凭印象猜的版本，越改越不像。" },
+  { t: "「做完怎么知道像不像？」", d: "靠感觉对照，说不出哪里差了多少，也没法一轮一轮收敛。" },
+];
+
+const DIFF = [
+  ["先看什么", "凭眼睛扫一遍，记住多少算多少", "用检查工具研究原件，每个结论都带证据"],
+  ["怎么让 AI 做", "口头描述一句「照着这个做」", "带着研究证据建一个新项目，技术栈你说了算"],
+  ["像不像", "自己来回切换窗口对比", "网页按三种屏宽比对、游戏跑自检，列出不一致的地方"],
+  ["不满意怎么办", "从头再描述一遍", "继续提要求，在同一个项目文件夹里接着收敛"],
+  ["谁在干活", "只有你在看", "你电脑上已登录的编码 agent（首选 Claude Code）"],
+];
+
+const FLOW = [
+  { n: "1", t: "研究", d: "检查原件在各种宽度下的页面、代码、文件和运行方式" },
+  { n: "2", t: "构建", d: "编码 agent 用你指定的语言、框架或引擎建新项目" },
+  { n: "3", t: "检查", d: "把构建成果与原件比对，列出还不一致的地方" },
+  { n: "4", t: "就绪", d: "打开、试玩或预览，或者继续提要求让它接着收敛" },
+];
+
+const CAT_ORDER = ["start", "guide", "howto", "wiki", "faq", "reference"];
+const inside = CAT_ORDER.map((id) => navGroups.find((g) => g.id === id)).filter(Boolean);
+---
+
+<Site title={BRAND} description={TAGLINE} headings={headings} activeHref="/">
+  <div class="tu-home">
+    <section class="tu-hero">
+      <p class="tu-hero__eyebrow">非官方中文教程 · 依据官方文档 · {articleCount} 篇</p>
+      <h1>看清它怎么做的，<br />再让 AI 造一个自己的</h1>
+      <p class="tu-hero__lead">
+        <strong>Craft Anything</strong> 是一个纯 Rust 写的开源「净室引擎」：把网站、应用或游戏指给它，说清你想要什么，
+        它用真实的检查工具研究原件，让你电脑上已登录的编码 agent 建一个新项目，再把结果与原件比对、反复收敛。
+        简单说：<mark>先看懂，再做自己的版本，而且不是靠猜。</mark>
+      </p>
+      <div class="tu-hero__cta">
+        <a class="tu-btn" href={href("/start/what")}>新手三课，20 分钟 <i data-xxd-icon="ArrowRight" data-size="16"></i></a>
+        <a class="tu-btn tu-btn--ghost" href={href("/guide/what")}>我会配环境，看完整教程</a>
+        <a class="tu-btn tu-btn--plain" href={href("/reference/fit")}>先判断适不适合我</a>
+      </div>
+      <p class="tu-hero__note">本站不是官方文档。命令、参数与行为以 <a href={REPO} target="_blank" rel="noreferrer">官方仓库</a> 为准。</p>
+    </section>
+
+    <div class="tu-note tu-note--amber tu-home__warn">
+      <strong>先说清楚三件事</strong>
+      <p>它<strong>不绕过 DRM、登录或反作弊</strong>，只该用在你拥有或获准检查的软件上；<strong>构建需要你电脑上有一个已登录的编码 agent</strong>，首选 Claude Code，用你自己的登录；它目前<strong>还是早期 alpha</strong>：安装包已经公开发布，今天能跑通的是「网站 / 应用 / 游戏 + Claude Code」这条主线，其他编码 agent 和 API 密钥构建多数还没真机验证过。</p>
+    </div>
+
+    <section class="tu-section">
+      <h2 id="tu-pain">你是不是也卡在这里</h2>
+      <ul class="tu-pains">
+        {PAIN.map((p) => (
+          <li><strong>{p.t}</strong><span>{p.d}</span></li>
+        ))}
+      </ul>
+      <p class="tu-section__lead">问题通常不在 AI 不够聪明，而在<mark>它没有原件的证据，只能凭印象拼一个</mark>。Craft Anything 补的就是「研究 → 带证据地构建 → 比对」这一段。</p>
+    </section>
+
+    <section class="tu-section">
+      <h2 id="tu-diff">有了它有什么不一样</h2>
+      <div class="tu-table-wrap">
+        <table class="tu-table">
+          <thead><tr><th>哪一步</th><th>自己对着做</th><th>用 Craft Anything</th></tr></thead>
+          <tbody>
+            {DIFF.map(([a, b, c]) => (
+              <tr><th>{a}</th><td>{b}</td><td class="tu-table__hi">{c}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="tu-section">
+      <h2 id="tu-flow">它怎么干活</h2>
+      <ol class="tu-flow">
+        {FLOW.map((f) => (
+          <li><span class="tu-flow__n">{f.n}</span><strong>{f.t}</strong><span>{f.d}</span></li>
+        ))}
+      </ol>
+      <p class="tu-section__lead">四步里该你拍板的地方，它会用大白话提问或先征求同意。完整链路（两种模式、净室与深度、证据与置信度、项目文件夹）在 <a href={href("/reference/flow")}>概念全景图</a>。</p>
+    </section>
+
+    <section class="tu-section">
+      <h2 id="tu-lessons">新手只要三课</h2>
+      <p class="tu-section__lead">不写代码也能顺着走完。每课都写了「你应该看到什么」，不对也有地方查。</p>
+      <div class="tu-lessons">
+        {lessons.map((l) => (
+          <a class="tu-lesson" href={href(l.href)}>
+            <span class="tu-lesson__n">{l.nav_order}</span>
+            <span class="tu-lesson__body">
+              <strong>{l.title}</strong>
+              <span>{l.description}</span>
+            </span>
+            <span class="tu-lesson__min">{l.reading_minutes} 分钟 <i data-xxd-icon="ArrowRight" data-size="14"></i></span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="tu-section">
+      <h2 id="tu-paths">两条路，自己选</h2>
+      <div class="tu-paths">
+        <a class="tu-path" href={href("/start")}>
+          <span class="tu-path__k">不写代码</span>
+          <strong>从这里开始</strong>
+          <span>三课 20 分钟：它能帮你什么 → 装上它 → 第一次重建怎么确认成功。只记一句话：<em>先 doctor，再 rebuild</em>。</span>
+          <span class="tu-path__go">进入新手入门 <i data-xxd-icon="ArrowRight" data-size="14"></i></span>
+        </a>
+        <a class="tu-path" href={href("/guide")}>
+          <span class="tu-path__k">会配环境</span>
+          <strong>看完整教程</strong>
+          <span>九步：它是什么 → 准备 → 安装 → 连接编码 agent → 简单与进阶 → 四个阶段 → 项目文件夹 → MCP → 安全与边界。</span>
+          <span class="tu-path__go">进入完整教程 <i data-xxd-icon="ArrowRight" data-size="14"></i></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="tu-section">
+      <h2 id="tu-fit">适不适合你</h2>
+      <div class="tu-fit">
+        <div class="tu-fit__card tu-fit__card--yes">
+          <strong>适合</strong>
+          <ul>
+            <li>看到一个网站或小游戏，想弄清它怎么做的，再做一个自己的版本</li>
+            <li>电脑上已经有登录好的编码 agent（首选 Claude Code）</li>
+            <li>愿意在自己的项目文件夹里看证据、回答提问、逐条批准操作</li>
+            <li>想在自己的工具里用它的 300 多个检查工具（CLI 子命令或 MCP）</li>
+          </ul>
+        </div>
+        <div class="tu-fit__card tu-fit__card--no">
+          <strong>先别用</strong>
+          <ul>
+            <li>想一键扒别人的源码或素材直接拿来用（它不这么做）</li>
+            <li>想绕过登录、DRM 或反作弊（它绝不绕过）</li>
+            <li>电脑上没有任何编码 agent，也不打算装</li>
+            <li>需要一个成熟稳定的产品（它还在早期 alpha）</li>
+          </ul>
+        </div>
+      </div>
+      <p class="tu-section__lead">拿不准就看 <a href={href("/reference/fit")}>适不适合你</a>，两分钟有结论。</p>
+    </section>
+
+    <section class="tu-section">
+      <h2 id="tu-inside">站里有什么</h2>
+      <div class="tu-cats">
+        {inside.map((g) => (
+          <a class="tu-cat" href={g.href}>
+            <span class="tu-cat__top"><i data-xxd-icon={g.icon} data-size="20"></i><span>{g.count} 页</span></span>
+            <strong>{g.short}</strong>
+            <span class="tu-cat__sum">{g.sum}</span>
+            <span class="tu-cat__go">进入 <i data-xxd-icon="ArrowRight" data-size="14"></i></span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="tu-section">
+      <h2>现在就跑两条命令</h2>
+      <p class="tu-section__lead">装好命令行工具后，先用 <code>doctor</code> 看安装、编码 agent 和引擎缺不缺什么；没缺的就从命令行重建一个最简单的目标。</p>
+      <div class="tu-codewrap">
+        <pre><code>craft-anything-cli doctor
+craft-anything-cli rebuild https://example.com "复刻这个网站"</code></pre>
+      </div>
+      <p class="tu-section__lead">重建过程中要你拍板的问题会直接在终端里问。想在自己的 AI 工具里用它？<code>craft-anything-cli mcp</code> 把全部工具提供给任何 MCP 客户端，做法见 <a href={href("/howto/mcp-client")}>在 MCP 客户端里用</a>。</p>
+    </section>
+
+    <footer class="tu-home__foot">
+      <p>
+        非官方中文教程。内容依据官方仓库的 <code>README.md</code>、<code>README.zh.md</code> 与 <code>docs/</code> 目录；
+        信息架构参考自公开的 xxd-pstack 教程方法。详见 <a href={href("/reference/about")}>关于与致谢</a>。
+      </p>
+    </footer>
+  </div>
+</Site>
