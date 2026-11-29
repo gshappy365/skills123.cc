@@ -2,13 +2,13 @@ import {
   buildPackageGroups,
   loadPackageSkills,
   searchCatalogue,
-} from "./catalogue-search.js?v=20261129-1";
+} from "./catalogue-search.js?v=20261129-2";
 import {
   buildWorkbenchModel,
   createWorkbenchLookup,
   renderWorkbenchStrip,
   searchWorkbench,
-} from "./workbench-architecture.js?v=20261129-1";
+} from "./workbench-architecture.js?v=20261129-2";
 
 const state = {
   catalog: null,
@@ -211,7 +211,7 @@ function resolveWorkbench(workbench) {
 
 async function renderWorkbenchStripWhenReady() {
   // 架构条是附加信息：数据缺失、站内引用失效、请求慢或挂起，都不影响技能包目录与搜索。
-  const workbench = await fetch("/assets/data/workbench.json?v=20261129-1")
+  const workbench = await fetch("/assets/data/workbench.json?v=20261129-2")
     .then((response) => response.json())
     .catch((error) => {
       console.error(error);

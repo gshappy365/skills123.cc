@@ -488,15 +488,11 @@ test("workbench architecture renders on home and its own page", async () => {
   const nodeCount = await page.locator(".workbench-node").count();
   const siteNodeCount = await page.locator(".workbench-node.has-site").count();
   assert.ok(siteNodeCount > 0 && siteNodeCount < nodeCount);
-  assert.ok((await page.locator(".workbench-node-origin").count()) > 0);
   assert.equal(
     await page.locator(".workbench-stack .workbench-inferred").count(),
     await page.locator(".workbench-connector").count() - 3
   );
-  assert.equal(
-    await page.locator("#workbench-unmapped a").getAttribute("href"),
-    "/guides/rea-handbook/"
-  );
+  assert.equal(await page.locator("#workbench-unmapped").innerText(), "");
   await page.locator("#workbench-site-toggle").click();
   assert.equal(await page.locator("#workbench-site-toggle").getAttribute("aria-pressed"), "true");
   assert.equal(
@@ -507,6 +503,24 @@ test("workbench architecture renders on home and its own page", async () => {
     () => document.documentElement.scrollWidth > document.documentElement.clientWidth
   );
   assert.equal(horizontalOverflow, false);
+
+  // 业务层的「资产调研」是站内节点：点名称进入列表页，列出它引用的技能包。
+  await page.goto(`${baseUrl}/workbench/#node-asset-research`, { waitUntil: "networkidle" });
+  await page.waitForSelector(".workbench-layer");
+  assert.equal(await page.locator(".is-target").getAttribute("id"), "node-asset-research");
+  await page.locator("#node-asset-research .workbench-node-name").click();
+  await page.waitForSelector("#workbench-list .package-index-row");
+  assert.equal(new URL(page.url()).pathname, "/workbench/asset-research/");
+  const listRows = page.locator("#workbench-list .package-index-row");
+  assert.equal(await listRows.count(), 3);
+  assert.deepEqual(
+    await listRows.evaluateAll((rows) => rows.map((row) => row.getAttribute("href"))),
+    ["/packages/wigolo/", "/packages/last30days/", "/packages/investment-research/"]
+  );
+  assert.equal(await page.locator("#workbench-list").getAttribute("aria-busy"), "false");
+  await listRows.nth(2).click();
+  await page.waitForLoadState("networkidle");
+  assert.equal(new URL(page.url()).pathname, "/packages/investment-research/");
   await page.close();
 
   // workbench.json 慢或挂起时，技能包目录照常先渲染。

@@ -247,15 +247,6 @@ a.workbench-node-name:hover {
   font: 11px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-.workbench-node-origin {
-  margin-left: auto;
-  padding: 3px 6px;
-  border-radius: 3px;
-  background: var(--gold);
-  color: white;
-  font: 700 9px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
-}
-
 .workbench-node p {
   margin: 6px 0 0;
   color: var(--muted);
@@ -286,6 +277,25 @@ a.workbench-node-name:hover {
 
 .workbench-node-site a:hover {
   text-decoration: underline;
+}
+
+.workbench-node-site a.workbench-list-link {
+  color: #153f34;
+  background: #f4f0e6;
+  font-weight: 700;
+}
+
+.workbench-back {
+  margin: 0 0 10px;
+  font-size: 12px;
+}
+
+.workbench-back a {
+  color: var(--blue);
+}
+
+.workbench-list-index {
+  border-bottom: 1px solid var(--line);
 }
 
 .workbench-connector {

@@ -5,7 +5,9 @@ import {
   buildWorkbenchModel,
   createWorkbenchLookup,
   findUncoveredWorkbenchContent,
+  findWorkbenchNode,
   renderWorkbenchLayers,
+  renderWorkbenchList,
   renderWorkbenchStrip,
   renderWorkbenchUnmapped,
   searchWorkbench,
@@ -48,18 +50,47 @@ test("every active package and guide is placed in the architecture", async () =>
   const { workbench, lookup, model } = await loadFixtures();
   assert.deepEqual(findUncoveredWorkbenchContent(workbench, lookup), []);
 
-  // 图中没有画出的站内技能包必须标明来源，并且名称与目录一致。
-  for (const node of model.layers.flatMap((layer) => layer.nodes).filter((item) => item.origin === "site")) {
-    assert.equal(node.siteRefs.length, 1);
-    assert.equal(node.siteRefs[0].type, "package");
-    assert.equal(node.name, lookup.get(`package:${node.siteRefs[0].id}`).label, node.id);
-  }
+  assert.deepEqual(model.unmapped, []);
+  assert.equal(renderWorkbenchUnmapped(model), "");
+});
 
+test("a node with a list page leads to a page that lists its site content", async () => {
+  const { workbench, lookup, model } = await loadFixtures();
+  const node = findWorkbenchNode(model, "asset-research");
+  assert.ok(node);
+  assert.equal(node.listPath, "/workbench/asset-research/");
+
+  const html = renderWorkbenchLayers(model);
+  assert.ok(html.includes('<a class="workbench-node-name" href="/workbench/asset-research/">资产调研</a>'));
+  assert.ok(html.includes('href="/workbench/asset-research/">3 项站内内容 · 查看列表 →</a>'));
+
+  const list = renderWorkbenchList(model, "asset-research");
   assert.deepEqual(
-    model.unmapped.map((entry) => entry.href),
-    ["/guides/rea-handbook/"]
+    [...list.matchAll(/class="package-index-row" href="([^"]+)"/g)].map((match) => match[1]),
+    node.siteLinks.map((link) => link.href)
   );
-  assert.match(renderWorkbenchUnmapped(model), /href="\/guides\/rea-handbook\/"/);
+  assert.match(list, /11 SKILLS<br>4 TAGS/);
+  assert.ok(list.includes("<h3>Serenity.skill</h3>"));
+
+  // 每个声明了列表页的节点都有对应的静态页面，页面上的节点 id 与数据一致。
+  const page = await readFile(new URL("workbench/asset-research/index.html", site), "utf8");
+  assert.match(page, /id="workbench-list" data-node="asset-research"/);
+
+  const emptyList = {
+    ...workbench,
+    layers: workbench.layers.map((layer) =>
+      layer.id === "business"
+        ? { ...layer, nodes: layer.nodes.map((item) => (item.id === "cad" ? { ...item, listPage: true } : item)) }
+        : layer
+    ),
+  };
+  assert.throws(() => buildWorkbenchModel(emptyList, lookup), /node "cad" declares a list page without site content/);
+  assert.throws(() => renderWorkbenchList(model, "nope"), /has no node "nope"/);
+
+  // 普通站内节点不生成列表页，名称仍指向官网。
+  const shopify = findWorkbenchNode(model, "shopify");
+  assert.equal(shopify.listPath, null);
+  assert.ok(html.includes('href="https://www.shopify.com/" target="_blank" rel="noopener"'));
 });
 
 test("the model refuses dangling or archived site references and non-adjacent flows", async () => {
@@ -116,6 +147,8 @@ test("rendered layers and home strip are anchors for every layer and node, with 
     assert.ok(html.includes(`id="${layer.id}" data-layer="${layer.id}"`));
     for (const node of layer.nodes) {
       assert.ok(html.includes(`id="${node.domId}"`));
+      // 有列表页的节点用一条「查看列表」链接代替逐项链接。
+      if (node.listPath) continue;
       for (const link of node.siteLinks) {
         const label = link.label.replaceAll("&", "&amp;").replaceAll("<", "&lt;");
         assert.ok(html.includes(`<a href="${link.href}">${label}</a>`));
@@ -143,7 +176,7 @@ test("rendered layers and home strip are anchors for every layer and node, with 
           name: "<script>",
           nameEn: "x",
           role: "r",
-          nodes: [{ id: "n", name: `"><img src=x onerror=1>`, detail: "&", origin: "image" }],
+          nodes: [{ id: "n", name: `"><img src=x onerror=1>`, detail: "&" }],
         },
         { id: "b", order: 2, name: "B", nameEn: "y", role: "r", nodes: [] },
       ],
@@ -168,7 +201,7 @@ test("global search finds architecture nodes by name, vendor, layer and linked s
 
   assert.deepEqual(
     searchWorkbench(model, "腾讯").map((node) => node.id),
-    ["teamai-cli"]
+    ["teamai-cli", "workbuddy"]
   );
   assert.ok(searchWorkbench(model, "编排").every((node) => node.layerName === "Harness 编排层"));
   assert.deepEqual(

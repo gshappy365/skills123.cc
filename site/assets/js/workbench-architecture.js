@@ -36,15 +36,23 @@ export function createWorkbenchLookup({ catalog, guides = [] }) {
   const lookup = new Map();
   for (const pkg of catalog.packages) {
     lookup.set(`package:${pkg.id}`, {
+      type: "package",
       label: pkg.name,
       href: `/packages/${encodeURIComponent(pkg.id)}/`,
+      description: pkg.description,
+      skillCount: pkg.skillCount,
+      tagCount: pkg.tags.length,
       status: pkg.status,
     });
   }
   for (const guide of guides) {
     lookup.set(`guide:${guide.id}`, {
+      type: "guide",
       label: guide.name,
       href: guide.href,
+      description: guide.description,
+      articleCount: guide.articleCount,
+      topicCount: guide.topicCount,
       status: "active",
     });
   }
@@ -56,8 +64,16 @@ function resolveSiteLinks(refs, lookup, nodeId) {
     const entry = lookup.get(siteKey(ref));
     if (!entry) throw new Error(`workbench node "${nodeId}" references unknown site content ${siteKey(ref)}`);
     if (entry.status !== "active") throw new Error(`workbench node "${nodeId}" references archived site content ${siteKey(ref)}`);
-    return { label: entry.label, href: entry.href };
+    return { ...entry };
   });
+}
+
+export function workbenchListPath(nodeId) {
+  return `${WORKBENCH_PATH}${encodeURIComponent(nodeId)}/`;
+}
+
+export function findWorkbenchNode(model, nodeId) {
+  return model.layers.flatMap((layer) => layer.nodes).find((node) => node.id === nodeId) ?? null;
 }
 
 export function buildWorkbenchModel(workbench, lookup) {
@@ -70,10 +86,13 @@ export function buildWorkbenchModel(workbench, lookup) {
     nodes: layer.nodes.map((node) => {
       if (seenNodes.has(node.id)) throw new Error(`workbench node id "${node.id}" must be unique`);
       seenNodes.add(node.id);
+      const siteLinks = resolveSiteLinks(node.siteRefs, lookup, node.id);
+      if (node.listPage && !siteLinks.length) throw new Error(`workbench node "${node.id}" declares a list page without site content`);
       return {
         ...node,
         domId: workbenchNodeDomId(node.id),
-        siteLinks: resolveSiteLinks(node.siteRefs, lookup, node.id),
+        siteLinks,
+        listPath: node.listPage ? workbenchListPath(node.id) : null,
       };
     }),
   }));
@@ -121,21 +140,47 @@ export function findUncoveredWorkbenchContent(workbench, lookup) {
 }
 
 function nodeHtml(node) {
-  const name = node.href
-    ? `<a class="workbench-node-name" href="${escapeHtml(node.href)}" target="_blank" rel="noopener">${escapeHtml(node.name)}</a>`
-    : `<span class="workbench-node-name">${escapeHtml(node.name)}</span>`;
+  // 有列表页的节点名称指向站内列表页，其余有外链的节点在新标签页打开官网。
+  const name = node.listPath
+    ? `<a class="workbench-node-name" href="${escapeHtml(node.listPath)}">${escapeHtml(node.name)}</a>`
+    : node.href
+      ? `<a class="workbench-node-name" href="${escapeHtml(node.href)}" target="_blank" rel="noopener">${escapeHtml(node.name)}</a>`
+      : `<span class="workbench-node-name">${escapeHtml(node.name)}</span>`;
   const vendor = node.vendor ? `<small>${escapeHtml(node.vendor)}</small>` : "";
   const detail = node.detail ? `<p>${escapeHtml(node.detail)}</p>` : "";
-  const origin = node.origin === "site" ? `<span class="workbench-node-origin">站内补充</span>` : "";
-  const siteLinks = node.siteLinks.length
-    ? `<div class="workbench-node-site"><span>站内</span>${node.siteLinks
-        .map((link) => `<a href="${escapeHtml(link.href)}">${escapeHtml(link.label)}</a>`)
-        .join("")}</div>`
-    : "";
+  const siteLinks = node.listPath
+    ? `<div class="workbench-node-site"><a class="workbench-list-link" href="${escapeHtml(node.listPath)}">${node.siteLinks.length} 项站内内容 · 查看列表 →</a></div>`
+      : node.siteLinks.length
+        ? `<div class="workbench-node-site"><span>站内</span>${node.siteLinks
+            .map((link) => `<a href="${escapeHtml(link.href)}">${escapeHtml(link.label)}</a>`)
+            .join("")}</div>`
+        : "";
   return `<li class="workbench-node${node.siteLinks.length ? " has-site" : ""}" id="${escapeHtml(node.domId)}">
-    <div class="workbench-node-head">${name}${vendor}${origin}</div>
+    <div class="workbench-node-head">${name}${vendor}</div>
     ${detail}${siteLinks}
   </li>`;
+}
+
+// 业务列表页：把一个节点引用的站内内容按首页技能包行的样式列出来。
+// 行的类名沿用 package-index-row，样式来自 package-navigation.css。
+export function renderWorkbenchList(model, nodeId) {
+  const node = findWorkbenchNode(model, nodeId);
+  if (!node) throw new Error(`workbench has no node "${nodeId}"`);
+  return node.siteLinks
+    .map((link) => {
+      const [primary, secondary] =
+        link.type === "package"
+          ? [`${link.skillCount} SKILLS`, `${link.tagCount} TAGS`]
+          : [`${link.articleCount} ARTICLES`, `${link.topicCount} TOPICS`];
+      const action = link.type === "package" ? "进入工作台 →" : "进入专题 →";
+      return `<a class="package-index-row" href="${escapeHtml(link.href)}">
+        <h3>${escapeHtml(link.label)}</h3>
+        <p>${escapeHtml(link.description)}</p>
+        <span class="package-metrics">${escapeHtml(primary)}<br>${escapeHtml(secondary)}</span>
+        <strong>${action}</strong>
+      </a>`;
+    })
+    .join("");
 }
 
 function connectorHtml(connector) {

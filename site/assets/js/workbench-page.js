@@ -2,13 +2,16 @@ import {
   buildWorkbenchModel,
   createWorkbenchLookup,
   renderWorkbenchLayers,
+  renderWorkbenchList,
   renderWorkbenchUnmapped,
-} from "./workbench-architecture.js?v=20261129-1";
+} from "./workbench-architecture.js?v=20261129-2";
 
+// 架构页有 #workbench-stack；业务列表页有 #workbench-list[data-node]。
 const elements = {
   stack: document.querySelector("#workbench-stack"),
   unmapped: document.querySelector("#workbench-unmapped"),
   toggle: document.querySelector("#workbench-site-toggle"),
+  list: document.querySelector("#workbench-list"),
 };
 
 async function fetchJson(url) {
@@ -17,7 +20,7 @@ async function fetchJson(url) {
 
 async function loadModel() {
   const [workbench, catalog, guides] = await Promise.all([
-    fetchJson("/assets/data/workbench.json?v=20261129-1"),
+    fetchJson("/assets/data/workbench.json?v=20261129-2"),
     fetchJson("/assets/data/catalog.json?v=20261115-1"),
     fetchJson("/assets/data/guides.json?v=20261114-2"),
   ]);
@@ -48,8 +51,21 @@ function bindEvents() {
   window.addEventListener("hashchange", highlightTarget);
 }
 
+function fail(message) {
+  console.error(message);
+  const container = elements.stack ?? elements.list;
+  container.setAttribute("aria-busy", "false");
+  const notice = `<p class="workbench-load-error">${message}</p>`;
+  container.innerHTML = elements.stack ? `<li>${notice}</li>` : notice;
+}
+
 async function init() {
   const model = await loadModel();
+  if (elements.list) {
+    elements.list.innerHTML = renderWorkbenchList(model, elements.list.dataset.node);
+    elements.list.setAttribute("aria-busy", "false");
+    return;
+  }
   elements.stack.innerHTML = renderWorkbenchLayers(model);
   elements.stack.setAttribute("aria-busy", "false");
   elements.unmapped.innerHTML = renderWorkbenchUnmapped(model);
@@ -58,7 +74,5 @@ async function init() {
 }
 
 init().catch((error) => {
-  console.error(error);
-  elements.stack.setAttribute("aria-busy", "false");
-  elements.stack.innerHTML = '<li class="workbench-load-error">架构图暂时无法加载，请稍后重试。</li>';
+  fail(error instanceof Error ? error.message : String(error));
 });
