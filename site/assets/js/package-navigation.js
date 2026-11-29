@@ -2,12 +2,19 @@ import {
   buildPackageGroups,
   loadPackageSkills,
   searchCatalogue,
-} from "./catalogue-search.js?v=20261115-1";
+} from "./catalogue-search.js?v=20261129-3";
+import {
+  buildWorkbenchModel,
+  createWorkbenchLookup,
+  renderWorkbenchStrip,
+  searchWorkbench,
+} from "./workbench-architecture.js?v=20261129-3";
 
 const state = {
   catalog: null,
   packageSkills: {},
   guides: [],
+  workbench: null,
   query: new URL(location.href).searchParams.get("q") ?? "",
 };
 
@@ -16,11 +23,14 @@ const elements = {
   form: document.querySelector("#catalogue-search-form"),
   groups: document.querySelector("#package-group-index"),
   topicGuides: document.querySelector("#topic-guides"),
+  workbenchStrip: document.querySelector("#workbench-strip"),
+  workbenchLayers: document.querySelector("#workbench-layers"),
   results: document.querySelector("#catalogue-results"),
   resultCount: document.querySelector("#result-count"),
   packageResults: document.querySelector("#package-results"),
   skillResults: document.querySelector("#skill-results"),
   guideResults: document.querySelector("#guide-results"),
+  workbenchResults: document.querySelector("#workbench-results"),
   noResults: document.querySelector("#catalogue-no-results"),
   clearSearch: document.querySelector("#clear-catalogue-search"),
 };
@@ -79,6 +89,14 @@ function renderGroups() {
   elements.groups.setAttribute("aria-busy", "false");
 }
 
+function renderWorkbenchStripIndex() {
+  elements.workbenchLayers.setAttribute("aria-busy", "false");
+  elements.workbenchLayers.innerHTML = state.workbench
+    ? renderWorkbenchStrip(state.workbench)
+    : '<li class="workbench-strip-load-error">架构图暂时无法加载，请稍后重试。</li>';
+  elements.workbenchLayers.style.setProperty("--layer-count", state.workbench?.layers.length ?? 1);
+}
+
 function resultSummary(skill) {
   return skill.descriptionZh ?? skill.description ?? skill.descriptionEn ?? "";
 }
@@ -89,6 +107,7 @@ function renderSearchResults() {
   elements.results.hidden = !searching;
   elements.groups.hidden = searching;
   elements.topicGuides.hidden = searching;
+  elements.workbenchStrip.hidden = searching;
   if (!searching) return;
 
   const { packageMatches, skillMatches, guideMatches } = searchCatalogue({
@@ -97,7 +116,8 @@ function renderSearchResults() {
     guides: state.guides,
     query: normalizedQuery,
   });
-  const total = packageMatches.length + skillMatches.length + guideMatches.length;
+  const workbenchMatches = searchWorkbench(state.workbench, normalizedQuery);
+  const total = packageMatches.length + skillMatches.length + guideMatches.length + workbenchMatches.length;
   elements.resultCount.textContent = total;
   elements.noResults.hidden = total > 0;
 
@@ -136,6 +156,18 @@ function renderSearchResults() {
         )
         .join("")}</section>`
     : "";
+
+  elements.workbenchResults.innerHTML = workbenchMatches.length
+    ? `<section class="result-group"><h3>工作台架构 · ${workbenchMatches.length}</h3>${workbenchMatches
+        .map(
+          (node) => `<a class="catalogue-result workbench-result" href="${escapeHtml(node.href)}">
+            <span class="result-type">工作台架构</span>
+            <div><strong>${escapeHtml(node.name)}</strong><p>${escapeHtml(node.detail)}</p></div>
+            <small>${escapeHtml(node.layerName)}</small><b>查看 →</b>
+          </a>`
+        )
+        .join("")}</section>`
+    : "";
 }
 
 function syncQueryUrl() {
@@ -167,6 +199,30 @@ function bindEvents() {
   });
 }
 
+// 数据缺失或站内引用失效时返回 null：首页在摘要条位置显示加载提示，不显示「工作台架构」搜索结果。
+function resolveWorkbench(workbench) {
+  if (!workbench) return null;
+  try {
+    return buildWorkbenchModel(workbench, createWorkbenchLookup({ catalog: state.catalog, guides: state.guides }));
+  } catch (error) {
+    console.error(error);
+    return null;
+  }
+}
+
+async function renderWorkbenchStripWhenReady() {
+  // 架构条是附加信息：数据缺失、站内引用失效、请求慢或挂起，都不影响技能包目录与搜索。
+  const workbench = await fetch("/assets/data/workbench.json?v=20261129-3")
+    .then((response) => response.json())
+    .catch((error) => {
+      console.error(error);
+      return null;
+    });
+  state.workbench = workbench ? resolveWorkbench(workbench) : null;
+  renderWorkbenchStripIndex();
+  renderSearchResults();
+}
+
 async function init() {
   [state.catalog, state.guides] = await Promise.all([
     fetch("/assets/data/catalog.json?v=20261115-1").then((response) => response.json()),
@@ -179,10 +235,12 @@ async function init() {
   renderGroups();
   renderSearchResults();
   bindEvents();
+  renderWorkbenchStripWhenReady();
 }
 
 init().catch((error) => {
   console.error(error);
   elements.groups.innerHTML = '<p class="catalogue-load-error">技能包目录暂时无法加载，请稍后重试。</p>';
   elements.groups.setAttribute("aria-busy", "false");
+  elements.workbenchStrip.hidden = true;
 });
