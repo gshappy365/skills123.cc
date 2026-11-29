@@ -1,0 +1,319 @@
+{
+  "version": "1.0.0",
+  "title": "AI 工作台架构图",
+  "subtitle": "从人类 IM 入口、业务场景、编排与执行层到 Skill 组合与底座模型的六层协作全景。",
+  "layers": [
+    {
+      "id": "human-im",
+      "number": "01",
+      "name": "人类 IM 交流层",
+      "nameEn": "Human IM Interaction Layer",
+      "accent": "terracotta",
+      "summary": "人类发出意图、接收进度通知与介入审批的高频对话入口，也是常驻个人智能体的交互面。",
+      "flowsToNext": [
+        { "direction": "down", "label": "用户输入 / 通知" },
+        { "direction": "up", "label": "场景调用" }
+      ]
+    },
+    {
+      "id": "business",
+      "number": "02",
+      "name": "业务层",
+      "nameEn": "Business Layer",
+      "accent": "plum",
+      "summary": "直接产生商业结果与内容资产的业务工作域，向上承接用户需求，向下驱动自动化编排。",
+      "flowsToNext": [
+        { "direction": "up", "label": "交互 / 通知" },
+        { "direction": "up", "label": "编排与同步" },
+        { "direction": "down", "label": "任务与协作编排" }
+      ]
+    },
+    {
+      "id": "orchestration",
+      "number": "03",
+      "name": "Harness 编排层",
+      "nameEn": "Harness Orchestration Layer",
+      "accent": "teal",
+      "summary": "多 Agent 并行调度、团队上下文共享、授权状态机、频道协作与团队配置 Git 同步的控制平面。",
+      "flowsToNext": [
+        { "direction": "down", "label": "任务派发与工作区隔离" },
+        { "direction": "down", "label": "执行与封装" }
+      ]
+    },
+    {
+      "id": "harness",
+      "number": "04",
+      "name": "Harness 层",
+      "nameEn": "Harness Layer",
+      "accent": "navy",
+      "summary": "把底座模型封装为可读写代码、执行终端命令、运行测试与自我恢复的本地或云端代理运行时。",
+      "flowsToNext": [
+        { "direction": "both", "label": "装载技能与工具协议" },
+        { "direction": "down", "label": "执行与封装" }
+      ]
+    },
+    {
+      "id": "skills",
+      "number": "05",
+      "name": "Skill 组合层",
+      "nameEn": "Skill Composition Layer",
+      "accent": "ochre",
+      "summary": "将工程方法、审查原则、调试协议与领域工作流沉淀为可复用、可组合的技能包和插件。",
+      "flowsToNext": [
+        { "direction": "down", "label": "提示编排、规则注入与能力调用" }
+      ]
+    },
+    {
+      "id": "models",
+      "number": "06",
+      "name": "模型层",
+      "nameEn": "Model Layer",
+      "accent": "forest",
+      "summary": "提供深度推理、长上下文理解、多模态感知与代码生成能力的前沿大语言模型底座。",
+      "flowsToNext": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "slack",
+      "layerId": "human-im",
+      "name": "Slack",
+      "subtitle": "团队频道与 Bot 触发入口",
+      "kind": "workbench-guide",
+      "href": "/workbench/slack/",
+      "officialUrl": "https://slack.com/",
+      "summary": "通过频道 @mention、Thread 讨论与 Slash Command 触发编排层机器人，并在原线程回收 PR 与任务状态。",
+      "tags": ["IM", "Slack", "Bot", "频道协作", "Webhook", "通知"],
+      "connectsTo": ["shopify", "ai-marketing", "orca", "raft-build"]
+    },
+    {
+      "id": "wechat",
+      "layerId": "human-im",
+      "name": "微信",
+      "subtitle": "中文高频触达与轻量指令入口",
+      "kind": "workbench-guide",
+      "href": "/workbench/wechat/",
+      "officialUrl": "https://work.weixin.qq.com/",
+      "summary": "面向中文个人与企业微信场景的消息触达层，适合移动端快速派发内容、营销与审批确认指令。",
+      "tags": ["IM", "微信", "企业微信", "移动端", "消息入口", "审批"],
+      "connectsTo": ["shopify", "ai-marketing", "aigc"]
+    },
+    {
+      "id": "lark",
+      "layerId": "human-im",
+      "name": "飞书 (Lark)",
+      "subtitle": "群聊、多维表格与审批协同入口",
+      "kind": "workbench-guide",
+      "href": "/workbench/lark/",
+      "officialUrl": "https://www.feishu.cn/",
+      "summary": "将群聊事件、文档上下文与审批卡片接入编排层，可直接作为 dsh-superagent 等主动式智能体的触发源。",
+      "tags": ["IM", "飞书", "Lark", "机器人", "卡片审批", "研发协作"],
+      "connectsTo": ["ai-marketing", "aigc", "dsh-superagent", "teamai-cli"]
+    },
+    {
+      "id": "personal-agent",
+      "layerId": "human-im",
+      "name": "Personal Agent",
+      "subtitle": "Muse、Grok bot、ChatGPT Dots",
+      "kind": "workbench-guide",
+      "href": "/workbench/personal-agent/",
+      "officialUrl": "https://openai.com/",
+      "summary": "常驻云端个人代理入口：包含 Meta Muse、xAI Grok bot 与 OpenAI ChatGPT Dots，负责跨应用持续代办与习惯记忆。",
+      "tags": ["Personal Agent", "Muse", "Grok bot", "ChatGPT Dots", "常驻代理", "个人助手"],
+      "connectsTo": ["shopify", "ai-marketing", "aigc", "orca"]
+    },
+    {
+      "id": "shopify",
+      "layerId": "business",
+      "name": "Shopify",
+      "subtitle": "跨境电商独立站业务域",
+      "kind": "existing-guide",
+      "href": "/guides/shopify-handbook/",
+      "summary": "覆盖开店基础、增长运营、SEO 与 Liquid 主题开发，直接进入站内 202 篇 Shopify 独立站中文实践手册。",
+      "tags": ["Shopify", "独立站", "跨境电商", "Liquid", "SEO", "电商运营"],
+      "connectsTo": ["slack", "wechat", "ai-marketing", "orca", "teamai-cli"]
+    },
+    {
+      "id": "ai-marketing",
+      "layerId": "business",
+      "name": "AI Marketing",
+      "subtitle": "AI 营销增长与投放自动化",
+      "kind": "workbench-guide",
+      "href": "/workbench/ai-marketing/",
+      "summary": "围绕受众洞察、SEO 内容矩阵、社媒分发、广告素材迭代与归因复盘构建可重复的 AI 增长工作流。",
+      "tags": ["AI Marketing", "AI 营销", "增长", "SEO", "投放", "内容分发"],
+      "connectsTo": ["slack", "lark", "shopify", "aigc", "first-tree", "raft-build"]
+    },
+    {
+      "id": "aigc",
+      "layerId": "business",
+      "name": "AIGC",
+      "subtitle": "生成式图文、视频与品牌内容流水线",
+      "kind": "workbench-guide",
+      "href": "/workbench/aigc/",
+      "summary": "把脚本文案、视觉设计、短视频生成与多渠道适配串成可版本化、可批量质检的生成式内容产线。",
+      "tags": ["AIGC", "生成式内容", "图文", "视频", "视觉设计", "内容产线"],
+      "connectsTo": ["wechat", "personal-agent", "ai-marketing", "orca", "raft-build"]
+    },
+    {
+      "id": "orca",
+      "layerId": "orchestration",
+      "name": "orca",
+      "subtitle": "stablyai · 多 Agent 并行 IDE",
+      "kind": "workbench-guide",
+      "href": "/workbench/orca/",
+      "officialUrl": "https://github.com/stablyai/orca",
+      "summary": "开源跨端 Agent IDE 与 Bot 编排台：用并行 Git Worktree 调度任意 CLI Agent，提供内置浏览器、手机 App 与远程执行。",
+      "tags": ["orca", "stablyai", "Worktree", "Agent IDE", "并行开发", "Bot"],
+      "connectsTo": ["slack", "shopify", "codex", "deepseek-harness", "zcode"]
+    },
+    {
+      "id": "first-tree",
+      "layerId": "orchestration",
+      "name": "first-tree",
+      "subtitle": "first-tree-ai · 团队共享上下文树",
+      "kind": "workbench-guide",
+      "href": "/workbench/first-tree/",
+      "officialUrl": "https://github.com/first-tree-ai/first-tree",
+      "summary": "以 Git 原生 Context Tree 为中枢的开源工作空间：任务启动前读团队记忆，审阅完成后将决策回写进共享上下文。",
+      "tags": ["first-tree", "Context Tree", "团队记忆", "上下文管理", "GitHub", "编排"],
+      "connectsTo": ["ai-marketing", "codex", "mattpocock-skills", "cursor-plugins-pstack"]
+    },
+    {
+      "id": "dsh-superagent",
+      "layerId": "orchestration",
+      "name": "dsh-superagent",
+      "subtitle": "deepseek · 单仓主动式自治原型",
+      "kind": "existing-guide",
+      "href": "/guides/dsh-superagent/",
+      "officialUrl": "https://github.com/deepseek-ai/dsh-superagent-prototype",
+      "summary": "以最小化人类注意力为核心的单仓自治引擎原型，通过 Trigger、Eval、Mandate 与 Ticket 驱动后台编码交付。",
+      "tags": ["dsh-superagent", "deepseek", "主动式智能体", "GitHub", "飞书", "自治"],
+      "connectsTo": ["lark", "deepseek-harness", "teamai-cli"]
+    },
+    {
+      "id": "raft-build",
+      "layerId": "orchestration",
+      "name": "raft.build",
+      "subtitle": "人机混合团队的频道式协作空间",
+      "kind": "workbench-guide",
+      "href": "/workbench/raft-build/",
+      "officialUrl": "https://raft.build/",
+      "summary": "面向人机混合团队的 Team Mode 协作平台：让具备持久记忆与明确岗位的 Agent 在共享频道内接力认领、互相审阅。",
+      "tags": ["raft.build", "Raft", "多智能体协作", "Team Mode", "频道", "人机混合"],
+      "connectsTo": ["slack", "ai-marketing", "aigc", "codex", "deepseek-harness"]
+    },
+    {
+      "id": "teamai-cli",
+      "layerId": "orchestration",
+      "name": "teamai-cli",
+      "subtitle": "腾讯团队协作 / Git 同步",
+      "kind": "existing-guide",
+      "href": "/guides/teamai-cli/",
+      "officialUrl": "https://github.com/Tencent/teamai-cli",
+      "summary": "把团队的 skills、rules、agents、hooks、MCP 与模型配置放进单一 Git 仓库，成员 init 一次后会话自动同步。",
+      "tags": ["teamai-cli", "TeamAI", "腾讯", "Git 同步", "团队协作", "配置分发"],
+      "connectsTo": ["lark", "codex", "zcode", "mattpocock-skills", "cursor-plugins-pstack"]
+    },
+    {
+      "id": "codex",
+      "layerId": "harness",
+      "name": "Codex",
+      "subtitle": "OpenAI 编码代理执行运行时",
+      "kind": "workbench-guide",
+      "href": "/workbench/codex/",
+      "officialUrl": "https://github.com/openai/codex",
+      "summary": "本地 CLI 与云端沙箱结合的软件工程执行层，负责读仓、改代码、跑测试并向编排层回报结果。",
+      "tags": ["Codex", "OpenAI", "Harness", "CLI", "代码执行", "沙箱"],
+      "connectsTo": ["orca", "first-tree", "raft-build", "mattpocock-skills", "gpt-6-1-sol"]
+    },
+    {
+      "id": "deepseek-harness",
+      "layerId": "harness",
+      "name": "Deepseek harness",
+      "subtitle": "DeepSeek 插件化代理运行时（dsh）",
+      "kind": "workbench-guide",
+      "href": "/workbench/deepseek-harness/",
+      "officialUrl": "https://github.com/deepseek-ai/deepseek-harness",
+      "summary": "基于 Cordis 插件架构的 MIT 开源代理运行层，提供可回放事件日志、工具封装与 Bundle 承载能力。",
+      "tags": ["Deepseek harness", "dsh", "DeepSeek", "Cordis", "插件化", "Harness"],
+      "connectsTo": ["orca", "dsh-superagent", "raft-build", "mattpocock-skills", "claude-opus-5-5"]
+    },
+    {
+      "id": "zcode",
+      "layerId": "harness",
+      "name": "Zcode",
+      "subtitle": "Z.ai 目标驱动代理开发环境",
+      "kind": "workbench-guide",
+      "href": "/workbench/zcode/",
+      "officialUrl": "https://github.com/zai-org/ZCode",
+      "summary": "开源 Agentic Development Environment，支持桌面端、Web 与终端 CLI，主打目标驱动循环与闲时后台任务。",
+      "tags": ["Zcode", "ZCode", "Z.ai", "Harness", "ADE", "目标驱动"],
+      "connectsTo": ["orca", "teamai-cli", "mattpocock-skills", "gemini-4-neon"]
+    },
+    {
+      "id": "mattpocock-skills",
+      "layerId": "skills",
+      "name": "mattpocock/skills",
+      "subtitle": "37 项软件工程与规格驱动技能集",
+      "kind": "existing-package",
+      "href": "/packages/development/",
+      "secondaryHref": "/guides/aihero-handbook/",
+      "secondaryLabel": "AI Hero 中文手册",
+      "officialUrl": "https://github.com/mattpocock/skills",
+      "summary": "涵盖需求追问、规格规划、TDD、架构深化、代码审查与复盘交接的工程技能包，并配套 AI Hero 全站中文手册。",
+      "tags": ["mattpocock/skills", "Matt Pocock", "TDD", "规格驱动", "Skill", "AI Hero"],
+      "connectsTo": ["codex", "deepseek-harness", "zcode", "claude-opus-5-5", "gpt-6-1-sol"]
+    },
+    {
+      "id": "cursor-plugins-pstack",
+      "layerId": "skills",
+      "name": "cursor/plugins (pstack)",
+      "subtitle": "51 项工程原则、Playbook 与验证技能",
+      "kind": "existing-package",
+      "href": "/packages/pstack/",
+      "secondaryHref": "/guides/pstack/",
+      "secondaryLabel": "PStack 新手教程",
+      "officialUrl": "https://github.com/cursor/plugins/tree/main/pstack",
+      "summary": "汇总 poteto-mode 编排模式、工程原则、多模型审查与真实验证工作流，配套 9 课 PStack 新手教程。",
+      "tags": ["cursor/plugins", "pstack", "poteto-mode", "工程原则", "验证", "Cursor"],
+      "connectsTo": ["first-tree", "teamai-cli", "codex", "claude-opus-5-5", "gpt-6-1-sol", "gemini-4-neon"]
+    },
+    {
+      "id": "claude-opus-5-5",
+      "layerId": "models",
+      "name": "Claude Opus 5.5",
+      "subtitle": "复杂架构设计与深度代码推理底座",
+      "kind": "workbench-guide",
+      "href": "/workbench/claude-opus-5-5/",
+      "officialUrl": "https://www.anthropic.com/claude",
+      "summary": "适合长链路软件架构设计、复杂重构、细粒度指令遵循与高质量技术写作的主力推理模型。",
+      "tags": ["Claude Opus 5.5", "Claude", "Anthropic", "模型层", "代码推理", "架构设计"],
+      "connectsTo": ["mattpocock-skills", "cursor-plugins-pstack", "deepseek-harness"]
+    },
+    {
+      "id": "gpt-6-1-sol",
+      "layerId": "models",
+      "name": "GPT 6.1-Sol",
+      "subtitle": "多步规划与工具调用主力模型",
+      "kind": "workbench-guide",
+      "href": "/workbench/gpt-6-1-sol/",
+      "officialUrl": "https://openai.com/",
+      "summary": "擅长多步骤任务拆解、严谨工具调用、自动化测试驱动开发与大规模工程执行闭环。",
+      "tags": ["GPT 6.1-Sol", "GPT", "OpenAI", "模型层", "工具调用", "工程执行"],
+      "connectsTo": ["codex", "mattpocock-skills", "cursor-plugins-pstack"]
+    },
+    {
+      "id": "gemini-4-neon",
+      "layerId": "models",
+      "name": "Gemini 4 Neon",
+      "subtitle": "超长上下文与多模态分析底座",
+      "kind": "workbench-guide",
+      "href": "/workbench/gemini-4-neon/",
+      "officialUrl": "https://deepmind.google/models/gemini/",
+      "summary": "适合整仓代码与文档全景理解、图表与页面多模态审查、高吞吐对比研究与跨模型交叉评审。",
+      "tags": ["Gemini 4 Neon", "Gemini", "Google", "模型层", "长上下文", "多模态"],
+      "connectsTo": ["zcode", "cursor-plugins-pstack", "mattpocock-skills"]
+    }
+  ]
+}
