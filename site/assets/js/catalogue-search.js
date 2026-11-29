@@ -1,4 +1,5 @@
-import { createCatalogueModel } from "./catalogue-model.js?v=20261115-1";
+import { createCatalogueModel } from "./catalogue-model.js?v=20261129-1";
+import { searchWorkbenchNodes } from "./workbench-model.js?v=20261129-1";
 
 export const PACKAGE_GROUP_ORDER = Object.freeze([
   "development",
@@ -42,10 +43,21 @@ export async function loadPackageSkills(catalog, fetchJson) {
   return (await createCatalogueModel(catalog, fetchJson)).packageSkills;
 }
 
-export function searchCatalogue({ catalog, packageSkills, guides = [], query }) {
+export function searchCatalogue({
+  catalog,
+  packageSkills,
+  guides = [],
+  workbench = null,
+  query,
+}) {
   const normalizedQuery = String(query).trim().toLocaleLowerCase();
   if (!normalizedQuery) {
-    return { packageMatches: [], skillMatches: [], guideMatches: [] };
+    return {
+      packageMatches: [],
+      skillMatches: [],
+      guideMatches: [],
+      workbenchMatches: [],
+    };
   }
 
   const scenarioById = new Map(
@@ -112,5 +124,9 @@ export function searchCatalogue({ catalog, packageSkills, guides = [], query }) 
       href,
     }));
 
-  return { packageMatches, skillMatches, guideMatches };
+  const workbenchMatches = workbench
+    ? searchWorkbenchNodes(workbench, normalizedQuery)
+    : [];
+
+  return { packageMatches, skillMatches, guideMatches, workbenchMatches };
 }

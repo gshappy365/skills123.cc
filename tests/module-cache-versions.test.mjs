@@ -11,16 +11,20 @@ function versionFor(source, modulePath) {
 }
 
 test("homepage cache version propagates through the changed catalogue module graph", async () => {
-  const [homepage, navigation, search] = await Promise.all([
+  const [homepage, navigation, search, workbenchView] = await Promise.all([
     readSiteFile("index.html"),
     readSiteFile("assets/js/package-navigation.js"),
     readSiteFile("assets/js/catalogue-search.js"),
+    readSiteFile("assets/js/workbench-view.js"),
   ]);
 
   const version = versionFor(homepage, "/assets/js/package-navigation.js");
   assert.ok(version, "homepage entry module must be cache-versioned");
   assert.equal(versionFor(navigation, "./catalogue-search.js"), version);
+  assert.equal(versionFor(navigation, "./workbench-view.js"), version);
   assert.equal(versionFor(search, "./catalogue-model.js"), version);
+  assert.equal(versionFor(search, "./workbench-model.js"), version);
+  assert.equal(versionFor(workbenchView, "./workbench-model.js"), version);
 });
 
 test("package pages propagate one cache version through the changed workspace module graph", async () => {

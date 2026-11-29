@@ -2,22 +2,29 @@ import {
   buildPackageGroups,
   loadPackageSkills,
   searchCatalogue,
-} from "./catalogue-search.js?v=20261115-1";
+} from "./catalogue-search.js?v=20261129-1";
+import {
+  bindWorkbenchInteractions,
+  renderWorkbenchArchitecture,
+} from "./workbench-view.js?v=20261129-1";
 
 const state = {
   catalog: null,
   packageSkills: {},
   guides: [],
+  workbench: null,
   query: new URL(location.href).searchParams.get("q") ?? "",
 };
 
 const elements = {
   query: document.querySelector("#catalogue-query"),
   form: document.querySelector("#catalogue-search-form"),
+  workbench: document.querySelector("#workbench-architecture"),
   groups: document.querySelector("#package-group-index"),
   topicGuides: document.querySelector("#topic-guides"),
   results: document.querySelector("#catalogue-results"),
   resultCount: document.querySelector("#result-count"),
+  workbenchResults: document.querySelector("#workbench-results"),
   packageResults: document.querySelector("#package-results"),
   skillResults: document.querySelector("#skill-results"),
   guideResults: document.querySelector("#guide-results"),
@@ -87,19 +94,44 @@ function renderSearchResults() {
   const normalizedQuery = state.query.trim();
   const searching = normalizedQuery.length > 0;
   elements.results.hidden = !searching;
+  if (elements.workbench) elements.workbench.hidden = searching;
   elements.groups.hidden = searching;
   elements.topicGuides.hidden = searching;
   if (!searching) return;
 
-  const { packageMatches, skillMatches, guideMatches } = searchCatalogue({
+  const {
+    packageMatches,
+    skillMatches,
+    guideMatches,
+    workbenchMatches,
+  } = searchCatalogue({
     catalog: state.catalog,
     packageSkills: state.packageSkills,
     guides: state.guides,
+    workbench: state.workbench,
     query: normalizedQuery,
   });
-  const total = packageMatches.length + skillMatches.length + guideMatches.length;
+  const total =
+    workbenchMatches.length +
+    packageMatches.length +
+    skillMatches.length +
+    guideMatches.length;
   elements.resultCount.textContent = total;
   elements.noResults.hidden = total > 0;
+
+  if (elements.workbenchResults) {
+    elements.workbenchResults.innerHTML = workbenchMatches.length
+      ? `<section class="result-group"><h3>AI 工作台架构节点 · ${workbenchMatches.length}</h3>${workbenchMatches
+          .map(
+            (node) => `<a class="catalogue-result workbench-result" href="${escapeHtml(node.href)}">
+              <span class="result-type">L${escapeHtml(node.layerNumber)} 架构节点</span>
+              <div><strong>${escapeHtml(node.name)}</strong><p>${escapeHtml(node.summary)}</p></div>
+              <small>${escapeHtml(node.layerName)} · ${escapeHtml(node.kindLabel)}</small><b>进入 →</b>
+            </a>`
+          )
+          .join("")}</section>`
+      : "";
+  }
 
   elements.packageResults.innerHTML = packageMatches.length
     ? `<section class="result-group"><h3>技能包 · ${packageMatches.length}</h3>${packageMatches
@@ -168,14 +200,19 @@ function bindEvents() {
 }
 
 async function init() {
-  [state.catalog, state.guides] = await Promise.all([
+  [state.catalog, state.guides, state.workbench] = await Promise.all([
     fetch("/assets/data/catalog.json?v=20261115-1").then((response) => response.json()),
     fetch("/assets/data/guides.json?v=20261114-2").then((response) => response.json()),
+    fetch("/assets/data/workbench-architecture.json?v=20261129-1").then((response) => response.json()),
   ]);
   state.packageSkills = await loadPackageSkills(state.catalog, (url) =>
     fetch(url).then((response) => response.json())
   );
   elements.query.value = state.query;
+  if (elements.workbench && state.workbench) {
+    renderWorkbenchArchitecture(elements.workbench, state.workbench);
+    bindWorkbenchInteractions(elements.workbench, state.workbench);
+  }
   renderGroups();
   renderSearchResults();
   bindEvents();
@@ -185,4 +222,8 @@ init().catch((error) => {
   console.error(error);
   elements.groups.innerHTML = '<p class="catalogue-load-error">技能包目录暂时无法加载，请稍后重试。</p>';
   elements.groups.setAttribute("aria-busy", "false");
+  if (elements.workbench) {
+    elements.workbench.innerHTML = '<p class="catalogue-load-error">AI 工作台架构暂时无法加载，请稍后重试。</p>';
+    elements.workbench.setAttribute("aria-busy", "false");
+  }
 });

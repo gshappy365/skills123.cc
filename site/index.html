@@ -3,34 +3,35 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Skills123 · 技能包导航</title>
-  <meta name="description" content="按开发与研究分组，查找 AI 技能包和包内技能。">
+  <title>Skills123 · AI 工作台架构与技能包导航</title>
+  <meta name="description" content="以六层 AI 工作台架构组织 IM 入口、业务、编排、Harness、技能包、专题知识库与底座模型。">
   <link rel="canonical" href="https://skills123.cc/">
-  <meta property="og:title" content="Skills123 · 技能包导航">
-  <meta property="og:description" content="搜索技能包和具体技能，进入统一技能工作台。">
+  <meta property="og:title" content="Skills123 · AI 工作台架构与技能包导航">
+  <meta property="og:description" content="从六层 AI 工作台架构出发，搜索并进入技能包、专题知识库与各层工具指南。">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="/assets/css/site.css">
   <link rel="stylesheet" href="/assets/css/package-navigation.css">
+  <link rel="stylesheet" href="/assets/css/workbench-architecture.css">
 </head>
 <body>
   <div class="package-index-shell">
     <header class="site-header">
       <a class="brand" href="/"><span class="mark">S</span>Skills123</a>
       <nav class="nav" aria-label="主导航">
-        <strong id="skill-packages">技能包</strong>
+        <a href="#workbench-architecture"><strong>AI 工作台架构</strong></a>
+        <a href="#package-group-index" id="skill-packages">技能包</a>
         <a href="/guides/shopify-handbook/">专题知识库</a>
-        <span>学习路径</span>
-        <span>关于</span>
+        <a href="/workbench/">学习路径</a>
       </nav>
     </header>
 
     <main>
       <section class="package-index-intro">
         <div>
-          <p class="eyebrow">SKILL PACKAGE INDEX</p>
-          <h1>选择一个技能包，进入工作台。</h1>
+          <p class="eyebrow">AI WORKBENCH ARCHITECTURE · 6 LAYERS</p>
+          <h1>六层 AI 工作台，从对话入口到底座模型。</h1>
         </div>
-        <p>技能包把相关技能组织成可搜索、可筛选、可连续使用的工作界面。也可以直接搜索具体技能。</p>
+        <p>完整保留现有技能包与专题知识库，按人类 IM 交流、业务、Harness 编排、Harness、Skill 组合与模型六层打通站内导航，也可直接全局搜索。</p>
       </section>
 
       <form class="catalogue-search" id="catalogue-search-form" role="search">
@@ -44,15 +45,18 @@
           <div><p class="eyebrow">SEARCH RESULTS</p><h2>搜索结果</h2></div>
           <p><strong id="result-count">0</strong> 项匹配</p>
         </div>
+        <div id="workbench-results"></div>
         <div id="package-results"></div>
         <div id="skill-results"></div>
         <div id="guide-results"></div>
         <div class="catalogue-no-results" id="catalogue-no-results" hidden>
           <strong>没有找到匹配内容</strong>
-          <p>尝试更短的名称、用途关键词或 slash command。</p>
+          <p>尝试更短的名称、架构节点、用途关键词或 slash command。</p>
           <button type="button" id="clear-catalogue-search">清除搜索</button>
         </div>
       </section>
+
+      <section class="workbench-architecture" id="workbench-architecture" aria-labelledby="workbench-architecture-title" aria-busy="true"></section>
 
       <div class="package-group-index" id="package-group-index" aria-busy="true"></div>
       <section class="topic-guide-index" id="topic-guides" aria-labelledby="topic-guides-title">
@@ -100,8 +104,8 @@
       </section>
     </main>
 
-    <footer class="site-footer">Skills123 · 以技能包组织可连续使用的 AI 工作技能</footer>
+    <footer class="site-footer">Skills123 · 六层 AI 工作台架构与可连续使用的技能包导航</footer>
   </div>
-  <script type="module" src="/assets/js/package-navigation.js?v=20261115-1"></script>
+  <script type="module" src="/assets/js/package-navigation.js?v=20261129-1"></script>
 </body>
 </html>
