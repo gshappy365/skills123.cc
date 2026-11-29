@@ -11,6 +11,7 @@
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="/assets/css/site.css">
   <link rel="stylesheet" href="/assets/css/package-navigation.css">
+  <link rel="stylesheet" href="/assets/css/workbench.css">
 </head>
 <body>
   <div class="package-index-shell">
@@ -18,6 +19,7 @@
       <a class="brand" href="/"><span class="mark">S</span>Skills123</a>
       <nav class="nav" aria-label="主导航">
         <strong id="skill-packages">技能包</strong>
+        <a href="/workbench/">工作台架构</a>
         <a href="/guides/shopify-handbook/">专题知识库</a>
         <span>学习路径</span>
         <span>关于</span>
@@ -47,11 +49,21 @@
         <div id="package-results"></div>
         <div id="skill-results"></div>
         <div id="guide-results"></div>
+        <div id="workbench-results"></div>
         <div class="catalogue-no-results" id="catalogue-no-results" hidden>
           <strong>没有找到匹配内容</strong>
           <p>尝试更短的名称、用途关键词或 slash command。</p>
           <button type="button" id="clear-catalogue-search">清除搜索</button>
         </div>
+      </section>
+
+      <section class="workbench-strip-index" id="workbench-strip" aria-labelledby="workbench-strip-title">
+        <header>
+          <div><span>AI WORKBENCH ARCHITECTURE</span><h2 id="workbench-strip-title">AI 工作台架构</h2></div>
+          <p>七层看清每个 AI 工作台工具、技能包和专题知识库所在的位置。</p>
+          <a href="/workbench/">查看完整架构 →</a>
+        </header>
+        <ol class="workbench-strip" id="workbench-layers" role="list" aria-busy="true"></ol>
       </section>
 
       <div class="package-group-index" id="package-group-index" aria-busy="true"></div>
@@ -91,6 +103,12 @@
           <span class="package-metrics">44 ARTICLES<br>6 TOPICS</span>
           <strong>进入专题 →</strong>
         </a>
+        <a class="topic-guide-row" href="/guides/craft-anything/">
+          <div><span>入门与实践</span><h3>craft-anything 新手教程</h3></div>
+          <p>看懂任何网站、应用或游戏怎么做出来，再让编码 agent 做一个自己的版本：净室与深度模式、证据与未知项、接代理与 MCP。</p>
+          <span class="package-metrics">46 ARTICLES<br>6 TOPICS</span>
+          <strong>进入专题 →</strong>
+        </a>
         <a class="topic-guide-row" href="/guides/aihero-handbook/">
           <div><span>整理与归档</span><h3>AI Hero 学习手册（中文版）</h3></div>
           <p>aihero.dev（Matt Pocock）全站中文翻译版：学习地图、深度文章、可安装技能与 AI 编码词典，站内链接全部打通。</p>
@@ -108,6 +126,6 @@
 
     <footer class="site-footer">Skills123 · 以技能包组织可连续使用的 AI 工作技能</footer>
   </div>
-  <script type="module" src="/assets/js/package-navigation.js?v=20261115-1"></script>
+  <script type="module" src="/assets/js/package-navigation.js?v=20261129-3"></script>
 </body>
 </html>

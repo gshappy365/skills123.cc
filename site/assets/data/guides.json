@@ -83,6 +83,23 @@
     ]
   },
   {
+    "id": "craft-anything",
+    "name": "craft-anything 新手教程",
+    "description": "看懂任何网站、应用或游戏怎么做出来，再让编码 agent 做一个自己的版本：从安装、接 agent 到净室与深度模式、证据与未知项的中文入门教程。",
+    "label": "入门与实践",
+    "articleCount": 46,
+    "topicCount": 6,
+    "href": "/guides/craft-anything/",
+    "tags": [
+      "craft-anything",
+      "Craft Anything",
+      "逆向工程",
+      "净室",
+      "编码 agent",
+      "MCP"
+    ]
+  },
+  {
     "id": "aihero-handbook",
     "name": "AI Hero 学习手册（中文版）",
     "description": "aihero.dev（Matt Pocock）全站中文翻译版：学习地图、75 篇深度文章、38 个技能页、72 条 AI 编码词典，站内链接全部打通。",

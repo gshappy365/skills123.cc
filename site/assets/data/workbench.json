@@ -1,0 +1,275 @@
+{
+  "layers": [
+    {
+      "id": "business",
+      "order": 1,
+      "name": "业务层",
+      "nameEn": "Business Layer",
+      "role": "承载实际业务场景，把人的意图变成任务。",
+      "nodes": [
+        {
+          "id": "shopify",
+          "name": "Shopify",
+          "detail": "电商独立站的建站与运营。",
+          "links": [{ "href": "https://www.shopify.com/" }],
+          "siteRefs": [{ "type": "guide", "id": "shopify-handbook" }]
+        },
+        {
+          "id": "ai-marketing",
+          "name": "AI Marketing",
+          "detail": "AI 营销。"
+        },
+        {
+          "id": "aigc",
+          "name": "AIGC",
+          "detail": "生成式内容。BaoCut 是围绕可编辑视频的 AI 视频 Agent，负责转写、字幕、翻译、配音、剪辑和动画。",
+          "links": [{ "label": "BaoCut", "href": "https://baocut.com/" }]
+        },
+        {
+          "id": "asset-research",
+          "name": "资产调研",
+          "detail": "围绕资产做多源调研：网页情报、近况趋势和供应链瓶颈投研。",
+          "listPage": true,
+          "siteRefs": [
+            { "type": "package", "id": "wigolo" },
+            { "type": "package", "id": "last30days" },
+            { "type": "package", "id": "investment-research" }
+          ]
+        },
+        {
+          "id": "decompile",
+          "name": "反编译",
+          "detail": "看懂一个网站、应用或游戏是怎么做出来的：先取证，再让 AI 照着做一个自己的版本。",
+          "links": [{ "label": "craft-anything", "href": "https://github.com/storytold/craft-anything" }],
+          "siteRefs": [
+            { "type": "guide", "id": "rea-handbook" },
+            { "type": "guide", "id": "craft-anything" }
+          ]
+        },
+        {
+          "id": "cad",
+          "name": "CAD",
+          "detail": "计算机辅助设计。这里列出两个在线铝型材建模与设计工具。",
+          "links": [
+            { "label": "嘉立创FA", "href": "https://xc.jlcfa.com/" },
+            { "label": "乐玩 DIY", "href": "https://lewandiy.com/" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "im",
+      "order": 2,
+      "name": "IM 沟通层",
+      "nameEn": "Human IM Interaction Layer",
+      "role": "人在聊天工具里下达意图、接收通知。",
+      "nodes": [
+        {
+          "id": "slack",
+          "name": "Slack",
+          "detail": "海外团队常用的 IM，机器人与工作流的入口。",
+          "links": [{ "href": "https://slack.com/" }]
+        },
+        {
+          "id": "wechat",
+          "name": "微信",
+          "detail": "国内日常沟通的主要 IM。",
+          "links": [{ "href": "https://weixin.qq.com/" }]
+        },
+        {
+          "id": "feishu",
+          "name": "飞书 (Lark)",
+          "detail": "字节跳动的协作平台，提供机器人与应用生态。",
+          "links": [{ "href": "https://www.feishu.cn/" }]
+        }
+      ]
+    },
+    {
+      "id": "personal-agent",
+      "order": 3,
+      "name": "Personal Agent 层",
+      "nameEn": "Personal Agent",
+      "role": "在聊天入口里被人直接唤起、替个人把一件事办完的智能体。",
+      "nodes": [
+        {
+          "id": "muse",
+          "name": "Muse",
+          "vendor": "Meta",
+          "detail": "手机只是入口，任务在云端电脑里跑完，再把结果交回来。",
+          "links": [{ "href": "https://muse.ai" }]
+        },
+        {
+          "id": "grok-bot",
+          "name": "Grok Bot",
+          "detail": "在持续的云端电脑上，把实际工作交给 AI 队友。",
+          "links": [{ "href": "https://grok.com/" }]
+        },
+        {
+          "id": "chatgpt-gpts",
+          "name": "ChatGPT GPTs",
+          "vendor": "OpenAI",
+          "detail": "OpenAI 让用户自建并分享的定制版 ChatGPT。",
+          "links": [{ "href": "https://chatgpt.com/gpts" }]
+        }
+      ]
+    },
+    {
+      "id": "orchestration",
+      "order": 4,
+      "name": "Harness 编排层",
+      "nameEn": "Harness Orchestration Layer",
+      "role": "在多个 Harness 与 Agent 之间派活、同步和协作。",
+      "nodes": [
+        {
+          "id": "orca",
+          "name": "orca",
+          "vendor": "stablyai",
+          "detail": "用自有订阅同时运行一组编码 Bot，支持桌面、移动端和远程运行时。",
+          "links": [{ "href": "https://github.com/stablyai/orca" }]
+        },
+        {
+          "id": "first-tree",
+          "name": "first-tree",
+          "vendor": "first-tree-ai",
+          "detail": "以团队共享上下文为核心的 Agent 工作区。",
+          "links": [{ "href": "https://github.com/first-tree-ai/first-tree" }]
+        },
+        {
+          "id": "dsh-superagent",
+          "name": "dsh-superagent",
+          "vendor": "deepseek",
+          "detail": "面向单个 GitHub 仓库的主动式编码 Agent。",
+          "links": [{ "href": "https://github.com/deepseek-ai/dsh-superagent-prototype" }],
+          "siteRefs": [{ "type": "guide", "id": "dsh-superagent" }]
+        },
+        {
+          "id": "raft",
+          "name": "raft.build",
+          "detail": "人类与 Agent 共用的工作区，Agent 以队友身份认领和交接任务。",
+          "links": [{ "href": "https://raft.build/" }]
+        },
+        {
+          "id": "teamai-cli",
+          "name": "teamai-cli",
+          "vendor": "腾讯团队协作/Git同步",
+          "detail": "把团队的 skills、rules、hooks 和 MCP 放进一个 Git 仓库统一分发。",
+          "links": [{ "href": "https://github.com/Tencent/teamai-cli" }],
+          "siteRefs": [{ "type": "guide", "id": "teamai-cli" }]
+        }
+      ]
+    },
+    {
+      "id": "harness",
+      "order": 5,
+      "name": "Harness 层",
+      "nameEn": "Harness",
+      "role": "单个 Agent 会话的运行环境，管理上下文、工具和执行。",
+      "nodes": [
+        {
+          "id": "codex",
+          "name": "Codex",
+          "vendor": "OpenAI",
+          "detail": "OpenAI 的编码 Agent 命令行工具。",
+          "links": [{ "href": "https://github.com/openai/codex" }]
+        },
+        {
+          "id": "deepseek-harness",
+          "name": "Deepseek harness",
+          "vendor": "DeepSeek",
+          "detail": "DeepSeek 的官方 Harness。",
+          "links": [{ "href": "https://www.deepseek.com/en/harness/" }]
+        },
+        {
+          "id": "zcode",
+          "name": "Zcode",
+          "vendor": "智谱 Z.ai",
+          "detail": "面向 GLM 深度优化的 Agentic 开发环境。",
+          "links": [{ "href": "https://zcode.z.ai/cn" }]
+        },
+        {
+          "id": "workbuddy",
+          "name": "Workbuddy",
+          "vendor": "腾讯",
+          "detail": "腾讯的 AI 编程与 Agent 助手，通过 MCP 工具连接外部应用。",
+          "links": [{ "href": "https://www.workbuddy.cn/" }]
+        }
+      ]
+    },
+    {
+      "id": "composition",
+      "order": 6,
+      "name": "Skill 组合层",
+      "nameEn": "Skill Composition Layer",
+      "role": "把可复用的能力组织成技能包，供 Harness 调用。",
+      "nodes": [
+        {
+          "id": "mattpocock-skills",
+          "name": "mattpocock/skills",
+          "vendor": "Matt Pocock",
+          "detail": "覆盖需求对齐、TDD、代码审查和交接的工程技能集。",
+          "links": [{ "href": "https://github.com/mattpocock/skills" }],
+          "siteRefs": [
+            { "type": "package", "id": "development" },
+            { "type": "guide", "id": "aihero-handbook" }
+          ]
+        },
+        {
+          "id": "pstack",
+          "name": "cursor/plugins (pstack)",
+          "vendor": "Cursor",
+          "detail": "Cursor 官方插件仓库中的 PStack 工程技能包。",
+          "links": [{ "href": "https://github.com/cursor/plugins" }],
+          "siteRefs": [
+            { "type": "package", "id": "pstack" },
+            { "type": "guide", "id": "pstack" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "model",
+      "order": 7,
+      "name": "模型层",
+      "nameEn": "Model Layer",
+      "role": "提供底层推理能力的模型。",
+      "nodes": [
+        {
+          "id": "claude-opus",
+          "name": "Claude Opus 5.5",
+          "vendor": "Anthropic",
+          "detail": "Claude 系列的旗舰模型。"
+        },
+        {
+          "id": "gpt-sol",
+          "name": "GPT 6.1-Sol",
+          "vendor": "OpenAI",
+          "detail": "GPT 系列模型。"
+        },
+        {
+          "id": "gemini-neon",
+          "name": "Gemini 4 Neon",
+          "vendor": "Google",
+          "detail": "Gemini 系列模型。"
+        },
+        {
+          "id": "deepseek-flash",
+          "name": "DeepSeek-4.1-flash",
+          "vendor": "DeepSeek",
+          "detail": "DeepSeek 系列的 flash 模型。"
+        }
+      ]
+    }
+  ],
+  "flows": [
+    { "from": "business", "to": "im", "direction": "down", "label": "场景调用", "source": "image" },
+    { "from": "business", "to": "im", "direction": "up", "label": "用户输入/通知", "source": "image" },
+    { "from": "im", "to": "personal-agent", "direction": "both", "label": "在聊天里唤起个人智能体，个人智能体回到会话里答复", "source": "inferred" },
+    { "from": "personal-agent", "to": "orchestration", "direction": "down", "label": "任务与协作编排", "source": "inferred" },
+    { "from": "personal-agent", "to": "orchestration", "direction": "up", "label": "编排与同步", "source": "inferred" },
+    { "from": "personal-agent", "to": "orchestration", "direction": "both", "label": "交互/通知", "source": "inferred" },
+    { "from": "orchestration", "to": "harness", "direction": "down", "label": "执行与封装", "source": "image" },
+    { "from": "harness", "to": "composition", "direction": "both", "label": "Harness 加载技能，技能通过 Harness 调用工具", "source": "inferred" },
+    { "from": "composition", "to": "model", "direction": "both", "label": "技能发起模型调用，模型返回结果", "source": "inferred" }
+  ],
+  "unmapped": []
+}
