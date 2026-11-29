@@ -170,7 +170,7 @@
     ],
     "references": [
       { "label": "飞书开放平台文档", "url": "https://open.feishu.cn/document/home/index" },
-      { "label": "站内 dsh-superagent 教程", "url": "https://skills123.cc/guides/dsh-superagent/" }
+      { "label": "站内 dsh-superagent 教程", "url": "/guides/dsh-superagent/" }
     ]
   },
   "personal-agent": {
@@ -285,8 +285,8 @@
       "营销数据统计口径必须对齐归因窗口，切忌让 Agent 用估算数字替代真实后台报表。"
     ],
     "references": [
-      { "label": "站内 Shopify 独立站手册", "url": "https://skills123.cc/guides/shopify-handbook/" },
-      { "label": "站内 Last 30 Days 研究技能包", "url": "https://skills123.cc/packages/last30days/" }
+      { "label": "站内 Shopify 独立站手册", "url": "/guides/shopify-handbook/" },
+      { "label": "站内 Last 30 Days 研究技能包", "url": "/packages/last30days/" }
     ]
   },
   "aigc": {
@@ -343,7 +343,7 @@
       "商用发布前务必核对所用生成模型与参考素材的版权和授权条款。"
     ],
     "references": [
-      { "label": "站内 Wigolo 网页情报技能包", "url": "https://skills123.cc/packages/wigolo/" }
+      { "label": "站内 Wigolo 网页情报技能包", "url": "/packages/wigolo/" }
     ]
   },
   "orca": {
@@ -581,7 +581,7 @@
     ],
     "references": [
       { "label": "openai/codex GitHub 仓库", "url": "https://github.com/openai/codex" },
-      { "label": "站内 Mattpocock 技能包", "url": "https://skills123.cc/packages/development/" }
+      { "label": "站内 Mattpocock 技能包", "url": "/packages/development/" }
     ]
   },
   "deepseek-harness": {
@@ -640,7 +640,7 @@
     ],
     "references": [
       { "label": "DeepSeek Harness 官方介绍", "url": "https://www.deepseek.com/en/harness/" },
-      { "label": "站内 dsh-superagent 教程", "url": "https://skills123.cc/guides/dsh-superagent/" }
+      { "label": "站内 dsh-superagent 教程", "url": "/guides/dsh-superagent/" }
     ]
   },
   "zcode": {
@@ -756,7 +756,7 @@
     ],
     "references": [
       { "label": "Anthropic Claude 官网", "url": "https://www.anthropic.com/claude" },
-      { "label": "站内 PStack 工程技能包", "url": "https://skills123.cc/packages/pstack/" }
+      { "label": "站内 PStack 工程技能包", "url": "/packages/pstack/" }
     ]
   },
   "gpt-6-1-sol": {
@@ -814,7 +814,7 @@
     ],
     "references": [
       { "label": "OpenAI 官网", "url": "https://openai.com/" },
-      { "label": "站内 Mattpocock 技能包", "url": "https://skills123.cc/packages/development/" }
+      { "label": "站内 Mattpocock 技能包", "url": "/packages/development/" }
     ]
   },
   "gemini-4-neon": {
@@ -872,7 +872,7 @@
     ],
     "references": [
       { "label": "Google DeepMind Gemini", "url": "https://deepmind.google/models/gemini/" },
-      { "label": "站内 AI Hero 中文手册", "url": "https://skills123.cc/guides/aihero-handbook/" }
+      { "label": "站内 AI Hero 中文手册", "url": "/guides/aihero-handbook/" }
     ]
   }
 }

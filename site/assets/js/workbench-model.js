@@ -75,6 +75,18 @@ export function validateWorkbenchArchitecture(architecture) {
     }
   }
 
+  if (architecture.extensions !== undefined) {
+    assert(Array.isArray(architecture.extensions), "extensions must be an array");
+    assertUniqueIds(architecture.extensions, "extension");
+    for (const ext of architecture.extensions) {
+      assert(layerIds.has(ext.layerId), `extension "${ext.id}" has unknown layerId "${ext.layerId}"`);
+      assert(ALLOWED_KINDS.has(ext.kind), `extension "${ext.id}" has invalid kind "${ext.kind}"`);
+      assert(isInternalPath(ext.href), `extension "${ext.id}" has invalid internal href "${ext.href}"`);
+      assert(typeof ext.name === "string" && ext.name.trim(), `extension "${ext.id}" is missing name`);
+      assert(typeof ext.summary === "string" && ext.summary.trim(), `extension "${ext.id}" is missing summary`);
+    }
+  }
+
   return architecture;
 }
 

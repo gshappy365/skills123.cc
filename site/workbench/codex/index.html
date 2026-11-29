@@ -16,12 +16,18 @@
   <div class="wb-shell">
     <header class="site-header">
       <a class="brand" href="/"><span class="mark">S</span>Skills123</a>
-      <nav class="nav" aria-label="主导航">
-        <a href="/#workbench-architecture">AI 工作台架构</a>
-        <a href="/#package-group-index">技能包</a>
-        <a href="/#topic-guides">专题知识库</a>
-        <a href="/workbench/"><strong>学习路径</strong></a>
-      </nav>
+      <div class="wb-header-right">
+        <nav class="nav" aria-label="主导航">
+          <a href="/#workbench-architecture">AI 工作台架构</a>
+          <a href="/#package-group-index">技能包</a>
+          <a href="/guides/shopify-handbook/">专题知识库</a>
+          <a href="/workbench/"><strong>学习路径</strong></a>
+        </nav>
+        <form class="wb-top-search" action="/" method="get" role="search">
+          <input name="q" type="search" placeholder="搜索全站节点与技能" aria-label="搜索全站节点与技能" autocomplete="off">
+          <button type="submit">搜索</button>
+        </form>
+      </div>
     </header>
 
     <nav class="wb-breadcrumb" aria-label="面包屑">
@@ -44,9 +50,9 @@
       <p class="wb-hero-lead">Codex 是 OpenAI 的软件工程代理执行层（Harness），提供本地终端 CLI 与云端沙箱环境，把前沿推理模型封装为可直接读仓、改代码、跑测试与验证结果的执行器。</p>
       <div class="tags" style="margin-top:14px;"><span>Codex</span><span>OpenAI</span><span>Harness</span><span>CLI</span><span>代码执行</span><span>沙箱</span></div>
       <div class="wb-hero-actions">
-        <a class="wb-btn" href="/#workbench-architecture">返回 6 层架构图</a>
+        <a class="wb-btn" href="/?layer=harness#workbench-architecture">返回本层架构视图</a>
         <a class="wb-btn wb-btn--ghost" href="https://github.com/openai/codex" target="_blank" rel="noopener noreferrer">openai/codex GitHub 仓库 ↗</a>
-          <a class="wb-btn wb-btn--ghost" href="https://skills123.cc/packages/development/" target="_blank" rel="noopener noreferrer">站内 Mattpocock 技能包 ↗</a>
+          <a class="wb-btn wb-btn--ghost" href="/packages/development/">站内 Mattpocock 技能包 →</a>
       </div>
     </section>
 
@@ -108,7 +114,7 @@
             <div>
               <h3>安装 Codex CLI 并完成登录</h3>
               <p>使用既有 OpenAI 订阅或 API 凭证登录，并在目标项目根目录确认仓库状态干净。</p>
-              <pre class="wb-code"><code>npm install -g @openai/codex &amp;&amp; codex</code></pre>
+              <div class="wb-code-wrap"><pre class="wb-code"><code>npm install -g @openai/codex &amp;&amp; codex</code></pre><button type="button" class="wb-copy-btn" data-copy-code>复制</button></div>
             </div>
           </li>
           <li class="wb-step">
@@ -116,7 +122,7 @@
             <div>
               <h3>挂载项目规范与 Skill 组合层</h3>
               <p>在项目根目录维护 AGENTS.md，并安装常用工程技能包（如 mattpocock/skills）统一工作流。</p>
-              <pre class="wb-code"><code>npx -y skills add mattpocock/skills</code></pre>
+              <div class="wb-code-wrap"><pre class="wb-code"><code>npx -y skills add mattpocock/skills</code></pre><button type="button" class="wb-copy-btn" data-copy-code>复制</button></div>
             </div>
           </li>
           <li class="wb-step">
@@ -160,5 +166,21 @@
     </div>
     <footer class="site-footer">Skills123 · 六层 AI 工作台架构指南 · <a href="/">返回首页</a> · <a href="/workbench/">查看全部 6 层</a></footer>
   </div>
+  <script>
+    (() => {
+      for (const btn of document.querySelectorAll("[data-copy-code]")) {
+        btn.addEventListener("click", async () => {
+          const code = btn.parentElement?.querySelector("code")?.innerText ?? "";
+          try {
+            await navigator.clipboard.writeText(code);
+            btn.textContent = "已复制";
+          } catch {
+            btn.textContent = "请手动复制";
+          }
+          setTimeout(() => { btn.textContent = "复制"; }, 1600);
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

@@ -24,7 +24,31 @@ function escapeHtml(value = "") {
     .replaceAll("'", "&#039;");
 }
 
-function pageShell({ title, description, canonicalPath, bodyHtml }) {
+function isInternalHref(url = "") {
+  return url.startsWith("/") && !url.startsWith("//");
+}
+
+function pageShell({ title, description, canonicalPath, bodyHtml, includeCopyScript = false }) {
+  const copyScript = includeCopyScript
+    ? `
+  <script>
+    (() => {
+      for (const btn of document.querySelectorAll("[data-copy-code]")) {
+        btn.addEventListener("click", async () => {
+          const code = btn.parentElement?.querySelector("code")?.innerText ?? "";
+          try {
+            await navigator.clipboard.writeText(code);
+            btn.textContent = "已复制";
+          } catch {
+            btn.textContent = "请手动复制";
+          }
+          setTimeout(() => { btn.textContent = "复制"; }, 1600);
+        });
+      }
+    })();
+  </script>`
+    : "";
+
   return `<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -43,16 +67,22 @@ function pageShell({ title, description, canonicalPath, bodyHtml }) {
   <div class="wb-shell">
     <header class="site-header">
       <a class="brand" href="/"><span class="mark">S</span>Skills123</a>
-      <nav class="nav" aria-label="主导航">
-        <a href="/#workbench-architecture">AI 工作台架构</a>
-        <a href="/#package-group-index">技能包</a>
-        <a href="/#topic-guides">专题知识库</a>
-        <a href="/workbench/"><strong>学习路径</strong></a>
-      </nav>
+      <div class="wb-header-right">
+        <nav class="nav" aria-label="主导航">
+          <a href="/#workbench-architecture">AI 工作台架构</a>
+          <a href="/#package-group-index">技能包</a>
+          <a href="/guides/shopify-handbook/">专题知识库</a>
+          <a href="/workbench/"><strong>学习路径</strong></a>
+        </nav>
+        <form class="wb-top-search" action="/" method="get" role="search">
+          <input name="q" type="search" placeholder="搜索全站节点与技能" aria-label="搜索全站节点与技能" autocomplete="off">
+          <button type="submit">搜索</button>
+        </form>
+      </div>
     </header>
 ${bodyHtml}
     <footer class="site-footer">Skills123 · 六层 AI 工作台架构指南 · <a href="/">返回首页</a> · <a href="/workbench/">查看全部 6 层</a></footer>
-  </div>
+  </div>${copyScript}
 </body>
 </html>
 `;
@@ -60,6 +90,7 @@ ${bodyHtml}
 
 function renderOverviewPage(architecture) {
   const layers = buildWorkbenchLayers(architecture);
+  const layerById = new Map(layers.map((layer) => [layer.id, layer]));
   const layerSections = layers
     .map((layer) => {
       const flowNote = layer.flowsToNext.length
@@ -89,6 +120,29 @@ function renderOverviewPage(architecture) {
     })
     .join("\n      ");
 
+  const extensions = architecture.extensions ?? [];
+  const extensionsSection = extensions.length
+    ? `\n      <section class="wb-overview-layer is-accent-ochre" id="layer-extensions">
+        <div class="wb-overview-layer-head">
+          <h2>扩展 · 站内其余活跃研究技能与专题</h2>
+          <span>EXTENDED SITE ASSETS</span>
+        </div>
+        <p style="margin:0;color:var(--muted);font-size:13px;line-height:1.6;">以下 4 项站内已收录的研究技能包与软件证据分析专题同样可挂载到 Skill 组合层与 Harness 工具链中协同使用。</p>
+        <div class="wb-overview-nodes">
+          ${extensions
+            .map((ext) => {
+              const targetLayer = layerById.get(ext.layerId);
+              return `<a class="wb-overview-node" href="${escapeHtml(ext.href)}">
+            <strong>${escapeHtml(ext.name)}</strong>
+            <small>挂载至 L${escapeHtml(targetLayer.number)} ${escapeHtml(targetLayer.name)} · ${escapeHtml(kindBadgeLabel(ext.kind))}</small>
+            <small>${escapeHtml(ext.summary)}</small>
+          </a>`;
+            })
+            .join("\n          ")}
+        </div>
+      </section>`
+    : "";
+
   const bodyHtml = `
     <nav class="wb-breadcrumb" aria-label="面包屑">
       <a href="/">Skills123 首页</a>
@@ -102,7 +156,7 @@ function renderOverviewPage(architecture) {
       </div>
       <h1>AI 工作台 6 层架构学习路径</h1>
       <p class="wb-hero-sub">从人类 IM 对话入口到业务域、编排平面、执行 Harness、Skill 组合层与前沿模型底座</p>
-      <p class="wb-hero-lead">本页把架构图中的 6 个层级、20 个节点与 Skills123 现有技能包、专题知识库打通。你可以自顶向下按业务入口切入，也可以自底向上按模型、技能与执行器逐层搭建团队工作台。</p>
+      <p class="wb-hero-lead">本页把架构图中的 6 个层级、20 个核心节点与站内其余 4 项扩展研究资产全部打通。你可以自顶向下按业务入口切入，也可以自底向上按模型、技能与执行器逐层搭建团队工作台。</p>
       <div class="wb-hero-actions">
         <a class="wb-btn" href="/#workbench-architecture">返回交互架构图</a>
         <a class="wb-btn wb-btn--ghost" href="/packages/development/">Mattpocock 技能包</a>
@@ -112,12 +166,12 @@ function renderOverviewPage(architecture) {
     </section>
 
     <main class="wb-overview-grid">
-      ${layerSections}
+      ${layerSections}${extensionsSection}
     </main>`;
 
   return pageShell({
     title: "AI 工作台 6 层架构学习路径 · Skills123",
-    description: "按人类 IM 交流层、业务层、Harness 编排层、Harness 层、Skill 组合层与模型层系统梳理 20 个核心工作台节点。",
+    description: "按人类 IM 交流层、业务层、Harness 编排层、Harness 层、Skill 组合层与模型层系统梳理 20 个核心工作台节点与站内扩展资产。",
     canonicalPath: "/workbench/",
     bodyHtml,
   });
@@ -131,6 +185,7 @@ function renderNodePage(architecture, node, content) {
   const nodeIndex = allNodes.findIndex((item) => item.id === node.id);
   const prevNode = nodeIndex > 0 ? allNodes[nodeIndex - 1] : null;
   const nextNode = nodeIndex < allNodes.length - 1 ? allNodes[nodeIndex + 1] : null;
+  const hasCodeBlocks = content.workflowSteps.some((step) => Boolean(step.command));
 
   const siblingsHtml = currentLayer.nodes
     .map(
@@ -161,7 +216,7 @@ function renderNodePage(architecture, node, content) {
   const stepsHtml = content.workflowSteps
     .map((step, index) => {
       const codeHtml = step.command
-        ? `<pre class="wb-code"><code>${escapeHtml(step.command)}</code></pre>`
+        ? `<div class="wb-code-wrap"><pre class="wb-code"><code>${escapeHtml(step.command)}</code></pre><button type="button" class="wb-copy-btn" data-copy-code>复制</button></div>`
         : "";
       return `<li class="wb-step">
             <span class="wb-step-num">${index + 1}</span>
@@ -185,9 +240,12 @@ function renderNodePage(architecture, node, content) {
     .join("\n          ");
 
   const refButtons = (content.references || [])
-    .map(
-      (ref) => `<a class="wb-btn wb-btn--ghost" href="${escapeHtml(ref.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(ref.label)} ↗</a>`
-    )
+    .map((ref) => {
+      if (isInternalHref(ref.url)) {
+        return `<a class="wb-btn wb-btn--ghost" href="${escapeHtml(ref.url)}">${escapeHtml(ref.label)} →</a>`;
+      }
+      return `<a class="wb-btn wb-btn--ghost" href="${escapeHtml(ref.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(ref.label)} ↗</a>`;
+    })
     .join("\n          ");
 
   const pagerHtml = `<nav class="wb-pager" aria-label="相邻架构节点">
@@ -216,7 +274,7 @@ function renderNodePage(architecture, node, content) {
       <p class="wb-hero-lead">${escapeHtml(content.lead)}</p>
       <div class="tags" style="margin-top:14px;">${tagsHtml}</div>
       <div class="wb-hero-actions">
-        <a class="wb-btn" href="/#workbench-architecture">返回 6 层架构图</a>
+        <a class="wb-btn" href="/?layer=${escapeHtml(currentLayer.id)}#workbench-architecture">返回本层架构视图</a>
         ${refButtons}
       </div>
     </section>
@@ -285,6 +343,7 @@ function renderNodePage(architecture, node, content) {
     description: node.summary,
     canonicalPath: node.href,
     bodyHtml,
+    includeCopyScript: hasCodeBlocks,
   });
 }
 

@@ -1,5 +1,5 @@
-import { createCatalogueModel } from "./catalogue-model.js?v=20261129-1";
-import { searchWorkbenchNodes } from "./workbench-model.js?v=20261129-1";
+import { createCatalogueModel } from "./catalogue-model.js?v=20261129-2";
+import { searchWorkbenchNodes } from "./workbench-model.js?v=20261129-2";
 
 export const PACKAGE_GROUP_ORDER = Object.freeze([
   "development",
@@ -63,6 +63,20 @@ export function searchCatalogue({
   const scenarioById = new Map(
     catalog.scenarios.map((scenario) => [scenario.id, scenario])
   );
+  const rawWorkbenchMatches = workbench
+    ? searchWorkbenchNodes(workbench, normalizedQuery)
+    : [];
+  const workbenchByHref = new Map(
+    rawWorkbenchMatches.map((node) => [
+      node.href,
+      {
+        nodeId: node.id,
+        layerNumber: node.layerNumber,
+        layerName: node.layerName,
+      },
+    ])
+  );
+
   const packageMatches = catalog.packages
     .filter(isListed)
     .filter((pkg) =>
@@ -73,7 +87,11 @@ export function searchCatalogue({
         scenarioById.get(pkg.scenario)?.name,
       ]).includes(normalizedQuery)
     )
-    .map((pkg) => ({ ...pkg, href: packageHref(pkg.id) }));
+    .map((pkg) => {
+      const href = packageHref(pkg.id);
+      const workbenchLayer = workbenchByHref.get(href);
+      return workbenchLayer ? { ...pkg, href, workbenchLayer } : { ...pkg, href };
+    });
 
   const skillMatches = catalog.packages
     .filter(isListed)
@@ -114,19 +132,20 @@ export function searchCatalogue({
         guide.tags,
       ]).includes(normalizedQuery)
     )
-    .map(({ id, name, description, label, articleCount, topicCount, href }) => ({
-      id,
-      name,
-      description,
-      label,
-      articleCount,
-      topicCount,
-      href,
-    }));
+    .map(({ id, name, description, label, articleCount, topicCount, href }) => {
+      const workbenchLayer = workbenchByHref.get(href);
+      return workbenchLayer
+        ? { id, name, description, label, articleCount, topicCount, href, workbenchLayer }
+        : { id, name, description, label, articleCount, topicCount, href };
+    });
 
-  const workbenchMatches = workbench
-    ? searchWorkbenchNodes(workbench, normalizedQuery)
-    : [];
+  const claimedHrefs = new Set([
+    ...packageMatches.map((item) => item.href),
+    ...guideMatches.map((item) => item.href),
+  ]);
+  const workbenchMatches = rawWorkbenchMatches.filter(
+    (node) => !claimedHrefs.has(node.href)
+  );
 
   return { packageMatches, skillMatches, guideMatches, workbenchMatches };
 }

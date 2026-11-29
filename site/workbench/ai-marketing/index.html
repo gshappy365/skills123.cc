@@ -16,12 +16,18 @@
   <div class="wb-shell">
     <header class="site-header">
       <a class="brand" href="/"><span class="mark">S</span>Skills123</a>
-      <nav class="nav" aria-label="主导航">
-        <a href="/#workbench-architecture">AI 工作台架构</a>
-        <a href="/#package-group-index">技能包</a>
-        <a href="/#topic-guides">专题知识库</a>
-        <a href="/workbench/"><strong>学习路径</strong></a>
-      </nav>
+      <div class="wb-header-right">
+        <nav class="nav" aria-label="主导航">
+          <a href="/#workbench-architecture">AI 工作台架构</a>
+          <a href="/#package-group-index">技能包</a>
+          <a href="/guides/shopify-handbook/">专题知识库</a>
+          <a href="/workbench/"><strong>学习路径</strong></a>
+        </nav>
+        <form class="wb-top-search" action="/" method="get" role="search">
+          <input name="q" type="search" placeholder="搜索全站节点与技能" aria-label="搜索全站节点与技能" autocomplete="off">
+          <button type="submit">搜索</button>
+        </form>
+      </div>
     </header>
 
     <nav class="wb-breadcrumb" aria-label="面包屑">
@@ -44,9 +50,9 @@
       <p class="wb-hero-lead">AI Marketing 是业务层中直接面向获客、转化与留存的工作域，把市场调研、SEO 内容矩阵、广告投放测试与数据复盘组织成可复用的 AI 增长流水线。</p>
       <div class="tags" style="margin-top:14px;"><span>AI Marketing</span><span>AI 营销</span><span>增长</span><span>SEO</span><span>投放</span><span>内容分发</span></div>
       <div class="wb-hero-actions">
-        <a class="wb-btn" href="/#workbench-architecture">返回 6 层架构图</a>
-        <a class="wb-btn wb-btn--ghost" href="https://skills123.cc/guides/shopify-handbook/" target="_blank" rel="noopener noreferrer">站内 Shopify 独立站手册 ↗</a>
-          <a class="wb-btn wb-btn--ghost" href="https://skills123.cc/packages/last30days/" target="_blank" rel="noopener noreferrer">站内 Last 30 Days 研究技能包 ↗</a>
+        <a class="wb-btn" href="/?layer=business#workbench-architecture">返回本层架构视图</a>
+        <a class="wb-btn wb-btn--ghost" href="/guides/shopify-handbook/">站内 Shopify 独立站手册 →</a>
+          <a class="wb-btn wb-btn--ghost" href="/packages/last30days/">站内 Last 30 Days 研究技能包 →</a>
       </div>
     </section>
 

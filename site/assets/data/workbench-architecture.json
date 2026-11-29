@@ -315,5 +315,39 @@
       "tags": ["Gemini 4 Neon", "Gemini", "Google", "模型层", "长上下文", "多模态"],
       "connectsTo": ["zcode", "cursor-plugins-pstack", "mattpocock-skills"]
     }
+  ],
+  "extensions": [
+    {
+      "id": "ext-serenity-skill",
+      "layerId": "skills",
+      "name": "Serenity.skill",
+      "kind": "existing-package",
+      "href": "/packages/investment-research/",
+      "summary": "供应链瓶颈投研方法技能包，把热点拆解为产业链瓶颈与证据优先级。"
+    },
+    {
+      "id": "ext-wigolo",
+      "layerId": "skills",
+      "name": "Wigolo 网页情报技能包",
+      "kind": "existing-package",
+      "href": "/packages/wigolo/",
+      "summary": "11 项本地优先网页搜索、抓取、抽取、缓存与深度研究技能。"
+    },
+    {
+      "id": "ext-last30days",
+      "layerId": "skills",
+      "name": "Last 30 Days 多源研究",
+      "kind": "existing-package",
+      "href": "/packages/last30days/",
+      "summary": "跨 Reddit、X、YouTube、HN 与网页监测近 30 天趋势变化。"
+    },
+    {
+      "id": "ext-rea-handbook",
+      "layerId": "harness",
+      "name": "REA 新手教程",
+      "kind": "existing-guide",
+      "href": "/guides/rea-handbook/",
+      "summary": "54 篇软件逆向与证据分析专题，指导 AI 助手查清软件实现并带回证据。"
+    }
   ]
 }

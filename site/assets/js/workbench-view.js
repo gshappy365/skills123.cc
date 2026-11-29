@@ -1,7 +1,7 @@
 import {
   buildWorkbenchLayers,
   kindBadgeLabel,
-} from "./workbench-model.js?v=20261129-1";
+} from "./workbench-model.js?v=20261129-2";
 
 function escapeHtml(value = "") {
   return String(value)
@@ -35,19 +35,62 @@ function renderNodeCard(node) {
   const secondary = node.secondaryHref
     ? `<a class="workbench-node-secondary" href="${escapeHtml(node.secondaryHref)}">${escapeHtml(node.secondaryLabel || "配套手册")} →</a>`
     : "";
+  const pinButton = node.connectsTo.length
+    ? `<button type="button" class="workbench-node-link-btn" data-pin-node="${escapeHtml(node.id)}" aria-pressed="false" title="查看跨层关联节点">关联 (${node.connectsTo.length})</button>`
+    : "";
 
   return `<article class="workbench-node-card is-${escapeHtml(node.kind)}" data-node-id="${escapeHtml(node.id)}" data-connects="${escapeHtml(connects)}">
-    <a class="workbench-node-main" href="${escapeHtml(node.href)}">
+    <a class="workbench-node-main" href="${escapeHtml(node.href)}" title="${escapeHtml(node.summary)}">
       <div class="workbench-node-head">
         <h3>${escapeHtml(node.name)}</h3>
         <span class="workbench-node-badge">${escapeHtml(badge)}</span>
       </div>
       <p class="workbench-node-sub">${escapeHtml(node.subtitle)}</p>
-      <p class="workbench-node-summary">${escapeHtml(node.summary)}</p>
-      <span class="workbench-node-cta">进入节点 →</span>
     </a>
-    ${secondary}
+    <div class="workbench-node-foot">
+      <a class="workbench-node-cta" href="${escapeHtml(node.href)}">进入 →</a>
+      ${secondary}
+      ${pinButton}
+    </div>
   </article>`;
+}
+
+function renderExtensions(architecture, activeLayerId) {
+  const extensions = architecture.extensions ?? [];
+  if (!extensions.length) return "";
+  const visible =
+    activeLayerId === "all"
+      ? extensions
+      : extensions.filter((item) => item.layerId === activeLayerId);
+  if (!visible.length) return "";
+
+  const layerById = new Map(architecture.layers.map((layer) => [layer.id, layer]));
+  const cards = visible
+    .map((item) => {
+      const layer = layerById.get(item.layerId);
+      return `<a class="workbench-ext-chip" href="${escapeHtml(item.href)}">
+        <span class="workbench-ext-layer">L${escapeHtml(layer.number)}</span>
+        <strong>${escapeHtml(item.name)}</strong>
+        <small>${escapeHtml(kindBadgeLabel(item.kind))}</small>
+      </a>`;
+    })
+    .join("");
+
+  return `<aside class="workbench-extensions-bar" aria-label="站内扩展研究技能与专题">
+    <div class="workbench-extensions-head">
+      <strong>站内扩展资产</strong>
+      <span>其余已收录的研究技能包与专题</span>
+    </div>
+    <div class="workbench-extensions-list">${cards}</div>
+  </aside>`;
+}
+
+export function resolveLayerParam(architecture, search = location.search) {
+  const requested = new URLSearchParams(search).get("layer");
+  if (!requested) return "all";
+  return architecture.layers.some((layer) => layer.id === requested)
+    ? requested
+    : "all";
 }
 
 export function renderWorkbenchArchitecture(container, architecture, activeLayerId = "all") {
@@ -74,9 +117,9 @@ export function renderWorkbenchArchitecture(container, architecture, activeLayer
         <section class="workbench-layer is-accent-${escapeHtml(layer.accent)}" data-layer-id="${escapeHtml(layer.id)}" aria-labelledby="layer-title-${escapeHtml(layer.id)}">
           <div class="workbench-layer-meta">
             <span class="workbench-layer-num">${escapeHtml(layer.number)}</span>
-            <div>
+            <div class="workbench-layer-titles">
               <h3 id="layer-title-${escapeHtml(layer.id)}">${escapeHtml(layer.name)}</h3>
-              <p class="workbench-layer-en">${escapeHtml(layer.nameEn)}</p>
+              <span class="workbench-layer-en">${escapeHtml(layer.nameEn)}</span>
             </div>
             <p class="workbench-layer-desc">${escapeHtml(layer.summary)}</p>
           </div>
@@ -98,23 +141,41 @@ export function renderWorkbenchArchitecture(container, architecture, activeLayer
       </div>
     </div>
     <div class="workbench-header-meta">
-      <small>6 层 · ${architecture.nodes.length} 节点（${existingCount} 项已有挂载 · ${newCount} 篇新增指南）</small>
-      <a class="workbench-overview-link" href="/workbench/">进入 6 层学习路径 →</a>
+      <small>6 层 · ${architecture.nodes.length} 节点（${existingCount} 项挂载 · ${newCount} 篇指南）</small>
+      <a class="workbench-overview-link" href="/workbench/">6 层学习路径 →</a>
     </div>
   </header>
   <div class="workbench-filter-bar" role="toolbar" aria-label="按架构层筛选">${filterButtons}</div>
-  <div class="workbench-stack">${layerMarkup}</div>`;
+  <div class="workbench-stack">${layerMarkup}</div>
+  ${renderExtensions(architecture, activeLayerId)}`;
   container.setAttribute("aria-busy", "false");
 }
 
 export function bindWorkbenchInteractions(container, architecture) {
-  let activeLayerId = "all";
+  let activeLayerId = resolveLayerParam(architecture);
+  let pinnedNodeId = null;
+
+  const syncLayerUrl = (layerId) => {
+    const nextUrl = new URL(location.href);
+    if (layerId && layerId !== "all") nextUrl.searchParams.set("layer", layerId);
+    else nextUrl.searchParams.delete("layer");
+    history.replaceState({}, "", nextUrl);
+  };
+
+  const syncPinButtons = () => {
+    for (const btn of container.querySelectorAll("[data-pin-node]")) {
+      const pressed = btn.dataset.pinNode === pinnedNodeId;
+      btn.setAttribute("aria-pressed", String(pressed));
+      btn.classList.toggle("is-active", pressed);
+    }
+  };
 
   const clearHighlights = () => {
     container.classList.remove("is-highlighting");
     for (const card of container.querySelectorAll(".workbench-node-card")) {
       card.classList.remove("is-hovered", "is-connected");
     }
+    syncPinButtons();
   };
 
   const applyHighlight = (card) => {
@@ -128,21 +189,58 @@ export function bindWorkbenchInteractions(container, architecture) {
       item.classList.toggle("is-hovered", item === card);
       item.classList.toggle("is-connected", connected.has(id));
     }
+    syncPinButtons();
   };
+
+  const restorePinnedOrClear = () => {
+    if (pinnedNodeId) {
+      const pinnedCard = container.querySelector(
+        `.workbench-node-card[data-node-id="${CSS.escape(pinnedNodeId)}"]`
+      );
+      if (pinnedCard) {
+        applyHighlight(pinnedCard);
+        return;
+      }
+      pinnedNodeId = null;
+    }
+    clearHighlights();
+  };
+
+  renderWorkbenchArchitecture(container, architecture, activeLayerId);
 
   container.addEventListener("click", (event) => {
     const filterButton = event.target.closest?.("[data-layer-filter]");
-    if (!filterButton) return;
-    activeLayerId = filterButton.dataset.layerFilter;
-    renderWorkbenchArchitecture(container, architecture, activeLayerId);
+    if (filterButton) {
+      activeLayerId = filterButton.dataset.layerFilter;
+      pinnedNodeId = null;
+      syncLayerUrl(activeLayerId);
+      renderWorkbenchArchitecture(container, architecture, activeLayerId);
+      return;
+    }
+
+    const pinButton = event.target.closest?.("[data-pin-node]");
+    if (pinButton) {
+      const nodeId = pinButton.dataset.pinNode;
+      pinnedNodeId = pinnedNodeId === nodeId ? null : nodeId;
+      restorePinnedOrClear();
+    }
+  });
+
+  container.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && pinnedNodeId) {
+      pinnedNodeId = null;
+      clearHighlights();
+    }
   });
 
   container.addEventListener("pointerover", (event) => {
+    if (pinnedNodeId) return;
     const card = event.target.closest?.(".workbench-node-card");
     if (card) applyHighlight(card);
   });
 
   container.addEventListener("pointerout", (event) => {
+    if (pinnedNodeId) return;
     const card = event.target.closest?.(".workbench-node-card");
     if (card && !card.contains(event.relatedTarget)) {
       clearHighlights();
@@ -150,13 +248,24 @@ export function bindWorkbenchInteractions(container, architecture) {
   });
 
   container.addEventListener("focusin", (event) => {
+    if (pinnedNodeId) return;
     const card = event.target.closest?.(".workbench-node-card");
     if (card) applyHighlight(card);
   });
 
   container.addEventListener("focusout", (event) => {
+    if (pinnedNodeId) return;
     if (!container.contains(event.relatedTarget)) {
       clearHighlights();
+    }
+  });
+
+  window.addEventListener("popstate", () => {
+    const nextLayer = resolveLayerParam(architecture);
+    if (nextLayer !== activeLayerId) {
+      activeLayerId = nextLayer;
+      pinnedNodeId = null;
+      renderWorkbenchArchitecture(container, architecture, activeLayerId);
     }
   });
 }

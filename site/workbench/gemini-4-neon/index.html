@@ -16,12 +16,18 @@
   <div class="wb-shell">
     <header class="site-header">
       <a class="brand" href="/"><span class="mark">S</span>Skills123</a>
-      <nav class="nav" aria-label="主导航">
-        <a href="/#workbench-architecture">AI 工作台架构</a>
-        <a href="/#package-group-index">技能包</a>
-        <a href="/#topic-guides">专题知识库</a>
-        <a href="/workbench/"><strong>学习路径</strong></a>
-      </nav>
+      <div class="wb-header-right">
+        <nav class="nav" aria-label="主导航">
+          <a href="/#workbench-architecture">AI 工作台架构</a>
+          <a href="/#package-group-index">技能包</a>
+          <a href="/guides/shopify-handbook/">专题知识库</a>
+          <a href="/workbench/"><strong>学习路径</strong></a>
+        </nav>
+        <form class="wb-top-search" action="/" method="get" role="search">
+          <input name="q" type="search" placeholder="搜索全站节点与技能" aria-label="搜索全站节点与技能" autocomplete="off">
+          <button type="submit">搜索</button>
+        </form>
+      </div>
     </header>
 
     <nav class="wb-breadcrumb" aria-label="面包屑">
@@ -44,9 +50,9 @@
       <p class="wb-hero-lead">Gemini 4 Neon 位于模型层，提供超长上下文全景理解、原生多模态感知（界面截图、架构图、PDF 与视频）与高吞吐并行分析能力。</p>
       <div class="tags" style="margin-top:14px;"><span>Gemini 4 Neon</span><span>Gemini</span><span>Google</span><span>模型层</span><span>长上下文</span><span>多模态</span></div>
       <div class="wb-hero-actions">
-        <a class="wb-btn" href="/#workbench-architecture">返回 6 层架构图</a>
+        <a class="wb-btn" href="/?layer=models#workbench-architecture">返回本层架构视图</a>
         <a class="wb-btn wb-btn--ghost" href="https://deepmind.google/models/gemini/" target="_blank" rel="noopener noreferrer">Google DeepMind Gemini ↗</a>
-          <a class="wb-btn wb-btn--ghost" href="https://skills123.cc/guides/aihero-handbook/" target="_blank" rel="noopener noreferrer">站内 AI Hero 中文手册 ↗</a>
+          <a class="wb-btn wb-btn--ghost" href="/guides/aihero-handbook/">站内 AI Hero 中文手册 →</a>
       </div>
     </section>
 

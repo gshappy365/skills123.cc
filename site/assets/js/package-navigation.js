@@ -2,11 +2,10 @@ import {
   buildPackageGroups,
   loadPackageSkills,
   searchCatalogue,
-} from "./catalogue-search.js?v=20261129-1";
+} from "./catalogue-search.js?v=20261129-2";
 import {
   bindWorkbenchInteractions,
-  renderWorkbenchArchitecture,
-} from "./workbench-view.js?v=20261129-1";
+} from "./workbench-view.js?v=20261129-2";
 
 const state = {
   catalog: null,
@@ -43,6 +42,11 @@ function escapeHtml(value = "") {
 
 function packageHref(pkg) {
   return `/packages/${encodeURIComponent(pkg.id)}/`;
+}
+
+function layerTagMarkup(workbenchLayer) {
+  if (!workbenchLayer) return "";
+  return `<span class="result-layer-tag">L${escapeHtml(workbenchLayer.layerNumber)} ${escapeHtml(workbenchLayer.layerName)}</span>`;
 }
 
 function renderGroups() {
@@ -138,7 +142,7 @@ function renderSearchResults() {
         .map(
           (pkg) => `<a class="catalogue-result package-result" href="${escapeHtml(pkg.href)}">
             <span class="result-type">技能包</span>
-            <div><strong>${escapeHtml(pkg.name)}</strong><p>${escapeHtml(pkg.description)}</p></div>
+            <div><strong>${escapeHtml(pkg.name)}${layerTagMarkup(pkg.workbenchLayer)}</strong><p>${escapeHtml(pkg.description)}</p></div>
             <small>${escapeHtml(pkg.skillCount)} 项技能</small><b>进入 →</b>
           </a>`
         )
@@ -162,7 +166,7 @@ function renderSearchResults() {
         .map(
           (guide) => `<a class="catalogue-result guide-result" href="${escapeHtml(guide.href)}">
             <span class="result-type">专题知识库</span>
-            <div><strong>${escapeHtml(guide.name)}</strong><p>${escapeHtml(guide.description)}</p></div>
+            <div><strong>${escapeHtml(guide.name)}${layerTagMarkup(guide.workbenchLayer)}</strong><p>${escapeHtml(guide.description)}</p></div>
             <small>${escapeHtml(guide.articleCount)} 篇文章 · ${escapeHtml(guide.label)}</small><b>进入 →</b>
           </a>`
         )
@@ -202,15 +206,14 @@ function bindEvents() {
 async function init() {
   [state.catalog, state.guides, state.workbench] = await Promise.all([
     fetch("/assets/data/catalog.json?v=20261115-1").then((response) => response.json()),
-    fetch("/assets/data/guides.json?v=20261114-2").then((response) => response.json()),
-    fetch("/assets/data/workbench-architecture.json?v=20261129-1").then((response) => response.json()),
+    fetch("/assets/data/guides.json?v=20261129-2").then((response) => response.json()),
+    fetch("/assets/data/workbench-architecture.json?v=20261129-2").then((response) => response.json()),
   ]);
   state.packageSkills = await loadPackageSkills(state.catalog, (url) =>
     fetch(url).then((response) => response.json())
   );
   elements.query.value = state.query;
   if (elements.workbench && state.workbench) {
-    renderWorkbenchArchitecture(elements.workbench, state.workbench);
     bindWorkbenchInteractions(elements.workbench, state.workbench);
   }
   renderGroups();

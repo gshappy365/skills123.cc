@@ -16,12 +16,18 @@
   <div class="wb-shell">
     <header class="site-header">
       <a class="brand" href="/"><span class="mark">S</span>Skills123</a>
-      <nav class="nav" aria-label="主导航">
-        <a href="/#workbench-architecture">AI 工作台架构</a>
-        <a href="/#package-group-index">技能包</a>
-        <a href="/#topic-guides">专题知识库</a>
-        <a href="/workbench/"><strong>学习路径</strong></a>
-      </nav>
+      <div class="wb-header-right">
+        <nav class="nav" aria-label="主导航">
+          <a href="/#workbench-architecture">AI 工作台架构</a>
+          <a href="/#package-group-index">技能包</a>
+          <a href="/guides/shopify-handbook/">专题知识库</a>
+          <a href="/workbench/"><strong>学习路径</strong></a>
+        </nav>
+        <form class="wb-top-search" action="/" method="get" role="search">
+          <input name="q" type="search" placeholder="搜索全站节点与技能" aria-label="搜索全站节点与技能" autocomplete="off">
+          <button type="submit">搜索</button>
+        </form>
+      </div>
     </header>
 
     <nav class="wb-breadcrumb" aria-label="面包屑">
@@ -44,7 +50,7 @@
       <p class="wb-hero-lead">Zcode（Z.ai ZCode）是开源的 Agentic Development Environment（ADE）与编码代理执行层，提供桌面端、Web 与终端 CLI，主打目标驱动循环（/goal）与闲时后台任务。</p>
       <div class="tags" style="margin-top:14px;"><span>Zcode</span><span>ZCode</span><span>Z.ai</span><span>Harness</span><span>ADE</span><span>目标驱动</span></div>
       <div class="wb-hero-actions">
-        <a class="wb-btn" href="/#workbench-architecture">返回 6 层架构图</a>
+        <a class="wb-btn" href="/?layer=harness#workbench-architecture">返回本层架构视图</a>
         <a class="wb-btn wb-btn--ghost" href="https://github.com/zai-org/ZCode" target="_blank" rel="noopener noreferrer">zai-org/ZCode GitHub 仓库 ↗</a>
           <a class="wb-btn wb-btn--ghost" href="https://zcode.z.ai/en/docs" target="_blank" rel="noopener noreferrer">ZCode 官方文档 ↗</a>
       </div>
