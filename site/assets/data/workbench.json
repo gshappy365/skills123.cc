@@ -23,7 +23,8 @@
           "id": "aigc",
           "name": "AIGC",
           "detail": "生成式内容。BaoCut 是围绕可编辑视频的 AI 视频 Agent，负责转写、字幕、翻译、配音、剪辑和动画。",
-          "links": [{ "label": "BaoCut", "href": "https://baocut.com/" }]
+          "links": [{ "label": "BaoCut", "href": "https://baocut.com/" }],
+          "siteRefs": [{ "type": "guide", "id": "baocut-handbook" }]
         },
         {
           "id": "asset-research",
