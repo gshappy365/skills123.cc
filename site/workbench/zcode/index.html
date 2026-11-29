@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Zcode（Harness 层）· Skills123 AI 工作台</title>
+  <meta name="description" content="开源 Agentic Development Environment，支持桌面端、Web 与终端 CLI，主打目标驱动循环与闲时后台任务。">
+  <link rel="canonical" href="https://skills123.cc/workbench/zcode/">
+  <meta property="og:title" content="Zcode（Harness 层）· Skills123 AI 工作台">
+  <meta property="og:description" content="开源 Agentic Development Environment，支持桌面端、Web 与终端 CLI，主打目标驱动循环与闲时后台任务。">
+  <meta property="og:type" content="article">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/workbench-guide.css">
+</head>
+<body>
+  <div class="wb-shell">
+    <header class="site-header">
+      <a class="brand" href="/"><span class="mark">S</span>Skills123</a>
+      <nav class="nav" aria-label="主导航">
+        <a href="/#workbench-architecture">AI 工作台架构</a>
+        <a href="/#package-group-index">技能包</a>
+        <a href="/#topic-guides">专题知识库</a>
+        <a href="/workbench/"><strong>学习路径</strong></a>
+      </nav>
+    </header>
+
+    <nav class="wb-breadcrumb" aria-label="面包屑">
+      <a href="/">Skills123 首页</a>
+      <span>/</span>
+      <a href="/workbench/">AI 工作台架构</a>
+      <span>/</span>
+      <a href="/workbench/#layer-harness">L04 Harness 层</a>
+      <span>/</span>
+      <span>Zcode</span>
+    </nav>
+
+    <section class="wb-hero is-accent-navy">
+      <div class="wb-hero-eyebrow">
+        <span class="wb-layer-pill">LAYER 04 · Harness 层</span>
+        <span class="wb-layer-pill">Harness Layer</span>
+      </div>
+      <h1>Zcode</h1>
+      <p class="wb-hero-sub">Z.ai 目标驱动代理开发环境</p>
+      <p class="wb-hero-lead">Zcode（Z.ai ZCode）是开源的 Agentic Development Environment（ADE）与编码代理执行层，提供桌面端、Web 与终端 CLI，主打目标驱动循环（/goal）与闲时后台任务。</p>
+      <div class="tags" style="margin-top:14px;"><span>Zcode</span><span>ZCode</span><span>Z.ai</span><span>Harness</span><span>ADE</span><span>目标驱动</span></div>
+      <div class="wb-hero-actions">
+        <a class="wb-btn" href="/#workbench-architecture">返回 6 层架构图</a>
+        <a class="wb-btn wb-btn--ghost" href="https://github.com/zai-org/ZCode" target="_blank" rel="noopener noreferrer">zai-org/ZCode GitHub 仓库 ↗</a>
+          <a class="wb-btn wb-btn--ghost" href="https://zcode.z.ai/en/docs" target="_blank" rel="noopener noreferrer">ZCode 官方文档 ↗</a>
+      </div>
+    </section>
+
+    <div class="wb-layout">
+      <aside class="wb-sidebar" aria-label="同层与上下游导航">
+        <div class="wb-side-card">
+          <h2>同层节点 · L04</h2>
+          <ul class="wb-side-list">
+            <li><a href="/workbench/codex/">Codex<span>架构指南</span></a></li>
+            <li><a href="/workbench/deepseek-harness/">Deepseek harness<span>架构指南</span></a></li>
+            <li><a href="/workbench/zcode/" aria-current="page">Zcode<span>架构指南</span></a></li>
+          </ul>
+        </div>
+        <div class="wb-side-card">
+          <h2>上下游关联节点</h2>
+          <ul class="wb-side-list">
+            <li><a href="/workbench/orca/">orca<span>L03</span></a></li>
+            <li><a href="/guides/teamai-cli/">teamai-cli<span>L03</span></a></li>
+            <li><a href="/packages/development/">mattpocock/skills<span>L05</span></a></li>
+            <li><a href="/workbench/gemini-4-neon/">Gemini 4 Neon<span>L06</span></a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <main class="wb-main">
+        <section class="wb-section">
+          <h2>在六层工作台中的位置</h2>
+          <p>在 Harness 层，Zcode 针对长视野开发任务做了端到端封装：不仅执行单条指令，还支持围绕清晰完成条件自动规划、修改、运行验证并支持跨设备远程盯盘。</p>
+        </section>
+
+        <section class="wb-section">
+          <h2>核心能力</h2>
+          <div class="wb-cap-grid">
+            <article class="wb-cap-card">
+            <h3>目标驱动的递归执行循环</h3>
+            <p>通过 /goal 等高阶目标指令，代理自行拆解计划、操作终端、检查 Diff 并持续纠偏直至验收通过。</p>
+          </article>
+          <article class="wb-cap-card">
+            <h3>多形态客户端协同</h3>
+            <p>同时覆盖桌面客户端、浏览器工作台与终端 Agent CLI，方便与上层 Orca 或 teamai-cli 协同运行。</p>
+          </article>
+          <article class="wb-cap-card">
+            <h3>闲时后台任务调度</h3>
+            <p>支持将非紧急的重构、测试补全或文档同步排入闲时队列自动消化，提升算力与时间利用率。</p>
+          </article>
+          <article class="wb-cap-card">
+            <h3>超长上下文与多模态深度适配</h3>
+            <p>针对长上下文与视觉理解场景优化，适合整仓阅读、界面还原与跨多文件联调。</p>
+          </article>
+          </div>
+        </section>
+
+        <section class="wb-section">
+          <h2>接入与落地步骤</h2>
+          <ol class="wb-steps">
+            <li class="wb-step">
+            <span class="wb-step-num">1</span>
+            <div>
+              <h3>安装 Zcode 桌面端或 CLI</h3>
+              <p>从官方发布页或开源仓库获取 ZCode，配置模型账户并打开目标项目工作区。</p>
+              
+            </div>
+          </li>
+          <li class="wb-step">
+            <span class="wb-step-num">2</span>
+            <div>
+              <h3>先写清验收条件再触发长任务</h3>
+              <p>使用目标模式前先提供可执行的测试命令或构建检查，避免长循环缺少明确收敛标准。</p>
+              
+            </div>
+          </li>
+          <li class="wb-step">
+            <span class="wb-step-num">3</span>
+            <div>
+              <h3>接入团队共享规则与技能</h3>
+              <p>配合 teamai-cli 或共享 Skill 目录，确保 Zcode 与团队其他 Harness 遵循同一套代码审查标准。</p>
+              
+            </div>
+          </li>
+          </ol>
+        </section>
+
+        <section class="wb-section">
+          <h2>适用工作场景</h2>
+          <table class="wb-table">
+            <thead>
+              <tr><th>工作场景</th><th>预期产出与协同效果</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>过夜或闲时批量工程清理</td><td>把单测补齐、Lint 清理与重复模块迁移交给闲时任务队列，次日直接审查结果。</td></tr>
+              <tr><td>多端远程监督长任务推进</td><td>在桌面启动复杂任务后，外出时通过远程视图追踪进度并按需补充指令。</td></tr>
+              <tr><td>多 Harness 互补协同</td><td>在 Orca 中与 Codex、DeepSeek Harness 并排运行，按任务特性与额度灵活分配执行器。</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="wb-section">
+          <h2>边界与避坑提醒</h2>
+          <ul class="wb-pitfalls">
+            <li>目标驱动循环若没有硬性通过/失败谓词，容易陷入无休止微调；务必绑定真实测试或校验脚本。</li>
+          <li>闲时任务建议运行在独立 Git 分支或 Worktree 上，避免干扰正在进行的主线开发。</li>
+          </ul>
+        </section>
+
+        <nav class="wb-pager" aria-label="相邻架构节点">
+        <a href="/workbench/deepseek-harness/"><small>← 上一节点</small><strong>Deepseek harness · DeepSeek 插件化代理运行时（dsh）</strong></a>
+        <a class="is-next" href="/packages/development/"><small>下一节点 →</small><strong>mattpocock/skills · 37 项软件工程与规格驱动技能集</strong></a>
+      </nav>
+      </main>
+    </div>
+    <footer class="site-footer">Skills123 · 六层 AI 工作台架构指南 · <a href="/">返回首页</a> · <a href="/workbench/">查看全部 6 层</a></footer>
+  </div>
+</body>
+</html>

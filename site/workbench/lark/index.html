@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>飞书 (Lark)（人类 IM 交流层）· Skills123 AI 工作台</title>
+  <meta name="description" content="将群聊事件、文档上下文与审批卡片接入编排层，可直接作为 dsh-superagent 等主动式智能体的触发源。">
+  <link rel="canonical" href="https://skills123.cc/workbench/lark/">
+  <meta property="og:title" content="飞书 (Lark)（人类 IM 交流层）· Skills123 AI 工作台">
+  <meta property="og:description" content="将群聊事件、文档上下文与审批卡片接入编排层，可直接作为 dsh-superagent 等主动式智能体的触发源。">
+  <meta property="og:type" content="article">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/workbench-guide.css">
+</head>
+<body>
+  <div class="wb-shell">
+    <header class="site-header">
+      <a class="brand" href="/"><span class="mark">S</span>Skills123</a>
+      <nav class="nav" aria-label="主导航">
+        <a href="/#workbench-architecture">AI 工作台架构</a>
+        <a href="/#package-group-index">技能包</a>
+        <a href="/#topic-guides">专题知识库</a>
+        <a href="/workbench/"><strong>学习路径</strong></a>
+      </nav>
+    </header>
+
+    <nav class="wb-breadcrumb" aria-label="面包屑">
+      <a href="/">Skills123 首页</a>
+      <span>/</span>
+      <a href="/workbench/">AI 工作台架构</a>
+      <span>/</span>
+      <a href="/workbench/#layer-human-im">L01 人类 IM 交流层</a>
+      <span>/</span>
+      <span>飞书 (Lark)</span>
+    </nav>
+
+    <section class="wb-hero is-accent-terracotta">
+      <div class="wb-hero-eyebrow">
+        <span class="wb-layer-pill">LAYER 01 · 人类 IM 交流层</span>
+        <span class="wb-layer-pill">Human IM Interaction Layer</span>
+      </div>
+      <h1>飞书 (Lark)</h1>
+      <p class="wb-hero-sub">群聊、多维表格与审批协同入口</p>
+      <p class="wb-hero-lead">飞书 (Lark) 集成了群聊、云文档、多维表格与审批流，在 AI 工作台中既是人类交互入口，也是天然的结构化上下文与事件触发源。</p>
+      <div class="tags" style="margin-top:14px;"><span>IM</span><span>飞书</span><span>Lark</span><span>机器人</span><span>卡片审批</span><span>研发协作</span></div>
+      <div class="wb-hero-actions">
+        <a class="wb-btn" href="/#workbench-architecture">返回 6 层架构图</a>
+        <a class="wb-btn wb-btn--ghost" href="https://open.feishu.cn/document/home/index" target="_blank" rel="noopener noreferrer">飞书开放平台文档 ↗</a>
+          <a class="wb-btn wb-btn--ghost" href="https://skills123.cc/guides/dsh-superagent/" target="_blank" rel="noopener noreferrer">站内 dsh-superagent 教程 ↗</a>
+      </div>
+    </section>
+
+    <div class="wb-layout">
+      <aside class="wb-sidebar" aria-label="同层与上下游导航">
+        <div class="wb-side-card">
+          <h2>同层节点 · L01</h2>
+          <ul class="wb-side-list">
+            <li><a href="/workbench/slack/">Slack<span>架构指南</span></a></li>
+            <li><a href="/workbench/wechat/">微信<span>架构指南</span></a></li>
+            <li><a href="/workbench/lark/" aria-current="page">飞书 (Lark)<span>架构指南</span></a></li>
+            <li><a href="/workbench/personal-agent/">Personal Agent<span>架构指南</span></a></li>
+          </ul>
+        </div>
+        <div class="wb-side-card">
+          <h2>上下游关联节点</h2>
+          <ul class="wb-side-list">
+            <li><a href="/workbench/ai-marketing/">AI Marketing<span>L02</span></a></li>
+            <li><a href="/workbench/aigc/">AIGC<span>L02</span></a></li>
+            <li><a href="/guides/dsh-superagent/">dsh-superagent<span>L03</span></a></li>
+            <li><a href="/guides/teamai-cli/">teamai-cli<span>L03</span></a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <main class="wb-main">
+        <section class="wb-section">
+          <h2>在六层工作台中的位置</h2>
+          <p>国内研发与运营团队常把需求文档、排期表与故障群都放在飞书里。编排层监听飞书事件后，不仅能读到一句话指令，还能顺着文档与表格拿到完整业务约束。</p>
+        </section>
+
+        <section class="wb-section">
+          <h2>核心能力</h2>
+          <div class="wb-cap-grid">
+            <article class="wb-cap-card">
+            <h3>原生作为主动式智能体 Source</h3>
+            <p>dsh-superagent 等编排引擎可直接监听飞书群聊事件，按白名单授权自动创建 Ticket 执行。</p>
+          </article>
+          <article class="wb-cap-card">
+            <h3>交互式卡片审批</h3>
+            <p>用飞书卡片呈现任务计划、风险项与 Diff 摘要，支持成员在群内直接点击通过或打回。</p>
+          </article>
+          <article class="wb-cap-card">
+            <h3>云文档与多维表格联动</h3>
+            <p>把需求 PRD、运营排期表与复盘记录作为业务层输入，产出结果也能自动写回表格。</p>
+          </article>
+          <article class="wb-cap-card">
+            <h3>长连接事件订阅</h3>
+            <p>借助飞书开放平台 WebSocket 长连接模式，无需暴露公网 IP 即可在本地或内网跑通机器人。</p>
+          </article>
+          </div>
+        </section>
+
+        <section class="wb-section">
+          <h2>接入与落地步骤</h2>
+          <ol class="wb-steps">
+            <li class="wb-step">
+            <span class="wb-step-num">1</span>
+            <div>
+              <h3>创建飞书自建应用并开启机器人能力</h3>
+              <p>在飞书开放平台申请应用，开通接收消息事件与卡片回调权限，优先选择长连接订阅。</p>
+              
+            </div>
+          </li>
+          <li class="wb-step">
+            <span class="wb-step-num">2</span>
+            <div>
+              <h3>配置授权白名单与触发规则</h3>
+              <p>在编排层（如 dsh-superagent）配置允许派发任务的人员 ID 与触发条件，防止群聊闲聊误触发。</p>
+              
+            </div>
+          </li>
+          <li class="wb-step">
+            <span class="wb-step-num">3</span>
+            <div>
+              <h3>将产出写回原群聊与关联文档</h3>
+              <p>任务完成后自动回复 PR 链接、预览地址或数据摘要，保持讨论与结果同处一地。</p>
+              
+            </div>
+          </li>
+          </ol>
+        </section>
+
+        <section class="wb-section">
+          <h2>适用工作场景</h2>
+          <table class="wb-table">
+            <thead>
+              <tr><th>工作场景</th><th>预期产出与协同效果</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>单仓研发群直接派发修复任务</td><td>成员在飞书群 @机器人描述问题，后台触发 dsh-superagent 自动编码并提交 PR。</td></tr>
+              <tr><td>多维表格驱动内容与营销批量生产</td><td>表格新增选题行后自动调用 AI Marketing 与 AIGC 流水线，回填草稿与状态。</td></tr>
+              <tr><td>团队配置更新同步通知</td><td>配合 teamai-cli 在团队仓库合入新 Skill 或规则 PR 后，在群内广播变更要点。</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="wb-section">
+          <h2>边界与避坑提醒</h2>
+          <ul class="wb-pitfalls">
+            <li>群聊消息噪音高，必须设置明确的 @提及或关键词门禁，避免每句讨论都消耗模型调用。</li>
+          <li>云文档权限需与机器人应用范围对齐，否则 Agent 读取关联 PRD 时会因无权限而中断。</li>
+          </ul>
+        </section>
+
+        <nav class="wb-pager" aria-label="相邻架构节点">
+        <a href="/workbench/wechat/"><small>← 上一节点</small><strong>微信 · 中文高频触达与轻量指令入口</strong></a>
+        <a class="is-next" href="/workbench/personal-agent/"><small>下一节点 →</small><strong>Personal Agent · Muse、Grok bot、ChatGPT Dots</strong></a>
+      </nav>
+      </main>
+    </div>
+    <footer class="site-footer">Skills123 · 六层 AI 工作台架构指南 · <a href="/">返回首页</a> · <a href="/workbench/">查看全部 6 层</a></footer>
+  </div>
+</body>
+</html>

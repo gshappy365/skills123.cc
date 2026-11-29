@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI 工作台 6 层架构学习路径 · Skills123</title>
+  <meta name="description" content="按人类 IM 交流层、业务层、Harness 编排层、Harness 层、Skill 组合层与模型层系统梳理 20 个核心工作台节点。">
+  <link rel="canonical" href="https://skills123.cc/workbench/">
+  <meta property="og:title" content="AI 工作台 6 层架构学习路径 · Skills123">
+  <meta property="og:description" content="按人类 IM 交流层、业务层、Harness 编排层、Harness 层、Skill 组合层与模型层系统梳理 20 个核心工作台节点。">
+  <meta property="og:type" content="article">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/workbench-guide.css">
+</head>
+<body>
+  <div class="wb-shell">
+    <header class="site-header">
+      <a class="brand" href="/"><span class="mark">S</span>Skills123</a>
+      <nav class="nav" aria-label="主导航">
+        <a href="/#workbench-architecture">AI 工作台架构</a>
+        <a href="/#package-group-index">技能包</a>
+        <a href="/#topic-guides">专题知识库</a>
+        <a href="/workbench/"><strong>学习路径</strong></a>
+      </nav>
+    </header>
+
+    <nav class="wb-breadcrumb" aria-label="面包屑">
+      <a href="/">Skills123 首页</a>
+      <span>/</span>
+      <span>AI 工作台 6 层学习路径</span>
+    </nav>
+
+    <section class="wb-hero is-accent-navy">
+      <div class="wb-hero-eyebrow">
+        <span class="wb-layer-pill">AI WORKBENCH ARCHITECTURE · 6 LAYERS</span>
+      </div>
+      <h1>AI 工作台 6 层架构学习路径</h1>
+      <p class="wb-hero-sub">从人类 IM 对话入口到业务域、编排平面、执行 Harness、Skill 组合层与前沿模型底座</p>
+      <p class="wb-hero-lead">本页把架构图中的 6 个层级、20 个节点与 Skills123 现有技能包、专题知识库打通。你可以自顶向下按业务入口切入，也可以自底向上按模型、技能与执行器逐层搭建团队工作台。</p>
+      <div class="wb-hero-actions">
+        <a class="wb-btn" href="/#workbench-architecture">返回交互架构图</a>
+        <a class="wb-btn wb-btn--ghost" href="/packages/development/">Mattpocock 技能包</a>
+        <a class="wb-btn wb-btn--ghost" href="/packages/pstack/">PStack 技能包</a>
+        <a class="wb-btn wb-btn--ghost" href="/guides/shopify-handbook/">Shopify 独立站手册</a>
+      </div>
+    </section>
+
+    <main class="wb-overview-grid">
+      <section class="wb-overview-layer is-accent-terracotta" id="layer-human-im">
+        <div class="wb-overview-layer-head">
+          <h2>01 · 人类 IM 交流层</h2>
+          <span>Human IM Interaction Layer</span>
+        </div>
+        <p style="margin:0;color:var(--muted);font-size:13px;line-height:1.6;">人类发出意图、接收进度通知与介入审批的高频对话入口，也是常驻个人智能体的交互面。</p>
+        <p style="margin:6px 0 0;color:var(--muted);font-size:12px;">向下层流转：用户输入 / 通知 · 场景调用</p>
+        <div class="wb-overview-nodes">
+          <a class="wb-overview-node" href="/workbench/slack/">
+            <strong>Slack</strong>
+            <small>架构指南 · 团队频道与 Bot 触发入口</small>
+            <small>通过频道 @mention、Thread 讨论与 Slash Command 触发编排层机器人，并在原线程回收 PR 与任务状态。</small>
+          </a>
+          <a class="wb-overview-node" href="/workbench/wechat/">
+            <strong>微信</strong>
+            <small>架构指南 · 中文高频触达与轻量指令入口</small>
+            <small>面向中文个人与企业微信场景的消息触达层，适合移动端快速派发内容、营销与审批确认指令。</small>
+          </a>
+          <a class="wb-overview-node" href="/workbench/lark/">
+            <strong>飞书 (Lark)</strong>
+            <small>架构指南 · 群聊、多维表格与审批协同入口</small>
+            <small>将群聊事件、文档上下文与审批卡片接入编排层，可直接作为 dsh-superagent 等主动式智能体的触发源。</small>
+          </a>
+          <a class="wb-overview-node" href="/workbench/personal-agent/">
+            <strong>Personal Agent</strong>
+            <small>架构指南 · Muse、Grok bot、ChatGPT Dots</small>
+            <small>常驻云端个人代理入口：包含 Meta Muse、xAI Grok bot 与 OpenAI ChatGPT Dots，负责跨应用持续代办与习惯记忆。</small>
+          </a>
+        </div>
+      </section>
+      <section class="wb-overview-layer is-accent-plum" id="layer-business">
+        <div class="wb-overview-layer-head">
+          <h2>02 · 业务层</h2>
+          <span>Business Layer</span>
+        </div>
+        <p style="margin:0;color:var(--muted);font-size:13px;line-height:1.6;">直接产生商业结果与内容资产的业务工作域，向上承接用户需求，向下驱动自动化编排。</p>
+        <p style="margin:6px 0 0;color:var(--muted);font-size:12px;">向下层流转：交互 / 通知 · 编排与同步 · 任务与协作编排</p>
+        <div class="wb-overview-nodes">
+          <a class="wb-overview-node" href="/guides/shopify-handbook/">
+            <strong>Shopify</strong>
+            <small>已有专题 · 跨境电商独立站业务域</small>
+            <small>覆盖开店基础、增长运营、SEO 与 Liquid 主题开发，直接进入站内 202 篇 Shopify 独立站中文实践手册。</small>
+          </a>
+          <a class="wb-overview-node" href="/workbench/ai-marketing/">
+            <strong>AI Marketing</strong>
+            <small>架构指南 · AI 营销增长与投放自动化</small>
+            <small>围绕受众洞察、SEO 内容矩阵、社媒分发、广告素材迭代与归因复盘构建可重复的 AI 增长工作流。</small>
+          </a>
+          <a class="wb-overview-node" href="/workbench/aigc/">
+            <strong>AIGC</strong>
+            <small>架构指南 · 生成式图文、视频与品牌内容流水线</small>
+            <small>把脚本文案、视觉设计、短视频生成与多渠道适配串成可版本化、可批量质检的生成式内容产线。</small>
+          </a>
+        </div>
+      </section>
+      <section class="wb-overview-layer is-accent-teal" id="layer-orchestration">
+        <div class="wb-overview-layer-head">
+          <h2>03 · Harness 编排层</h2>
+          <span>Harness Orchestration Layer</span>
+        </div>
+        <p style="margin:0;color:var(--muted);font-size:13px;line-height:1.6;">多 Agent 并行调度、团队上下文共享、授权状态机、频道协作与团队配置 Git 同步的控制平面。</p>
+        <p style="margin:6px 0 0;color:var(--muted);font-size:12px;">向下层流转：任务派发与工作区隔离 · 执行与封装</p>
+        <div class="wb-overview-nodes">
+          <a class="wb-overview-node" href="/workbench/orca/">
+            <strong>orca</strong>
+            <small>架构指南 · stablyai · 多 Agent 并行 IDE</small>
+            <small>开源跨端 Agent IDE 与 Bot 编排台：用并行 Git Worktree 调度任意 CLI Agent，提供内置浏览器、手机 App 与远程执行。</small>
+          </a>
+          <a class="wb-overview-node" href="/workbench/first-tree/">
+            <strong>first-tree</strong>
+            <small>架构指南 · first-tree-ai · 团队共享上下文树</small>
+            <small>以 Git 原生 Context Tree 为中枢的开源工作空间：任务启动前读团队记忆，审阅完成后将决策回写进共享上下文。</small>
+          </a>
+          <a class="wb-overview-node" href="/guides/dsh-superagent/">
+            <strong>dsh-superagent</strong>
+            <small>已有专题 · deepseek · 单仓主动式自治原型</small>
+            <small>以最小化人类注意力为核心的单仓自治引擎原型，通过 Trigger、Eval、Mandate 与 Ticket 驱动后台编码交付。</small>
+          </a>
+          <a class="wb-overview-node" href="/workbench/raft-build/">
+            <strong>raft.build</strong>
+            <small>架构指南 · 人机混合团队的频道式协作空间</small>
+            <small>面向人机混合团队的 Team Mode 协作平台：让具备持久记忆与明确岗位的 Agent 在共享频道内接力认领、互相审阅。</small>
+          </a>
+          <a class="wb-overview-node" href="/guides/teamai-cli/">
+            <strong>teamai-cli</strong>
+            <small>已有专题 · 腾讯团队协作 / Git 同步</small>
+            <small>把团队的 skills、rules、agents、hooks、MCP 与模型配置放进单一 Git 仓库，成员 init 一次后会话自动同步。</small>
+          </a>
+        </div>
+      </section>
+      <section class="wb-overview-layer is-accent-navy" id="layer-harness">
+        <div class="wb-overview-layer-head">
+          <h2>04 · Harness 层</h2>
+          <span>Harness Layer</span>
+        </div>
+        <p style="margin:0;color:var(--muted);font-size:13px;line-height:1.6;">把底座模型封装为可读写代码、执行终端命令、运行测试与自我恢复的本地或云端代理运行时。</p>
+        <p style="margin:6px 0 0;color:var(--muted);font-size:12px;">向下层流转：装载技能与工具协议 · 执行与封装</p>
+        <div class="wb-overview-nodes">
+          <a class="wb-overview-node" href="/workbench/codex/">
+            <strong>Codex</strong>
+            <small>架构指南 · OpenAI 编码代理执行运行时</small>
+            <small>本地 CLI 与云端沙箱结合的软件工程执行层，负责读仓、改代码、跑测试并向编排层回报结果。</small>
+          </a>
+          <a class="wb-overview-node" href="/workbench/deepseek-harness/">
+            <strong>Deepseek harness</strong>
+            <small>架构指南 · DeepSeek 插件化代理运行时（dsh）</small>
+            <small>基于 Cordis 插件架构的 MIT 开源代理运行层，提供可回放事件日志、工具封装与 Bundle 承载能力。</small>
+          </a>
+          <a class="wb-overview-node" href="/workbench/zcode/">
+            <strong>Zcode</strong>
+            <small>架构指南 · Z.ai 目标驱动代理开发环境</small>
+            <small>开源 Agentic Development Environment，支持桌面端、Web 与终端 CLI，主打目标驱动循环与闲时后台任务。</small>
+          </a>
+        </div>
+      </section>
+      <section class="wb-overview-layer is-accent-ochre" id="layer-skills">
+        <div class="wb-overview-layer-head">
+          <h2>05 · Skill 组合层</h2>
+          <span>Skill Composition Layer</span>
+        </div>
+        <p style="margin:0;color:var(--muted);font-size:13px;line-height:1.6;">将工程方法、审查原则、调试协议与领域工作流沉淀为可复用、可组合的技能包和插件。</p>
+        <p style="margin:6px 0 0;color:var(--muted);font-size:12px;">向下层流转：提示编排、规则注入与能力调用</p>
+        <div class="wb-overview-nodes">
+          <a class="wb-overview-node" href="/packages/development/">
+            <strong>mattpocock/skills</strong>
+            <small>已有技能包 · 37 项软件工程与规格驱动技能集</small>
+            <small>涵盖需求追问、规格规划、TDD、架构深化、代码审查与复盘交接的工程技能包，并配套 AI Hero 全站中文手册。</small>
+          </a>
+          <a class="wb-overview-node" href="/packages/pstack/">
+            <strong>cursor/plugins (pstack)</strong>
+            <small>已有技能包 · 51 项工程原则、Playbook 与验证技能</small>
+            <small>汇总 poteto-mode 编排模式、工程原则、多模型审查与真实验证工作流，配套 9 课 PStack 新手教程。</small>
+          </a>
+        </div>
+      </section>
+      <section class="wb-overview-layer is-accent-forest" id="layer-models">
+        <div class="wb-overview-layer-head">
+          <h2>06 · 模型层</h2>
+          <span>Model Layer</span>
+        </div>
+        <p style="margin:0;color:var(--muted);font-size:13px;line-height:1.6;">提供深度推理、长上下文理解、多模态感知与代码生成能力的前沿大语言模型底座。</p>
+        <p style="margin:6px 0 0;color:var(--muted);font-size:12px;">底座推理能力层，向上为 Skill 组合、Harness 与业务编排提供模型支撑。</p>
+        <div class="wb-overview-nodes">
+          <a class="wb-overview-node" href="/workbench/claude-opus-5-5/">
+            <strong>Claude Opus 5.5</strong>
+            <small>架构指南 · 复杂架构设计与深度代码推理底座</small>
+            <small>适合长链路软件架构设计、复杂重构、细粒度指令遵循与高质量技术写作的主力推理模型。</small>
+          </a>
+          <a class="wb-overview-node" href="/workbench/gpt-6-1-sol/">
+            <strong>GPT 6.1-Sol</strong>
+            <small>架构指南 · 多步规划与工具调用主力模型</small>
+            <small>擅长多步骤任务拆解、严谨工具调用、自动化测试驱动开发与大规模工程执行闭环。</small>
+          </a>
+          <a class="wb-overview-node" href="/workbench/gemini-4-neon/">
+            <strong>Gemini 4 Neon</strong>
+            <small>架构指南 · 超长上下文与多模态分析底座</small>
+            <small>适合整仓代码与文档全景理解、图表与页面多模态审查、高吞吐对比研究与跨模型交叉评审。</small>
+          </a>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">Skills123 · 六层 AI 工作台架构指南 · <a href="/">返回首页</a> · <a href="/workbench/">查看全部 6 层</a></footer>
+  </div>
+</body>
+</html>

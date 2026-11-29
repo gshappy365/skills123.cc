@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>first-tree（Harness 编排层）· Skills123 AI 工作台</title>
+  <meta name="description" content="以 Git 原生 Context Tree 为中枢的开源工作空间：任务启动前读团队记忆，审阅完成后将决策回写进共享上下文。">
+  <link rel="canonical" href="https://skills123.cc/workbench/first-tree/">
+  <meta property="og:title" content="first-tree（Harness 编排层）· Skills123 AI 工作台">
+  <meta property="og:description" content="以 Git 原生 Context Tree 为中枢的开源工作空间：任务启动前读团队记忆，审阅完成后将决策回写进共享上下文。">
+  <meta property="og:type" content="article">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/workbench-guide.css">
+</head>
+<body>
+  <div class="wb-shell">
+    <header class="site-header">
+      <a class="brand" href="/"><span class="mark">S</span>Skills123</a>
+      <nav class="nav" aria-label="主导航">
+        <a href="/#workbench-architecture">AI 工作台架构</a>
+        <a href="/#package-group-index">技能包</a>
+        <a href="/#topic-guides">专题知识库</a>
+        <a href="/workbench/"><strong>学习路径</strong></a>
+      </nav>
+    </header>
+
+    <nav class="wb-breadcrumb" aria-label="面包屑">
+      <a href="/">Skills123 首页</a>
+      <span>/</span>
+      <a href="/workbench/">AI 工作台架构</a>
+      <span>/</span>
+      <a href="/workbench/#layer-orchestration">L03 Harness 编排层</a>
+      <span>/</span>
+      <span>first-tree</span>
+    </nav>
+
+    <section class="wb-hero is-accent-teal">
+      <div class="wb-hero-eyebrow">
+        <span class="wb-layer-pill">LAYER 03 · Harness 编排层</span>
+        <span class="wb-layer-pill">Harness Orchestration Layer</span>
+      </div>
+      <h1>first-tree</h1>
+      <p class="wb-hero-sub">first-tree-ai · 团队共享上下文树</p>
+      <p class="wb-hero-lead">First-Tree（first-tree-ai/first-tree）是以 Git 原生团队记忆层 Context Tree 为核心的开源 Agent 工作空间，解决多人团队使用 AI 时上下文碎片化与重复踩坑的问题。</p>
+      <div class="tags" style="margin-top:14px;"><span>first-tree</span><span>Context Tree</span><span>团队记忆</span><span>上下文管理</span><span>GitHub</span><span>编排</span></div>
+      <div class="wb-hero-actions">
+        <a class="wb-btn" href="/#workbench-architecture">返回 6 层架构图</a>
+        <a class="wb-btn wb-btn--ghost" href="https://github.com/first-tree-ai/first-tree" target="_blank" rel="noopener noreferrer">first-tree-ai/first-tree GitHub 仓库 ↗</a>
+          <a class="wb-btn wb-btn--ghost" href="https://first-tree.ai/" target="_blank" rel="noopener noreferrer">First-Tree 官网 ↗</a>
+      </div>
+    </section>
+
+    <div class="wb-layout">
+      <aside class="wb-sidebar" aria-label="同层与上下游导航">
+        <div class="wb-side-card">
+          <h2>同层节点 · L03</h2>
+          <ul class="wb-side-list">
+            <li><a href="/workbench/orca/">orca<span>架构指南</span></a></li>
+            <li><a href="/workbench/first-tree/" aria-current="page">first-tree<span>架构指南</span></a></li>
+            <li><a href="/guides/dsh-superagent/">dsh-superagent<span>已有专题</span></a></li>
+            <li><a href="/workbench/raft-build/">raft.build<span>架构指南</span></a></li>
+            <li><a href="/guides/teamai-cli/">teamai-cli<span>已有专题</span></a></li>
+          </ul>
+        </div>
+        <div class="wb-side-card">
+          <h2>上下游关联节点</h2>
+          <ul class="wb-side-list">
+            <li><a href="/workbench/ai-marketing/">AI Marketing<span>L02</span></a></li>
+            <li><a href="/workbench/codex/">Codex<span>L04</span></a></li>
+            <li><a href="/packages/development/">mattpocock/skills<span>L05</span></a></li>
+            <li><a href="/packages/pstack/">cursor/plugins (pstack)<span>L05</span></a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <main class="wb-main">
+        <section class="wb-section">
+          <h2>在六层工作台中的位置</h2>
+          <p>在 Harness 编排层中，First-Tree 聚焦「上下文路由与记忆回流」：不仅把任务派给合适的本地 Agent，更确保每个 Agent 执行前读到同一份团队事实，执行后将有价值的结论沉淀回树。</p>
+        </section>
+
+        <section class="wb-section">
+          <h2>核心能力</h2>
+          <div class="wb-cap-grid">
+            <article class="wb-cap-card">
+            <h3>Git 原生 Context Tree</h3>
+            <p>以结构化 Markdown 节点保存团队决策、仓库归属、职责与约束；Agent 可提出更新建议，团队像审 PR 一样评审合入。</p>
+          </article>
+          <article class="wb-cap-card">
+            <h3>执行前后记忆读写循环</h3>
+            <p>任务发起先读取团队上下文，避免冷启动和重复推翻旧决策；审阅通过的产出再反哺 Context Tree。</p>
+          </article>
+          <article class="wb-cap-card">
+            <h3>BYOA 与本地 Daemon 接入</h3>
+            <p>支持连接本地电脑运行 Claude Code、Codex 与 MCP 工具，通过 Web 工作台与 GitHub 保持全流程可见。</p>
+          </article>
+          <article class="wb-cap-card">
+            <h3>双模式人机协作</h3>
+            <p>同时覆盖深度 Copilot 协同（单任务持续共创）与并行审阅模式（多任务后台推进，仅在阻塞和审批点拉人）。</p>
+          </article>
+          </div>
+        </section>
+
+        <section class="wb-section">
+          <h2>接入与落地步骤</h2>
+          <ol class="wb-steps">
+            <li class="wb-step">
+            <span class="wb-step-num">1</span>
+            <div>
+              <h3>登录工作台并接入本地电脑</h3>
+              <p>打开托管版 first-tree.ai 或自托管部署，按引导安装 CLI 并用配对码连接本机 Daemon。</p>
+              <pre class="wb-code"><code>first-tree login &lt;connect-code&gt;</code></pre>
+            </div>
+          </li>
+          <li class="wb-step">
+            <span class="wb-step-num">2</span>
+            <div>
+              <h3>初始化团队 Context Tree</h3>
+              <p>用 tree 子命令梳理仓库职责、技术约束与审批规则，让团队成员与 Agent 共享同一份事实基准。</p>
+              <pre class="wb-code"><code>first-tree doctor</code></pre>
+            </div>
+          </li>
+          <li class="wb-step">
+            <span class="wb-step-num">3</span>
+            <div>
+              <h3>在持续会话中审阅并回写决策</h3>
+              <p>关联 GitHub Issue 启动任务，人工把关关键节点后，把新沉淀的规范和教训更新回 Context Tree。</p>
+              
+            </div>
+          </li>
+          </ol>
+        </section>
+
+        <section class="wb-section">
+          <h2>适用工作场景</h2>
+          <table class="wb-table">
+            <thead>
+              <tr><th>工作场景</th><th>预期产出与协同效果</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>多人研发团队消除 AI 知识孤岛</td><td>不再依赖各人本地快速过期的私密 Prompt，新成员与新 Agent 开箱继承团队历史上下文。</td></tr>
+              <tr><td>长期演进项目的架构约束守护</td><td>每次评审产出的边界规则沉淀到 Context Tree，后续任务自动遵守，显著降低返工率。</td></tr>
+              <tr><td>多角色 Agent 共享上下文协作</td><td>研发、QA 与产品评审 Agent 在同一工作流中查看关联 Issue 与讨论历史。</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="wb-section">
+          <h2>边界与避坑提醒</h2>
+          <ul class="wb-pitfalls">
+            <li>Context Tree 需要像代码一样定期评审与清理，盲目把聊天记录全量写入会稀释上下文信噪比。</li>
+          <li>本地 Daemon 需保持网络和代理通畅，自托管部署时建议先运行 first-tree doctor 检查跨子系统状态。</li>
+          </ul>
+        </section>
+
+        <nav class="wb-pager" aria-label="相邻架构节点">
+        <a href="/workbench/orca/"><small>← 上一节点</small><strong>orca · stablyai · 多 Agent 并行 IDE</strong></a>
+        <a class="is-next" href="/guides/dsh-superagent/"><small>下一节点 →</small><strong>dsh-superagent · deepseek · 单仓主动式自治原型</strong></a>
+      </nav>
+      </main>
+    </div>
+    <footer class="site-footer">Skills123 · 六层 AI 工作台架构指南 · <a href="/">返回首页</a> · <a href="/workbench/">查看全部 6 层</a></footer>
+  </div>
+</body>
+</html>

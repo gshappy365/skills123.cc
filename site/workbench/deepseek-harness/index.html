@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Deepseek harness（Harness 层）· Skills123 AI 工作台</title>
+  <meta name="description" content="基于 Cordis 插件架构的 MIT 开源代理运行层，提供可回放事件日志、工具封装与 Bundle 承载能力。">
+  <link rel="canonical" href="https://skills123.cc/workbench/deepseek-harness/">
+  <meta property="og:title" content="Deepseek harness（Harness 层）· Skills123 AI 工作台">
+  <meta property="og:description" content="基于 Cordis 插件架构的 MIT 开源代理运行层，提供可回放事件日志、工具封装与 Bundle 承载能力。">
+  <meta property="og:type" content="article">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/workbench-guide.css">
+</head>
+<body>
+  <div class="wb-shell">
+    <header class="site-header">
+      <a class="brand" href="/"><span class="mark">S</span>Skills123</a>
+      <nav class="nav" aria-label="主导航">
+        <a href="/#workbench-architecture">AI 工作台架构</a>
+        <a href="/#package-group-index">技能包</a>
+        <a href="/#topic-guides">专题知识库</a>
+        <a href="/workbench/"><strong>学习路径</strong></a>
+      </nav>
+    </header>
+
+    <nav class="wb-breadcrumb" aria-label="面包屑">
+      <a href="/">Skills123 首页</a>
+      <span>/</span>
+      <a href="/workbench/">AI 工作台架构</a>
+      <span>/</span>
+      <a href="/workbench/#layer-harness">L04 Harness 层</a>
+      <span>/</span>
+      <span>Deepseek harness</span>
+    </nav>
+
+    <section class="wb-hero is-accent-navy">
+      <div class="wb-hero-eyebrow">
+        <span class="wb-layer-pill">LAYER 04 · Harness 层</span>
+        <span class="wb-layer-pill">Harness Layer</span>
+      </div>
+      <h1>Deepseek harness</h1>
+      <p class="wb-hero-sub">DeepSeek 插件化代理运行时（dsh）</p>
+      <p class="wb-hero-lead">DeepSeek Harness（CLI 简称 dsh）是 DeepSeek 开源的 MIT 许可代理运行框架，采用全插件化设计，把模型接口、工具链、会话日志与上层自主系统（如 dsh-superagent）清晰解耦。</p>
+      <div class="tags" style="margin-top:14px;"><span>Deepseek harness</span><span>dsh</span><span>DeepSeek</span><span>Cordis</span><span>插件化</span><span>Harness</span></div>
+      <div class="wb-hero-actions">
+        <a class="wb-btn" href="/#workbench-architecture">返回 6 层架构图</a>
+        <a class="wb-btn wb-btn--ghost" href="https://www.deepseek.com/en/harness/" target="_blank" rel="noopener noreferrer">DeepSeek Harness 官方介绍 ↗</a>
+          <a class="wb-btn wb-btn--ghost" href="https://skills123.cc/guides/dsh-superagent/" target="_blank" rel="noopener noreferrer">站内 dsh-superagent 教程 ↗</a>
+      </div>
+    </section>
+
+    <div class="wb-layout">
+      <aside class="wb-sidebar" aria-label="同层与上下游导航">
+        <div class="wb-side-card">
+          <h2>同层节点 · L04</h2>
+          <ul class="wb-side-list">
+            <li><a href="/workbench/codex/">Codex<span>架构指南</span></a></li>
+            <li><a href="/workbench/deepseek-harness/" aria-current="page">Deepseek harness<span>架构指南</span></a></li>
+            <li><a href="/workbench/zcode/">Zcode<span>架构指南</span></a></li>
+          </ul>
+        </div>
+        <div class="wb-side-card">
+          <h2>上下游关联节点</h2>
+          <ul class="wb-side-list">
+            <li><a href="/workbench/orca/">orca<span>L03</span></a></li>
+            <li><a href="/guides/dsh-superagent/">dsh-superagent<span>L03</span></a></li>
+            <li><a href="/workbench/raft-build/">raft.build<span>L03</span></a></li>
+            <li><a href="/packages/development/">mattpocock/skills<span>L05</span></a></li>
+            <li><a href="/workbench/claude-opus-5-5/">Claude Opus 5.5<span>L06</span></a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <main class="wb-main">
+        <section class="wb-section">
+          <h2>在六层工作台中的位置</h2>
+          <p>在 Harness 层，DeepSeek Harness 的核心价值是「可插拔、可回放、可扩展」：不只服务单一聊天终端，还支持将复杂多步代理打包为标准 Bundle 持续运行。</p>
+        </section>
+
+        <section class="wb-section">
+          <h2>核心能力</h2>
+          <div class="wb-cap-grid">
+            <article class="wb-cap-card">
+            <h3>基于 Cordis 的全插件架构</h3>
+            <p>模型适配器、工具注册表、执行循环、会话存储与界面均以插件形式组织，便于裁剪与二次开发。</p>
+          </article>
+          <article class="wb-cap-card">
+            <h3>追加式事件溯源与可回放会话</h3>
+            <p>会话轨迹按事件日志完整落盘，支持回放、分叉调试与精准审计，便于研究代理失败根因。</p>
+          </article>
+          <article class="wb-cap-card">
+            <h3>模型无关与多端形态</h3>
+            <p>除深度适配 DeepSeek 系列模型外，支持 OpenAI 兼容端点；提供 dsh 命令行、本地 Web UI 与桌面客户端。</p>
+          </article>
+          <article class="wb-cap-card">
+            <h3>承载高自治 Bundle（如 dsh-superagent）</h3>
+            <p>为上层事件驱动编排引擎提供隔离会话、工作目录与工具钩子，实现后台持续作业。</p>
+          </article>
+          </div>
+        </section>
+
+        <section class="wb-section">
+          <h2>接入与落地步骤</h2>
+          <ol class="wb-steps">
+            <li class="wb-step">
+            <span class="wb-step-num">1</span>
+            <div>
+              <h3>安装 DeepSeek Harness 并校验命令</h3>
+              <p>安装桌面版或 CLI 后确认 dsh 在 PATH 中可用，并配置目标模型提供商与密钥。</p>
+              <pre class="wb-code"><code>dsh --help</code></pre>
+            </div>
+          </li>
+          <li class="wb-step">
+            <span class="wb-step-num">2</span>
+            <div>
+              <h3>挂载工具插件与项目技能</h3>
+              <p>按工作目录加载文件、终端与自定义 MCP/插件能力，并用本地 Web UI 观察工具调用轨迹。</p>
+              
+            </div>
+          </li>
+          <li class="wb-step">
+            <span class="wb-step-num">3</span>
+            <div>
+              <h3>按需接入上层编排或 Bundle</h3>
+              <p>日常编码可在 Orca 中调用 dsh；需要单仓主动值守时，配合站内 dsh-superagent 教程部署 Bundle。</p>
+              
+            </div>
+          </li>
+          </ol>
+        </section>
+
+        <section class="wb-section">
+          <h2>适用工作场景</h2>
+          <table class="wb-table">
+            <thead>
+              <tr><th>工作场景</th><th>预期产出与协同效果</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>构建可审计、可回放的自主编码系统</td><td>利用事件溯源日志精准复盘每一步工具调用与状态变化，适合高严谨度研发探索。</td></tr>
+              <tr><td>运行 dsh-superagent 单仓维护代理</td><td>作为底层 Executor 承接 GitHub 与飞书触发的授权工单，在独立目录自动编码交付 PR。</td></tr>
+              <tr><td>定制企业私有代理运行时</td><td>借助 MIT 开源许可与插件体系，低成本接入内部鉴权、私有模型网关与合规审计工具。</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="wb-section">
+          <h2>边界与避坑提醒</h2>
+          <ul class="wb-pitfalls">
+            <li>插件与 Bundle 能力强大，部署外部来源插件前务必审查其文件与命令执行权限范围。</li>
+          <li>dsh-superagent 官方仓库目前为研究参考原型，上生产前需自行补齐容错与运维监控。</li>
+          </ul>
+        </section>
+
+        <nav class="wb-pager" aria-label="相邻架构节点">
+        <a href="/workbench/codex/"><small>← 上一节点</small><strong>Codex · OpenAI 编码代理执行运行时</strong></a>
+        <a class="is-next" href="/workbench/zcode/"><small>下一节点 →</small><strong>Zcode · Z.ai 目标驱动代理开发环境</strong></a>
+      </nav>
+      </main>
+    </div>
+    <footer class="site-footer">Skills123 · 六层 AI 工作台架构指南 · <a href="/">返回首页</a> · <a href="/workbench/">查看全部 6 层</a></footer>
+  </div>
+</body>
+</html>

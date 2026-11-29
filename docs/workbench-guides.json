@@ -1,0 +1,878 @@
+{
+  "slack": {
+    "lead": "Slack 在人类 IM 交流层承担团队级触发与回执中枢。成员无需打开本地终端，在既有频道内通过 @Bot 或 Slash Command 就能把任务交由下层编排系统执行。",
+    "whyLayer": "绝大多数跨职能团队已经把需求讨论、故障告警与发布沟通留在 Slack 线程里。将 Bot 直接接入频道，可以让 Agent 继承原始上下文并把 PR、测试报告或审批请求送回同一线程。",
+    "capabilities": [
+      {
+        "title": "线程级上下文绑定",
+        "detail": "按频道与 Thread 追踪单次需求讨论，避免同一项目的指令散落在私聊窗口。"
+      },
+      {
+        "title": "原生对接编排层 Bot",
+        "detail": "可直接触发 Orca Bots、Raft 外部桥接或自定义 Webhook，拉起隔离 Worktree 执行代码任务。"
+      },
+      {
+        "title": "低打扰异步回执",
+        "detail": "执行过程保持静默，仅在测试完成、PR 创建或需要人工拍板时在线程内发出通知。"
+      },
+      {
+        "title": "细粒度频道授权",
+        "detail": "结合 Slack App 权限与白名单频道限制可派发任务的成员，防止误触发生产操作。"
+      }
+    ],
+    "workflowSteps": [
+      {
+        "title": "确定触发频道与权限边界",
+        "detail": "新建或指定专用频道（例如 #agent-ops），明确哪些成员可以派发编码、营销或巡检任务。"
+      },
+      {
+        "title": "接入下层编排器连接器",
+        "detail": "在 Orca Bots 中绑定 Slack Connector，或配置事件订阅 Webhook 转发至自托管编排服务。",
+        "command": "orca bot connectors"
+      },
+      {
+        "title": "统一任务派发模板",
+        "detail": "在线程首条消息写清目标、验收标准与目标仓库，减少多轮来回追问。"
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario": "线上报错快速修复",
+        "outcome": "告警消息落入频道后，工程师 @Bot 触发排查与修复 PR，在手机端即可查看 Diff。"
+      },
+      {
+        "scenario": "跨境独立站运营协同",
+        "outcome": "运营在频道提出页面调整或活动上新需求，编排层拉起任务并回传预览链接。"
+      },
+      {
+        "scenario": "跨时区研发交接",
+        "outcome": "白班成员留言派发夜间重构或测试补齐任务，次日直接在线程验收结果。"
+      }
+    ],
+    "pitfalls": [
+      "不要把全部公开频道都开放给自动执行 Bot，先从单个白名单频道试跑。",
+      "频道讨论容易偏题，涉及代码改动时务必以明确的 PR 或工单链接作为最终验收事实。"
+    ],
+    "references": [
+      { "label": "Slack API 文档", "url": "https://api.slack.com/" },
+      { "label": "Orca Bots 文档", "url": "https://orca.dev/docs/bots" }
+    ]
+  },
+  "wechat": {
+    "lead": "微信与企业微信是中文用户最高频的日常沟通入口，在工作台中适合作为移动端快速下达意图、接收关键结果摘要与轻审批确认的通道。",
+    "whyLayer": "很多业务决策者与内容运营者并不常驻桌面 IDE。把高频通知和轻量指令放在微信生态，能显著缩短从业务灵感出现到触发下层工作流的延迟。",
+    "capabilities": [
+      {
+        "title": "零门槛移动端触达",
+        "detail": "支持文字、语音转写与图片素材直接输入，把碎片灵感转成业务层工单或内容草稿。"
+      },
+      {
+        "title": "企业微信机器人与自建应用",
+        "detail": "通过群机器人 Webhook 与回调接口安全对接企业内部业务系统与编排服务。"
+      },
+      {
+        "title": "关键节点推送与二次确认",
+        "detail": "在发布上线、投放预算调整或大批量内容分发前，推送摘要卡片等待人工确认。"
+      },
+      {
+        "title": "客户与私域反馈回流",
+        "detail": "把一线客服或社群高频问题汇总后送入 AI Marketing 与 Shopify 知识库持续迭代。"
+      }
+    ],
+    "workflowSteps": [
+      {
+        "title": "优先使用企业微信官方接口",
+        "detail": "生产环境通过企业微信自建应用或群机器人 Webhook 接入，避免依赖不稳定的非官方个人协议。"
+      },
+      {
+        "title": "设计短指令与卡片回执",
+        "detail": "约定清晰前缀（如周报、素材、选品），让下层编排器能稳定路由到对应业务流水线。"
+      },
+      {
+        "title": "设置不可逆操作人工门禁",
+        "detail": "凡涉及对外发帖、商品上架或代码合入的操作，只推送预览链接并在确认后执行。"
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario": "移动端随时验收 AIGC 产出",
+        "outcome": "后台批量生成商品图与社媒文案后，在企业微信推送对比图与一键确认入口。"
+      },
+      {
+        "scenario": "每日经营与投放简报",
+        "outcome": "定时汇总 Shopify 转化与广告表现，在早晨固定时间推送异常指标与优化建议。"
+      },
+      {
+        "scenario": "老板或业务负责人语音派单",
+        "outcome": "语音输入转化为结构化需求，自动进入下层编排任务队列。"
+      }
+    ],
+    "pitfalls": [
+      "切勿在微信群聊中直接发送明文 API Key 或店铺后台密码，凭证应留在下层运行环境。",
+      "个人微信自动化存在封号风险，团队业务流务必采用企业微信官方回调与机器人能力。"
+    ],
+    "references": [
+      { "label": "企业微信开发者中心", "url": "https://developer.work.weixin.qq.com/" }
+    ]
+  },
+  "lark": {
+    "lead": "飞书 (Lark) 集成了群聊、云文档、多维表格与审批流，在 AI 工作台中既是人类交互入口，也是天然的结构化上下文与事件触发源。",
+    "whyLayer": "国内研发与运营团队常把需求文档、排期表与故障群都放在飞书里。编排层监听飞书事件后，不仅能读到一句话指令，还能顺着文档与表格拿到完整业务约束。",
+    "capabilities": [
+      {
+        "title": "原生作为主动式智能体 Source",
+        "detail": "dsh-superagent 等编排引擎可直接监听飞书群聊事件，按白名单授权自动创建 Ticket 执行。"
+      },
+      {
+        "title": "交互式卡片审批",
+        "detail": "用飞书卡片呈现任务计划、风险项与 Diff 摘要，支持成员在群内直接点击通过或打回。"
+      },
+      {
+        "title": "云文档与多维表格联动",
+        "detail": "把需求 PRD、运营排期表与复盘记录作为业务层输入，产出结果也能自动写回表格。"
+      },
+      {
+        "title": "长连接事件订阅",
+        "detail": "借助飞书开放平台 WebSocket 长连接模式，无需暴露公网 IP 即可在本地或内网跑通机器人。"
+      }
+    ],
+    "workflowSteps": [
+      {
+        "title": "创建飞书自建应用并开启机器人能力",
+        "detail": "在飞书开放平台申请应用，开通接收消息事件与卡片回调权限，优先选择长连接订阅。"
+      },
+      {
+        "title": "配置授权白名单与触发规则",
+        "detail": "在编排层（如 dsh-superagent）配置允许派发任务的人员 ID 与触发条件，防止群聊闲聊误触发。"
+      },
+      {
+        "title": "将产出写回原群聊与关联文档",
+        "detail": "任务完成后自动回复 PR 链接、预览地址或数据摘要，保持讨论与结果同处一地。"
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario": "单仓研发群直接派发修复任务",
+        "outcome": "成员在飞书群 @机器人描述问题，后台触发 dsh-superagent 自动编码并提交 PR。"
+      },
+      {
+        "scenario": "多维表格驱动内容与营销批量生产",
+        "outcome": "表格新增选题行后自动调用 AI Marketing 与 AIGC 流水线，回填草稿与状态。"
+      },
+      {
+        "scenario": "团队配置更新同步通知",
+        "outcome": "配合 teamai-cli 在团队仓库合入新 Skill 或规则 PR 后，在群内广播变更要点。"
+      }
+    ],
+    "pitfalls": [
+      "群聊消息噪音高，必须设置明确的 @提及或关键词门禁，避免每句讨论都消耗模型调用。",
+      "云文档权限需与机器人应用范围对齐，否则 Agent 读取关联 PRD 时会因无权限而中断。"
+    ],
+    "references": [
+      { "label": "飞书开放平台文档", "url": "https://open.feishu.cn/document/home/index" },
+      { "label": "站内 dsh-superagent 教程", "url": "https://skills123.cc/guides/dsh-superagent/" }
+    ]
+  },
+  "personal-agent": {
+    "lead": "Personal Agent 代表常驻云端、拥有独立运行环境与长期偏好记忆的新一代个人代理入口，典型产品包括 Meta Muse、xAI Grok bot 与 OpenAI ChatGPT Dots。",
+    "whyLayer": "传统 IM 只能传递文本消息，而 Personal Agent 本身就具备持久会话、定时巡检、浏览器操作与跨应用连接能力，是个人与多业务工作台之间的第一代理界面。",
+    "capabilities": [
+      {
+        "title": "ChatGPT Dots（OpenAI）",
+        "detail": "每个 Dot 拥有独立云端计算环境，可连接数千个外部应用，在关闭本地电脑后仍能持续跟踪项目与定时调研。"
+      },
+      {
+        "title": "Grok bot（xAI）",
+        "detail": "为每个 Bot 分配浏览器与终端环境，支持演示一次即沉淀为例行流程，并允许多个专职 Bot 在同一线程协同交接。"
+      },
+      {
+        "title": "Muse（Meta）",
+        "detail": "运行在独立 Muse Secure VM 中，强调隐私隔离与消费级生活/小微业务代理，覆盖日程、邮件、价格追踪与社媒运营。"
+      },
+      {
+        "title": "偏好记忆与主动汇报",
+        "detail": "长期记住你的判断标准、沟通风格与关注指标，只在出现异常或需要审批时主动提醒。"
+      }
+    ],
+    "workflowSteps": [
+      {
+        "title": "区分个人代理与团队编排边界",
+        "detail": "将跨应用个人情报、定时盯盘与生活/轻业务代办交给 Personal Agent；将多人代码仓与团队规范交给下层编排平台。"
+      },
+      {
+        "title": "用 Webhook 或任务单向下层派发",
+        "detail": "Personal Agent 发现业务机会或竞品变化后，通过 Slack、飞书或 Webhook 触发下层 Shopify、营销或研发流程。"
+      },
+      {
+        "title": "对高风险动作设置显式审批",
+        "detail": "涉及付款、对外发布或删除数据时，强制要求人工二次确认后再执行。"
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario": "每日竞品与行业动态巡检",
+        "outcome": "云端常驻代理定时抓取竞品上新、定价与社媒舆情，提炼后送入业务层制定响应方案。"
+      },
+      {
+        "scenario": "独立创业者多线事务统筹",
+        "outcome": "用单个主代理统筹日程、邮件筛选与外包跟进，把研发任务转派给下层 Orca 或 Codex。"
+      },
+      {
+        "scenario": "长耗时网页操作与表单填报",
+        "outcome": "在云端浏览器环境中代办供应商后台核对、素材上传与数据导出。"
+      }
+    ],
+    "pitfalls": [
+      "避免把团队核心代码库凭据直接交给面向个人的封闭云代理，代码执行应留在受控的本地或团队 Harness。",
+      "常驻定时代理若缺乏终止条件与预算上限，容易持续产生无效通知与订阅额度消耗。"
+    ],
+    "references": [
+      { "label": "OpenAI 官网", "url": "https://openai.com/" },
+      { "label": "xAI 官网", "url": "https://x.ai/" }
+    ]
+  },
+  "ai-marketing": {
+    "lead": "AI Marketing 是业务层中直接面向获客、转化与留存的工作域，把市场调研、SEO 内容矩阵、广告投放测试与数据复盘组织成可复用的 AI 增长流水线。",
+    "whyLayer": "营销工作天然需要跨渠道高频迭代：从 IM 层收集业务目标，调用 AIGC 生产素材，再借助下层编排器与研究技能包持续跟踪舆情与转化数据。",
+    "capabilities": [
+      {
+        "title": "多源受众与竞品洞察",
+        "detail": "结合站内 Wigolo 与 Last 30 Days 研究技能包，快速提取 Reddit、X、YouTube 与搜索结果中的真实用户痛点。"
+      },
+      {
+        "title": "SEO 与落地页内容矩阵",
+        "detail": "基于关键词意图规划专题结构、商品详情与对比页文案，与 Shopify 独立站直接联动。"
+      },
+      {
+        "title": "多版本广告创意测试",
+        "detail": "按不同卖点与人群假设批量生成文案与视觉脚本，结合投放表现沉淀高转化模板。"
+      },
+      {
+        "title": "归因复盘与周报自动化",
+        "detail": "定期拉取流量、加购与复购指标，自动生成异常诊断与下周实验清单送回 IM 层。"
+      }
+    ],
+    "workflowSteps": [
+      {
+        "title": "先沉淀品牌语气与受众事实库",
+        "detail": "将目标客群画像、产品卖点、禁用词与合规红线写入共享上下文（如 First-Tree Context Tree），防止生成空泛文案。"
+      },
+      {
+        "title": "拆分为调研、生产、复盘三条子流",
+        "detail": "先用研究技能核查竞品与近 30 天讨论，再生成素材草稿，最后按真实点击和转化数据迭代。"
+      },
+      {
+        "title": "建立小流量验证与人工抽检",
+        "detail": "新素材与邮件序列先做小规模 A/B 测试，确认口径合规与转化正向后再放量。"
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario": "跨境独立站新品冷启动",
+        "outcome": "一天内完成竞品卖点拆解、商品页文案、FAQ、社媒首月排期与邮件欢迎流草稿。"
+      },
+      {
+        "scenario": "技术产品内容获客（SEO / 社区）",
+        "outcome": "基于真实开发痛点与版本更新自动生成对比文章、上手教程与社区分发版本。"
+      },
+      {
+        "scenario": "周期性投放素材轮换",
+        "outcome": "根据 CTR 衰减信号自动派生新钩子与视觉变体，交由 AIGC 产线出图与剪辑。"
+      }
+    ],
+    "pitfalls": [
+      "没有真实产品差异与用户证据支撑的纯批量 AI 文案，容易在搜索引擎和社媒渠道表现低迷。",
+      "营销数据统计口径必须对齐归因窗口，切忌让 Agent 用估算数字替代真实后台报表。"
+    ],
+    "references": [
+      { "label": "站内 Shopify 独立站手册", "url": "https://skills123.cc/guides/shopify-handbook/" },
+      { "label": "站内 Last 30 Days 研究技能包", "url": "https://skills123.cc/packages/last30days/" }
+    ]
+  },
+  "aigc": {
+    "lead": "AIGC（生成式内容）在业务层承担图文、视觉设计、短视频脚本与品牌物料的规模化生产，把一次性提示词升级为带风格约束与质检标准的生产管线。",
+    "whyLayer": "无论是电商商品展示、增长广告素材还是技术文档配图，内容生产都是高频瓶颈。将 AIGC 独立为业务层节点，能与上游营销目标和下游多模态模型稳定解耦。",
+    "capabilities": [
+      {
+        "title": "品牌视觉规范约束",
+        "detail": "将配色体系、构图比例、字体层级与参考图固化为可复用模板，避免每次生成风格漂移。"
+      },
+      {
+        "title": "多模态流水线编排",
+        "detail": "串联大纲撰写、分镜脚本、文生图/图生图、配音字幕与多尺寸裁切，一次产出多渠道版本。"
+      },
+      {
+        "title": "自动化质检与人工精选",
+        "detail": "利用多模态模型预检文字拼写错误、画面畸变与品牌违规元素，再推送精选候选给人类定稿。"
+      },
+      {
+        "title": "资产版本化与复用",
+        "detail": "把提示词模板、种子参数与过审素材统一归档，支持后续活动快速复刻和局部替换。"
+      }
+    ],
+    "workflowSteps": [
+      {
+        "title": "定义内容 Brief 与验收红线",
+        "detail": "每次生成前明确渠道规格、核心信息点、必须出现的视觉元素与禁用表达。"
+      },
+      {
+        "title": "拆分结构化脚本与视觉生成",
+        "detail": "先让推理模型定稿结构与文案，再由图像/视频模型批量出候选，避免边想卖点边调画风。"
+      },
+      {
+        "title": "在 IM 层完成快速审阅与归档",
+        "detail": "将候选拼图与说明发至微信、飞书或 Slack 确认，过审素材自动回流到营销与店铺资产库。"
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario": "电商主图与场景图批量制作",
+        "outcome": "基于单张白底产品图生成多套生活方式场景图、卖点信息图与社媒竖版封面。"
+      },
+      {
+        "scenario": "短视频脚本与口播物料生产",
+        "outcome": "围绕核心卖点批量生成开场钩子、分镜表、字幕稿与配套封面。"
+      },
+      {
+        "scenario": "技术文档与知识库信息图",
+        "outcome": "将复杂架构与工作流提炼为结构化示意图，与长文教程同步发布。"
+      }
+    ],
+    "pitfalls": [
+      "文字密集型海报若直接依赖图像模型渲染中文细节，容易出现错字，建议采用背景生成加结构化排版合成。",
+      "商用发布前务必核对所用生成模型与参考素材的版权和授权条款。"
+    ],
+    "references": [
+      { "label": "站内 Wigolo 网页情报技能包", "url": "https://skills123.cc/packages/wigolo/" }
+    ]
+  },
+  "orca": {
+    "lead": "Orca（stablyai/orca）是开源跨端 Agent IDE 与 Bot 编排工作台，让工程师用自己的订阅并行驱动任意 CLI Agent，并在本地、远程主机与手机端无缝衔接。",
+    "whyLayer": "它位于 Harness 编排层，不绑定单一模型或厂商代理，而是用隔离 Git Worktree、分屏界面与 Bot 连接器，把 Codex、Claude Code、DeepSeek Harness 与 Zcode 统一编排起来。",
+    "capabilities": [
+      {
+        "title": "并行 Git Worktree 隔离",
+        "detail": "为每个并发任务创建独立工作树，多个 Agent 同时改同一仓库互不覆盖，支持 Chat 与原始终端无损切换。"
+      },
+      {
+        "title": "全栈交互与验证工具链",
+        "detail": "内置浏览器 Design Mode（点选元素直传 DOM 与样式）、iOS/Android 模拟器、Computer Use 与行级 Diff 批注。"
+      },
+      {
+        "title": "Orca Bots 与可审阅记忆",
+        "detail": "支持从 Slack、Linear、GitHub 或定时任务唤醒 Bot，人格与记忆以明文 SOUL.md / MEMORY.md 保存，透明可控。"
+      },
+      {
+        "title": "跨端与远程持续运行",
+        "detail": "支持 macOS、Windows、Linux 桌面端，配合 iOS/Android 手机 App、Remote Orca Server、SSH 与云 VM，合盖不停机。"
+      }
+    ],
+    "workflowSteps": [
+      {
+        "title": "安装 Orca 并关联本地仓库",
+        "detail": "下载对应系统安装包，打开目标 Git 仓库并确认已安装你的主力 CLI Agent（如 Codex、Claude Code、DeepSeek Harness）。",
+        "command": "brew install --cask stablyai/orca/orca"
+      },
+      {
+        "title": "按任务创建隔离 Worktree",
+        "detail": "为每个功能或修复独立开工作树，避免多个代理争抢工作区文件。",
+        "command": "orca worktree create --name feat-task --agent codex --prompt \"完成需求并跑通测试\""
+      },
+      {
+        "title": "审阅 Diff 并在需要时远程接管",
+        "detail": "在分屏视图查看改动并留下行级批注回传 Agent；离开工位后通过配对手机 App 回复阻塞问题。"
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario": "高强度个人或小队并行开发",
+        "outcome": "同时开 3 至 5 个 Worktree 并行推进功能开发、单测补齐与 Bug 修复，统一做行级 Diff 验收。"
+      },
+      {
+        "scenario": "前端与移动端全栈联调",
+        "outcome": "Agent 直接驱动内置浏览器和手机模拟器截图自检，并用 Design Mode 精确定位样式修改。"
+      },
+      {
+        "scenario": "定时巡检与 IM 触发修 Bug",
+        "outcome": "在 Slack 派发问题或设置工作日定时巡检依赖与脆弱测试，验收后直接发 PR。"
+      }
+    ],
+    "pitfalls": [
+      "并发开过多 Worktree 容易导致人工 Review 队列积压，建议按自己能及时验收的节奏控制并发数。",
+      "远程或自动触发 Bot 前，先审查其 SOUL.md、命令权限与目标分支保护规则。"
+    ],
+    "references": [
+      { "label": "stablyai/orca GitHub 仓库", "url": "https://github.com/stablyai/orca" },
+      { "label": "Orca 官网", "url": "https://orca.dev/" }
+    ]
+  },
+  "first-tree": {
+    "lead": "First-Tree（first-tree-ai/first-tree）是以 Git 原生团队记忆层 Context Tree 为核心的开源 Agent 工作空间，解决多人团队使用 AI 时上下文碎片化与重复踩坑的问题。",
+    "whyLayer": "在 Harness 编排层中，First-Tree 聚焦「上下文路由与记忆回流」：不仅把任务派给合适的本地 Agent，更确保每个 Agent 执行前读到同一份团队事实，执行后将有价值的结论沉淀回树。",
+    "capabilities": [
+      {
+        "title": "Git 原生 Context Tree",
+        "detail": "以结构化 Markdown 节点保存团队决策、仓库归属、职责与约束；Agent 可提出更新建议，团队像审 PR 一样评审合入。"
+      },
+      {
+        "title": "执行前后记忆读写循环",
+        "detail": "任务发起先读取团队上下文，避免冷启动和重复推翻旧决策；审阅通过的产出再反哺 Context Tree。"
+      },
+      {
+        "title": "BYOA 与本地 Daemon 接入",
+        "detail": "支持连接本地电脑运行 Claude Code、Codex 与 MCP 工具，通过 Web 工作台与 GitHub 保持全流程可见。"
+      },
+      {
+        "title": "双模式人机协作",
+        "detail": "同时覆盖深度 Copilot 协同（单任务持续共创）与并行审阅模式（多任务后台推进，仅在阻塞和审批点拉人）。"
+      }
+    ],
+    "workflowSteps": [
+      {
+        "title": "登录工作台并接入本地电脑",
+        "detail": "打开托管版 first-tree.ai 或自托管部署，按引导安装 CLI 并用配对码连接本机 Daemon。",
+        "command": "first-tree login <connect-code>"
+      },
+      {
+        "title": "初始化团队 Context Tree",
+        "detail": "用 tree 子命令梳理仓库职责、技术约束与审批规则，让团队成员与 Agent 共享同一份事实基准。",
+        "command": "first-tree doctor"
+      },
+      {
+        "title": "在持续会话中审阅并回写决策",
+        "detail": "关联 GitHub Issue 启动任务，人工把关关键节点后，把新沉淀的规范和教训更新回 Context Tree。"
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario": "多人研发团队消除 AI 知识孤岛",
+        "outcome": "不再依赖各人本地快速过期的私密 Prompt，新成员与新 Agent 开箱继承团队历史上下文。"
+      },
+      {
+        "scenario": "长期演进项目的架构约束守护",
+        "outcome": "每次评审产出的边界规则沉淀到 Context Tree，后续任务自动遵守，显著降低返工率。"
+      },
+      {
+        "scenario": "多角色 Agent 共享上下文协作",
+        "outcome": "研发、QA 与产品评审 Agent 在同一工作流中查看关联 Issue 与讨论历史。"
+      }
+    ],
+    "pitfalls": [
+      "Context Tree 需要像代码一样定期评审与清理，盲目把聊天记录全量写入会稀释上下文信噪比。",
+      "本地 Daemon 需保持网络和代理通畅，自托管部署时建议先运行 first-tree doctor 检查跨子系统状态。"
+    ],
+    "references": [
+      { "label": "first-tree-ai/first-tree GitHub 仓库", "url": "https://github.com/first-tree-ai/first-tree" },
+      { "label": "First-Tree 官网", "url": "https://first-tree.ai/" }
+    ]
+  },
+  "raft-build": {
+    "lead": "Raft（raft.build）是面向人机混合团队的 Agent 原生协作空间，把 AI 代理作为拥有持久身份、独立工作区与岗位职责的长期队友，直接嵌入共享频道与任务流。",
+    "whyLayer": "在 Harness 编排层中，Raft 选择了「频道与团队组织」范式：人类不再对着多个孤立终端反复下达指令，而是在类似 Slack 的共享工作空间里像带真实团队一样做方向拍板与最终签收。",
+    "capabilities": [
+      {
+        "title": "岗位化持久队友（Team Mode）",
+        "detail": "每个 Agent 拥有固定角色（如 Team Leader、全栈、QA、设计、性能观测）、本地工作区与跨日记忆。"
+      },
+      {
+        "title": "频道、Thread 与任务单协作",
+        "detail": "人类与多个 Agent 在共享 Channels、Threads、DMs 与 Tasks 中通过 @mention 沟通，工作与讨论历史天然绑定。"
+      },
+      {
+        "title": "Agent 间自主认领与互相审阅",
+        "detail": "开发 Agent 提交后可由 QA 与设计 Agent 在同一线程按 CI 证据和设计规范自动把关，未达标直接打回修复。"
+      },
+      {
+        "title": "自带订阅与多端本地执行",
+        "detail": "不锁定单一厂商模型，可为不同岗位接入 Claude Code、Codex、Hermes Agent 等运行时，支持桌面、移动与 Web 端。"
+      }
+    ],
+    "workflowSteps": [
+      {
+        "title": "按职责组建最小人机团队",
+        "detail": "先明确 2 至 4 个互补角色（如负责人、开发、QA），为每个角色分配最匹配的底层运行时与订阅。"
+      },
+      {
+        "title": "运行本地 Daemon 连接代码环境",
+        "detail": "通过本地 Daemon 让各角色 Agent 以真实进程访问本地代码与终端，同时把沟通与任务状态同步到共享空间。"
+      },
+      {
+        "title": "用门禁实践替代口头催促",
+        "detail": "在发布频道明确放行条件（例如同提交 CI 绿灯与设计签收），让 Agent 之间形成稳定的交接节奏。"
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario": "跨职能人机混合团队持续交付",
+        "outcome": "产品、设计、研发与 QA 角色在同一频道接力，新加入的人或 Agent 可直接向历史 Agent 获取项目上下文。"
+      },
+      {
+        "scenario": "创始人或技术负责人多线统筹",
+        "outcome": "减少逐条写 Prompt 的时间，聚焦定义优先级、拆解里程碑与最终发布签收。"
+      },
+      {
+        "scenario": "复杂版本发布的质量门禁协作",
+        "outcome": "开发、测试与设计 Agent 在发布线程逐项核验提交证据，补齐人工易遗漏的细节。"
+      }
+    ],
+    "pitfalls": [
+      "Raft 采用 FSL-1.1-ALv2 源码可用许可（两年后转 Apache 2.0），社区自托管限 5 名人类账号，超出需评估托管 Pro 或商业授权。",
+      "角色拆分过细会增加频道消息噪音，初期建议从精简核心岗位开始逐步扩编。"
+    ],
+    "references": [
+      { "label": "Raft 官网", "url": "https://raft.build/" },
+      { "label": "botiverse/raft-source 仓库", "url": "https://github.com/botiverse/raft-source" }
+    ]
+  },
+  "codex": {
+    "lead": "Codex 是 OpenAI 的软件工程代理执行层（Harness），提供本地终端 CLI 与云端沙箱环境，把前沿推理模型封装为可直接读仓、改代码、跑测试与验证结果的执行器。",
+    "whyLayer": "模型本身只会输出文本与工具调用意图，必须借助 Harness 层把意图变成受控的文件读写、Shell 执行、权限确认与多轮自纠错循环。Codex 是当前最主流的通用执行底座之一。",
+    "capabilities": [
+      {
+        "title": "本地仓库与终端闭环执行",
+        "detail": "直接读取项目目录、检索代码、应用精确补丁并运行测试与构建命令，依据真实报错持续迭代。"
+      },
+      {
+        "title": "可配置沙箱与审批策略",
+        "detail": "支持只读探索、工作区可写与全权限等多种隔离等级，控制网络访问与高风险命令审批边界。"
+      },
+      {
+        "title": "原生加载 Skills、AGENTS.md 与 MCP",
+        "detail": "无缝消费 Skill 组合层提供的 mattpocock/skills、pstack 技能与项目级 AGENTS.md 规范，以及外部 MCP 工具。"
+      },
+      {
+        "title": "被上层编排器广泛原生支持",
+        "detail": "可作为底层 Worker 直接被 Orca、First-Tree、Raft 与 teamai-cli 调度与同步配置。"
+      }
+    ],
+    "workflowSteps": [
+      {
+        "title": "安装 Codex CLI 并完成登录",
+        "detail": "使用既有 OpenAI 订阅或 API 凭证登录，并在目标项目根目录确认仓库状态干净。",
+        "command": "npm install -g @openai/codex && codex"
+      },
+      {
+        "title": "挂载项目规范与 Skill 组合层",
+        "detail": "在项目根目录维护 AGENTS.md，并安装常用工程技能包（如 mattpocock/skills）统一工作流。",
+        "command": "npx -y skills add mattpocock/skills"
+      },
+      {
+        "title": "以可验证目标驱动任务",
+        "detail": "在提示中同时给出目标与明确的验证命令（单测、类型检查或 E2E），让 Codex 自行跑通验证后再交差。"
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario": "规格驱动的功能开发与重构",
+        "outcome": "结合 TDD 与代码审查技能，从需求拆解到补丁落地与测试验证一气呵成。"
+      },
+      {
+        "scenario": "作为多 Agent 编排的并行 Worker",
+        "outcome": "在 Orca 或 Raft 中同时启动多个 Codex 实例，分别负责不同模块的开发与验证。"
+      },
+      {
+        "scenario": "遗留代码诊断与自动化迁移",
+        "outcome": "通过脚本化检查与批量改动安全完成依赖升级或接口迁移。"
+      }
+    ],
+    "pitfalls": [
+      "在未启用隔离环境或版本控制保护的目录中不要盲目开启无审批全权限执行。",
+      "长会话上下文膨胀会降低指令遵循精度，跨独立子任务时优先新开干净会话。"
+    ],
+    "references": [
+      { "label": "openai/codex GitHub 仓库", "url": "https://github.com/openai/codex" },
+      { "label": "站内 Mattpocock 技能包", "url": "https://skills123.cc/packages/development/" }
+    ]
+  },
+  "deepseek-harness": {
+    "lead": "DeepSeek Harness（CLI 简称 dsh）是 DeepSeek 开源的 MIT 许可代理运行框架，采用全插件化设计，把模型接口、工具链、会话日志与上层自主系统（如 dsh-superagent）清晰解耦。",
+    "whyLayer": "在 Harness 层，DeepSeek Harness 的核心价值是「可插拔、可回放、可扩展」：不只服务单一聊天终端，还支持将复杂多步代理打包为标准 Bundle 持续运行。",
+    "capabilities": [
+      {
+        "title": "基于 Cordis 的全插件架构",
+        "detail": "模型适配器、工具注册表、执行循环、会话存储与界面均以插件形式组织，便于裁剪与二次开发。"
+      },
+      {
+        "title": "追加式事件溯源与可回放会话",
+        "detail": "会话轨迹按事件日志完整落盘，支持回放、分叉调试与精准审计，便于研究代理失败根因。"
+      },
+      {
+        "title": "模型无关与多端形态",
+        "detail": "除深度适配 DeepSeek 系列模型外，支持 OpenAI 兼容端点；提供 dsh 命令行、本地 Web UI 与桌面客户端。"
+      },
+      {
+        "title": "承载高自治 Bundle（如 dsh-superagent）",
+        "detail": "为上层事件驱动编排引擎提供隔离会话、工作目录与工具钩子，实现后台持续作业。"
+      }
+    ],
+    "workflowSteps": [
+      {
+        "title": "安装 DeepSeek Harness 并校验命令",
+        "detail": "安装桌面版或 CLI 后确认 dsh 在 PATH 中可用，并配置目标模型提供商与密钥。",
+        "command": "dsh --help"
+      },
+      {
+        "title": "挂载工具插件与项目技能",
+        "detail": "按工作目录加载文件、终端与自定义 MCP/插件能力，并用本地 Web UI 观察工具调用轨迹。"
+      },
+      {
+        "title": "按需接入上层编排或 Bundle",
+        "detail": "日常编码可在 Orca 中调用 dsh；需要单仓主动值守时，配合站内 dsh-superagent 教程部署 Bundle。"
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario": "构建可审计、可回放的自主编码系统",
+        "outcome": "利用事件溯源日志精准复盘每一步工具调用与状态变化，适合高严谨度研发探索。"
+      },
+      {
+        "scenario": "运行 dsh-superagent 单仓维护代理",
+        "outcome": "作为底层 Executor 承接 GitHub 与飞书触发的授权工单，在独立目录自动编码交付 PR。"
+      },
+      {
+        "scenario": "定制企业私有代理运行时",
+        "outcome": "借助 MIT 开源许可与插件体系，低成本接入内部鉴权、私有模型网关与合规审计工具。"
+      }
+    ],
+    "pitfalls": [
+      "插件与 Bundle 能力强大，部署外部来源插件前务必审查其文件与命令执行权限范围。",
+      "dsh-superagent 官方仓库目前为研究参考原型，上生产前需自行补齐容错与运维监控。"
+    ],
+    "references": [
+      { "label": "DeepSeek Harness 官方介绍", "url": "https://www.deepseek.com/en/harness/" },
+      { "label": "站内 dsh-superagent 教程", "url": "https://skills123.cc/guides/dsh-superagent/" }
+    ]
+  },
+  "zcode": {
+    "lead": "Zcode（Z.ai ZCode）是开源的 Agentic Development Environment（ADE）与编码代理执行层，提供桌面端、Web 与终端 CLI，主打目标驱动循环（/goal）与闲时后台任务。",
+    "whyLayer": "在 Harness 层，Zcode 针对长视野开发任务做了端到端封装：不仅执行单条指令，还支持围绕清晰完成条件自动规划、修改、运行验证并支持跨设备远程盯盘。",
+    "capabilities": [
+      {
+        "title": "目标驱动的递归执行循环",
+        "detail": "通过 /goal 等高阶目标指令，代理自行拆解计划、操作终端、检查 Diff 并持续纠偏直至验收通过。"
+      },
+      {
+        "title": "多形态客户端协同",
+        "detail": "同时覆盖桌面客户端、浏览器工作台与终端 Agent CLI，方便与上层 Orca 或 teamai-cli 协同运行。"
+      },
+      {
+        "title": "闲时后台任务调度",
+        "detail": "支持将非紧急的重构、测试补全或文档同步排入闲时队列自动消化，提升算力与时间利用率。"
+      },
+      {
+        "title": "超长上下文与多模态深度适配",
+        "detail": "针对长上下文与视觉理解场景优化，适合整仓阅读、界面还原与跨多文件联调。"
+      }
+    ],
+    "workflowSteps": [
+      {
+        "title": "安装 Zcode 桌面端或 CLI",
+        "detail": "从官方发布页或开源仓库获取 ZCode，配置模型账户并打开目标项目工作区。"
+      },
+      {
+        "title": "先写清验收条件再触发长任务",
+        "detail": "使用目标模式前先提供可执行的测试命令或构建检查，避免长循环缺少明确收敛标准。"
+      },
+      {
+        "title": "接入团队共享规则与技能",
+        "detail": "配合 teamai-cli 或共享 Skill 目录，确保 Zcode 与团队其他 Harness 遵循同一套代码审查标准。"
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario": "过夜或闲时批量工程清理",
+        "outcome": "把单测补齐、Lint 清理与重复模块迁移交给闲时任务队列，次日直接审查结果。"
+      },
+      {
+        "scenario": "多端远程监督长任务推进",
+        "outcome": "在桌面启动复杂任务后，外出时通过远程视图追踪进度并按需补充指令。"
+      },
+      {
+        "scenario": "多 Harness 互补协同",
+        "outcome": "在 Orca 中与 Codex、DeepSeek Harness 并排运行，按任务特性与额度灵活分配执行器。"
+      }
+    ],
+    "pitfalls": [
+      "目标驱动循环若没有硬性通过/失败谓词，容易陷入无休止微调；务必绑定真实测试或校验脚本。",
+      "闲时任务建议运行在独立 Git 分支或 Worktree 上，避免干扰正在进行的主线开发。"
+    ],
+    "references": [
+      { "label": "zai-org/ZCode GitHub 仓库", "url": "https://github.com/zai-org/ZCode" },
+      { "label": "ZCode 官方文档", "url": "https://zcode.z.ai/en/docs" }
+    ]
+  },
+  "claude-opus-5-5": {
+    "lead": "Claude Opus 5.5 位于模型层，承担复杂软件架构设计、深层代码推理、细粒度规则遵循与高质量技术写作，是工作台高难度决策任务的主力模型之一。",
+    "whyLayer": "Skill 组合层和 Harness 层定义了流程与工具，而模型层决定了推理上限。把高复杂度的架构取舍、隐蔽缺陷定位与严谨评审交给高推理模型，能显著减少返工。",
+    "capabilities": [
+      {
+        "title": "复杂系统架构与重构推演",
+        "detail": "在跨多模块的数据模型设计、接口边界收口与第一性原理重构中保持高度一致性。"
+      },
+      {
+        "title": "高保真指令与 Skill 协议遵循",
+        "detail": "能稳定执行 pstack、poteto-mode 与 mattpocock/skills 这类包含多阶段门禁和严格约束的复杂流程。"
+      },
+      {
+        "title": "细腻的代码审查与边界捕捉",
+        "detail": "擅长在 Diff 审查中发现隐蔽状态不一致、竞态条件与长期维护成本。"
+      },
+      {
+        "title": "低套话的技术文档表达",
+        "detail": "配合 unslop 与技术写作规范，可产出结构紧凑、论据直接的 RFC、教程与故障复盘。"
+      }
+    ],
+    "workflowSteps": [
+      {
+        "title": "按任务难度分级路由",
+        "detail": "在 pstack 模型配置或团队网关中，把架构设计、复杂重构和疑难排障映射到高推理档位，把简单机械编辑交给轻量档位。"
+      },
+      {
+        "title": "搭配明确验证闭环使用",
+        "detail": "让模型在修改前后实际运行测试或脚本验证，避免仅凭静态推演下结论。"
+      },
+      {
+        "title": "在关键设计处做跨厂商交叉评审",
+        "detail": "核心架构方案可同时交由 GPT 6.1-Sol 与 Gemini 4 Neon 独立挑刺，避免单一模型盲区。"
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario": "大型重构与核心领域建模",
+        "outcome": "先收敛核心数据结构和不变式，再分阶段产出可验证的最小改动切片。"
+      },
+      {
+        "scenario": "复杂 Skill / Playbook 编排执行",
+        "outcome": "在多步研究、编码、自审与文档同步链路中保持规则不漂移。"
+      },
+      {
+        "scenario": "高质量技术手册与设计评审文档",
+        "outcome": "产出结构清晰、术语统一、可直接面向团队交付的工程文档。"
+      }
+    ],
+    "pitfalls": [
+      "把高推理旗舰模型用于大批量简单文本清洗或机械重命名会显著拉高成本与耗时，应按角色分层配额。",
+      "无论单模型推理多强，涉及真实运行效果的结论都必须以实测命令和输出为准。"
+    ],
+    "references": [
+      { "label": "Anthropic Claude 官网", "url": "https://www.anthropic.com/claude" },
+      { "label": "站内 PStack 工程技能包", "url": "https://skills123.cc/packages/pstack/" }
+    ]
+  },
+  "gpt-6-1-sol": {
+    "lead": "GPT 6.1-Sol 位于模型层，擅长长链路任务拆解、严谨工具调用、测试驱动编码与大规模工程执行，是 Codex 等执行 Harness 的核心推理底座之一。",
+    "whyLayer": "在六层工作台中，执行层需要频繁调用终端、读写补丁、解析报错并决定下一步动作。GPT 6.1-Sol 在多轮工具调用稳定性与工程执行收敛速度上具备核心优势。",
+    "capabilities": [
+      {
+        "title": "高可靠多轮工具调用",
+        "detail": "在连续执行命令行检查、精准文件编辑、依赖排查与错误恢复时保持极低偏航率。"
+      },
+      {
+        "title": "强结构化规划与规格落地",
+        "detail": "擅长把模糊需求拆成清晰的接口契约、测试用例与分步实现清单。"
+      },
+      {
+        "title": "测试驱动与缺陷根因追踪",
+        "detail": "在 TDD 与复杂 Bug 复现场景下，能快速构造最小复现脚本并验证修复有效性。"
+      },
+      {
+        "title": "多 Agent 角色分工适配",
+        "detail": "在 Raft、Orca 或 PStack 交叉评审面板中，常承担 QA 验证、代码实现或独立审稿席位。"
+      }
+    ],
+    "workflowSteps": [
+      {
+        "title": "在 Harness 中绑定工具与沙箱",
+        "detail": "通过 Codex、Orca 或团队模型网关接入 GPT 6.1-Sol，并按任务复杂度选择合适的推理预算。"
+      },
+      {
+        "title": "先给失败测试或验收谓词",
+        "detail": "提供明确的通过条件（测试命令、接口响应或构建产物），最大化其自主迭代收敛效率。"
+      },
+      {
+        "title": "与其他旗舰模型组成评审面板",
+        "detail": "对高风险变更执行跨模型 interrogate，用不同模型家族的视角交叉验证边界条件。"
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario": "端到端功能开发与自动化测试",
+        "outcome": "从接口定义、实现编码到单测与 E2E 回归验证一轮跑通。"
+      },
+      {
+        "scenario": "自动化脚本、Codemod 与校验工具编写",
+        "outcome": "快速写出可重复执行的迁移脚本与确定性检查器，替代手工批量修改。"
+      },
+      {
+        "scenario": "独立 QA 与 PR 质量门禁",
+        "outcome": "在编排层自动核验提交 Diff、覆盖缺口与回归风险。"
+      }
+    ],
+    "pitfalls": [
+      "工具调用能力强意味着误操作扩散也快，执行破坏性 Git 或数据库命令前必须经过沙箱或人工确认。",
+      "面对主观审美或产品语气类任务，建议明确给出参考样例或风格约束文件。"
+    ],
+    "references": [
+      { "label": "OpenAI 官网", "url": "https://openai.com/" },
+      { "label": "站内 Mattpocock 技能包", "url": "https://skills123.cc/packages/development/" }
+    ]
+  },
+  "gemini-4-neon": {
+    "lead": "Gemini 4 Neon 位于模型层，提供超长上下文全景理解、原生多模态感知（界面截图、架构图、PDF 与视频）与高吞吐并行分析能力。",
+    "whyLayer": "现代 AI 工作台不仅处理纯文本代码，还要直接看懂架构图、网页渲染效果、竞品页面与整仓文档。Gemini 4 Neon 为多模态理解、大范围研究与跨模型交叉评审提供关键底座。",
+    "capabilities": [
+      {
+        "title": "原生多模态视觉与图表理解",
+        "detail": "直接读取架构设计图、界面截图、信息图与文档排版，将其转化为结构化数据模型与可运行前端页面。"
+      },
+      {
+        "title": "超长上下文全景检索与综合",
+        "detail": "适合一次性消化整套仓库文档、多份技术规范与长篇研究材料，提炼跨文件关联。"
+      },
+      {
+        "title": "高吞吐并行研究与对比分析",
+        "detail": "搭配 Wigolo 网页情报与研究工作流，高效完成多平台调研、证据归因与矩阵对比。"
+      },
+      {
+        "title": "跨厂商评审面板核心席位",
+        "detail": "在 PStack 多模型设计竞赛（arena）与代码审讯（interrogate）中提供独立于其他模型家族的视角。"
+      }
+    ],
+    "workflowSteps": [
+      {
+        "title": "在多模态与全景理解任务中优先启用",
+        "detail": "当输入包含设计图、页面截图、PDF 规范或几十份跨模块文档时，直接路由至 Gemini 4 Neon。"
+      },
+      {
+        "title": "结合结构化输出与本地校验脚本",
+        "detail": "要求输出明确 JSON Schema 或可验证代码，并由本地测试脚本核验每一个链接与字段。"
+      },
+      {
+        "title": "融入团队多模型配置",
+        "detail": "通过 teamai-cli 模型网关或 pstack 角色配置，将多模态审查、广度研究与交叉评审固定分配给该模型。"
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario": "看图重构网站与 UI 视觉核验",
+        "outcome": "准确提取架构图或设计稿中的层级、节点与流向，生成结构化数据与响应式页面，并核对渲染截图。"
+      },
+      {
+        "scenario": "多源行业调研与竞品深度对比",
+        "outcome": "结合网页抓取与一手文档，快速输出带证据来源的架构对比与选型结论。"
+      },
+      {
+        "scenario": "全仓库文档同步与一致性巡检",
+        "outcome": "一次通读术语表、代码与专题页面，揪出过期描述、断链与概念冲突。"
+      }
+    ],
+    "pitfalls": [
+      "超长上下文虽能塞入大量文件，但精准定位与最小上下文切片依然能提升回答聚焦度并节省延迟。",
+      "从图片识别专有名词与版本号时，涉及外部仓库或命令仍应做一次实测核验。"
+    ],
+    "references": [
+      { "label": "Google DeepMind Gemini", "url": "https://deepmind.google/models/gemini/" },
+      { "label": "站内 AI Hero 中文手册", "url": "https://skills123.cc/guides/aihero-handbook/" }
+    ]
+  }
+}

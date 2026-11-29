@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AIGC（业务层）· Skills123 AI 工作台</title>
+  <meta name="description" content="把脚本文案、视觉设计、短视频生成与多渠道适配串成可版本化、可批量质检的生成式内容产线。">
+  <link rel="canonical" href="https://skills123.cc/workbench/aigc/">
+  <meta property="og:title" content="AIGC（业务层）· Skills123 AI 工作台">
+  <meta property="og:description" content="把脚本文案、视觉设计、短视频生成与多渠道适配串成可版本化、可批量质检的生成式内容产线。">
+  <meta property="og:type" content="article">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/workbench-guide.css">
+</head>
+<body>
+  <div class="wb-shell">
+    <header class="site-header">
+      <a class="brand" href="/"><span class="mark">S</span>Skills123</a>
+      <nav class="nav" aria-label="主导航">
+        <a href="/#workbench-architecture">AI 工作台架构</a>
+        <a href="/#package-group-index">技能包</a>
+        <a href="/#topic-guides">专题知识库</a>
+        <a href="/workbench/"><strong>学习路径</strong></a>
+      </nav>
+    </header>
+
+    <nav class="wb-breadcrumb" aria-label="面包屑">
+      <a href="/">Skills123 首页</a>
+      <span>/</span>
+      <a href="/workbench/">AI 工作台架构</a>
+      <span>/</span>
+      <a href="/workbench/#layer-business">L02 业务层</a>
+      <span>/</span>
+      <span>AIGC</span>
+    </nav>
+
+    <section class="wb-hero is-accent-plum">
+      <div class="wb-hero-eyebrow">
+        <span class="wb-layer-pill">LAYER 02 · 业务层</span>
+        <span class="wb-layer-pill">Business Layer</span>
+      </div>
+      <h1>AIGC</h1>
+      <p class="wb-hero-sub">生成式图文、视频与品牌内容流水线</p>
+      <p class="wb-hero-lead">AIGC（生成式内容）在业务层承担图文、视觉设计、短视频脚本与品牌物料的规模化生产，把一次性提示词升级为带风格约束与质检标准的生产管线。</p>
+      <div class="tags" style="margin-top:14px;"><span>AIGC</span><span>生成式内容</span><span>图文</span><span>视频</span><span>视觉设计</span><span>内容产线</span></div>
+      <div class="wb-hero-actions">
+        <a class="wb-btn" href="/#workbench-architecture">返回 6 层架构图</a>
+        <a class="wb-btn wb-btn--ghost" href="https://skills123.cc/packages/wigolo/" target="_blank" rel="noopener noreferrer">站内 Wigolo 网页情报技能包 ↗</a>
+      </div>
+    </section>
+
+    <div class="wb-layout">
+      <aside class="wb-sidebar" aria-label="同层与上下游导航">
+        <div class="wb-side-card">
+          <h2>同层节点 · L02</h2>
+          <ul class="wb-side-list">
+            <li><a href="/guides/shopify-handbook/">Shopify<span>已有专题</span></a></li>
+            <li><a href="/workbench/ai-marketing/">AI Marketing<span>架构指南</span></a></li>
+            <li><a href="/workbench/aigc/" aria-current="page">AIGC<span>架构指南</span></a></li>
+          </ul>
+        </div>
+        <div class="wb-side-card">
+          <h2>上下游关联节点</h2>
+          <ul class="wb-side-list">
+            <li><a href="/workbench/wechat/">微信<span>L01</span></a></li>
+            <li><a href="/workbench/personal-agent/">Personal Agent<span>L01</span></a></li>
+            <li><a href="/workbench/ai-marketing/">AI Marketing<span>L02</span></a></li>
+            <li><a href="/workbench/orca/">orca<span>L03</span></a></li>
+            <li><a href="/workbench/raft-build/">raft.build<span>L03</span></a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <main class="wb-main">
+        <section class="wb-section">
+          <h2>在六层工作台中的位置</h2>
+          <p>无论是电商商品展示、增长广告素材还是技术文档配图，内容生产都是高频瓶颈。将 AIGC 独立为业务层节点，能与上游营销目标和下游多模态模型稳定解耦。</p>
+        </section>
+
+        <section class="wb-section">
+          <h2>核心能力</h2>
+          <div class="wb-cap-grid">
+            <article class="wb-cap-card">
+            <h3>品牌视觉规范约束</h3>
+            <p>将配色体系、构图比例、字体层级与参考图固化为可复用模板，避免每次生成风格漂移。</p>
+          </article>
+          <article class="wb-cap-card">
+            <h3>多模态流水线编排</h3>
+            <p>串联大纲撰写、分镜脚本、文生图/图生图、配音字幕与多尺寸裁切，一次产出多渠道版本。</p>
+          </article>
+          <article class="wb-cap-card">
+            <h3>自动化质检与人工精选</h3>
+            <p>利用多模态模型预检文字拼写错误、画面畸变与品牌违规元素，再推送精选候选给人类定稿。</p>
+          </article>
+          <article class="wb-cap-card">
+            <h3>资产版本化与复用</h3>
+            <p>把提示词模板、种子参数与过审素材统一归档，支持后续活动快速复刻和局部替换。</p>
+          </article>
+          </div>
+        </section>
+
+        <section class="wb-section">
+          <h2>接入与落地步骤</h2>
+          <ol class="wb-steps">
+            <li class="wb-step">
+            <span class="wb-step-num">1</span>
+            <div>
+              <h3>定义内容 Brief 与验收红线</h3>
+              <p>每次生成前明确渠道规格、核心信息点、必须出现的视觉元素与禁用表达。</p>
+              
+            </div>
+          </li>
+          <li class="wb-step">
+            <span class="wb-step-num">2</span>
+            <div>
+              <h3>拆分结构化脚本与视觉生成</h3>
+              <p>先让推理模型定稿结构与文案，再由图像/视频模型批量出候选，避免边想卖点边调画风。</p>
+              
+            </div>
+          </li>
+          <li class="wb-step">
+            <span class="wb-step-num">3</span>
+            <div>
+              <h3>在 IM 层完成快速审阅与归档</h3>
+              <p>将候选拼图与说明发至微信、飞书或 Slack 确认，过审素材自动回流到营销与店铺资产库。</p>
+              
+            </div>
+          </li>
+          </ol>
+        </section>
+
+        <section class="wb-section">
+          <h2>适用工作场景</h2>
+          <table class="wb-table">
+            <thead>
+              <tr><th>工作场景</th><th>预期产出与协同效果</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>电商主图与场景图批量制作</td><td>基于单张白底产品图生成多套生活方式场景图、卖点信息图与社媒竖版封面。</td></tr>
+              <tr><td>短视频脚本与口播物料生产</td><td>围绕核心卖点批量生成开场钩子、分镜表、字幕稿与配套封面。</td></tr>
+              <tr><td>技术文档与知识库信息图</td><td>将复杂架构与工作流提炼为结构化示意图，与长文教程同步发布。</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="wb-section">
+          <h2>边界与避坑提醒</h2>
+          <ul class="wb-pitfalls">
+            <li>文字密集型海报若直接依赖图像模型渲染中文细节，容易出现错字，建议采用背景生成加结构化排版合成。</li>
+          <li>商用发布前务必核对所用生成模型与参考素材的版权和授权条款。</li>
+          </ul>
+        </section>
+
+        <nav class="wb-pager" aria-label="相邻架构节点">
+        <a href="/workbench/ai-marketing/"><small>← 上一节点</small><strong>AI Marketing · AI 营销增长与投放自动化</strong></a>
+        <a class="is-next" href="/workbench/orca/"><small>下一节点 →</small><strong>orca · stablyai · 多 Agent 并行 IDE</strong></a>
+      </nav>
+      </main>
+    </div>
+    <footer class="site-footer">Skills123 · 六层 AI 工作台架构指南 · <a href="/">返回首页</a> · <a href="/workbench/">查看全部 6 层</a></footer>
+  </div>
+</body>
+</html>

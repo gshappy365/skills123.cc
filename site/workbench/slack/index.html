@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Slack（人类 IM 交流层）· Skills123 AI 工作台</title>
+  <meta name="description" content="通过频道 @mention、Thread 讨论与 Slash Command 触发编排层机器人，并在原线程回收 PR 与任务状态。">
+  <link rel="canonical" href="https://skills123.cc/workbench/slack/">
+  <meta property="og:title" content="Slack（人类 IM 交流层）· Skills123 AI 工作台">
+  <meta property="og:description" content="通过频道 @mention、Thread 讨论与 Slash Command 触发编排层机器人，并在原线程回收 PR 与任务状态。">
+  <meta property="og:type" content="article">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/workbench-guide.css">
+</head>
+<body>
+  <div class="wb-shell">
+    <header class="site-header">
+      <a class="brand" href="/"><span class="mark">S</span>Skills123</a>
+      <nav class="nav" aria-label="主导航">
+        <a href="/#workbench-architecture">AI 工作台架构</a>
+        <a href="/#package-group-index">技能包</a>
+        <a href="/#topic-guides">专题知识库</a>
+        <a href="/workbench/"><strong>学习路径</strong></a>
+      </nav>
+    </header>
+
+    <nav class="wb-breadcrumb" aria-label="面包屑">
+      <a href="/">Skills123 首页</a>
+      <span>/</span>
+      <a href="/workbench/">AI 工作台架构</a>
+      <span>/</span>
+      <a href="/workbench/#layer-human-im">L01 人类 IM 交流层</a>
+      <span>/</span>
+      <span>Slack</span>
+    </nav>
+
+    <section class="wb-hero is-accent-terracotta">
+      <div class="wb-hero-eyebrow">
+        <span class="wb-layer-pill">LAYER 01 · 人类 IM 交流层</span>
+        <span class="wb-layer-pill">Human IM Interaction Layer</span>
+      </div>
+      <h1>Slack</h1>
+      <p class="wb-hero-sub">团队频道与 Bot 触发入口</p>
+      <p class="wb-hero-lead">Slack 在人类 IM 交流层承担团队级触发与回执中枢。成员无需打开本地终端，在既有频道内通过 @Bot 或 Slash Command 就能把任务交由下层编排系统执行。</p>
+      <div class="tags" style="margin-top:14px;"><span>IM</span><span>Slack</span><span>Bot</span><span>频道协作</span><span>Webhook</span><span>通知</span></div>
+      <div class="wb-hero-actions">
+        <a class="wb-btn" href="/#workbench-architecture">返回 6 层架构图</a>
+        <a class="wb-btn wb-btn--ghost" href="https://api.slack.com/" target="_blank" rel="noopener noreferrer">Slack API 文档 ↗</a>
+          <a class="wb-btn wb-btn--ghost" href="https://orca.dev/docs/bots" target="_blank" rel="noopener noreferrer">Orca Bots 文档 ↗</a>
+      </div>
+    </section>
+
+    <div class="wb-layout">
+      <aside class="wb-sidebar" aria-label="同层与上下游导航">
+        <div class="wb-side-card">
+          <h2>同层节点 · L01</h2>
+          <ul class="wb-side-list">
+            <li><a href="/workbench/slack/" aria-current="page">Slack<span>架构指南</span></a></li>
+            <li><a href="/workbench/wechat/">微信<span>架构指南</span></a></li>
+            <li><a href="/workbench/lark/">飞书 (Lark)<span>架构指南</span></a></li>
+            <li><a href="/workbench/personal-agent/">Personal Agent<span>架构指南</span></a></li>
+          </ul>
+        </div>
+        <div class="wb-side-card">
+          <h2>上下游关联节点</h2>
+          <ul class="wb-side-list">
+            <li><a href="/guides/shopify-handbook/">Shopify<span>L02</span></a></li>
+            <li><a href="/workbench/ai-marketing/">AI Marketing<span>L02</span></a></li>
+            <li><a href="/workbench/orca/">orca<span>L03</span></a></li>
+            <li><a href="/workbench/raft-build/">raft.build<span>L03</span></a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <main class="wb-main">
+        <section class="wb-section">
+          <h2>在六层工作台中的位置</h2>
+          <p>绝大多数跨职能团队已经把需求讨论、故障告警与发布沟通留在 Slack 线程里。将 Bot 直接接入频道，可以让 Agent 继承原始上下文并把 PR、测试报告或审批请求送回同一线程。</p>
+        </section>
+
+        <section class="wb-section">
+          <h2>核心能力</h2>
+          <div class="wb-cap-grid">
+            <article class="wb-cap-card">
+            <h3>线程级上下文绑定</h3>
+            <p>按频道与 Thread 追踪单次需求讨论，避免同一项目的指令散落在私聊窗口。</p>
+          </article>
+          <article class="wb-cap-card">
+            <h3>原生对接编排层 Bot</h3>
+            <p>可直接触发 Orca Bots、Raft 外部桥接或自定义 Webhook，拉起隔离 Worktree 执行代码任务。</p>
+          </article>
+          <article class="wb-cap-card">
+            <h3>低打扰异步回执</h3>
+            <p>执行过程保持静默，仅在测试完成、PR 创建或需要人工拍板时在线程内发出通知。</p>
+          </article>
+          <article class="wb-cap-card">
+            <h3>细粒度频道授权</h3>
+            <p>结合 Slack App 权限与白名单频道限制可派发任务的成员，防止误触发生产操作。</p>
+          </article>
+          </div>
+        </section>
+
+        <section class="wb-section">
+          <h2>接入与落地步骤</h2>
+          <ol class="wb-steps">
+            <li class="wb-step">
+            <span class="wb-step-num">1</span>
+            <div>
+              <h3>确定触发频道与权限边界</h3>
+              <p>新建或指定专用频道（例如 #agent-ops），明确哪些成员可以派发编码、营销或巡检任务。</p>
+              
+            </div>
+          </li>
+          <li class="wb-step">
+            <span class="wb-step-num">2</span>
+            <div>
+              <h3>接入下层编排器连接器</h3>
+              <p>在 Orca Bots 中绑定 Slack Connector，或配置事件订阅 Webhook 转发至自托管编排服务。</p>
+              <pre class="wb-code"><code>orca bot connectors</code></pre>
+            </div>
+          </li>
+          <li class="wb-step">
+            <span class="wb-step-num">3</span>
+            <div>
+              <h3>统一任务派发模板</h3>
+              <p>在线程首条消息写清目标、验收标准与目标仓库，减少多轮来回追问。</p>
+              
+            </div>
+          </li>
+          </ol>
+        </section>
+
+        <section class="wb-section">
+          <h2>适用工作场景</h2>
+          <table class="wb-table">
+            <thead>
+              <tr><th>工作场景</th><th>预期产出与协同效果</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>线上报错快速修复</td><td>告警消息落入频道后，工程师 @Bot 触发排查与修复 PR，在手机端即可查看 Diff。</td></tr>
+              <tr><td>跨境独立站运营协同</td><td>运营在频道提出页面调整或活动上新需求，编排层拉起任务并回传预览链接。</td></tr>
+              <tr><td>跨时区研发交接</td><td>白班成员留言派发夜间重构或测试补齐任务，次日直接在线程验收结果。</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="wb-section">
+          <h2>边界与避坑提醒</h2>
+          <ul class="wb-pitfalls">
+            <li>不要把全部公开频道都开放给自动执行 Bot，先从单个白名单频道试跑。</li>
+          <li>频道讨论容易偏题，涉及代码改动时务必以明确的 PR 或工单链接作为最终验收事实。</li>
+          </ul>
+        </section>
+
+        <nav class="wb-pager" aria-label="相邻架构节点">
+        <span></span>
+        <a class="is-next" href="/workbench/wechat/"><small>下一节点 →</small><strong>微信 · 中文高频触达与轻量指令入口</strong></a>
+      </nav>
+      </main>
+    </div>
+    <footer class="site-footer">Skills123 · 六层 AI 工作台架构指南 · <a href="/">返回首页</a> · <a href="/workbench/">查看全部 6 层</a></footer>
+  </div>
+</body>
+</html>

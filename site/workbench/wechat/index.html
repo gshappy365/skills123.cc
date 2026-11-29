@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>微信（人类 IM 交流层）· Skills123 AI 工作台</title>
+  <meta name="description" content="面向中文个人与企业微信场景的消息触达层，适合移动端快速派发内容、营销与审批确认指令。">
+  <link rel="canonical" href="https://skills123.cc/workbench/wechat/">
+  <meta property="og:title" content="微信（人类 IM 交流层）· Skills123 AI 工作台">
+  <meta property="og:description" content="面向中文个人与企业微信场景的消息触达层，适合移动端快速派发内容、营销与审批确认指令。">
+  <meta property="og:type" content="article">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/workbench-guide.css">
+</head>
+<body>
+  <div class="wb-shell">
+    <header class="site-header">
+      <a class="brand" href="/"><span class="mark">S</span>Skills123</a>
+      <nav class="nav" aria-label="主导航">
+        <a href="/#workbench-architecture">AI 工作台架构</a>
+        <a href="/#package-group-index">技能包</a>
+        <a href="/#topic-guides">专题知识库</a>
+        <a href="/workbench/"><strong>学习路径</strong></a>
+      </nav>
+    </header>
+
+    <nav class="wb-breadcrumb" aria-label="面包屑">
+      <a href="/">Skills123 首页</a>
+      <span>/</span>
+      <a href="/workbench/">AI 工作台架构</a>
+      <span>/</span>
+      <a href="/workbench/#layer-human-im">L01 人类 IM 交流层</a>
+      <span>/</span>
+      <span>微信</span>
+    </nav>
+
+    <section class="wb-hero is-accent-terracotta">
+      <div class="wb-hero-eyebrow">
+        <span class="wb-layer-pill">LAYER 01 · 人类 IM 交流层</span>
+        <span class="wb-layer-pill">Human IM Interaction Layer</span>
+      </div>
+      <h1>微信</h1>
+      <p class="wb-hero-sub">中文高频触达与轻量指令入口</p>
+      <p class="wb-hero-lead">微信与企业微信是中文用户最高频的日常沟通入口，在工作台中适合作为移动端快速下达意图、接收关键结果摘要与轻审批确认的通道。</p>
+      <div class="tags" style="margin-top:14px;"><span>IM</span><span>微信</span><span>企业微信</span><span>移动端</span><span>消息入口</span><span>审批</span></div>
+      <div class="wb-hero-actions">
+        <a class="wb-btn" href="/#workbench-architecture">返回 6 层架构图</a>
+        <a class="wb-btn wb-btn--ghost" href="https://developer.work.weixin.qq.com/" target="_blank" rel="noopener noreferrer">企业微信开发者中心 ↗</a>
+      </div>
+    </section>
+
+    <div class="wb-layout">
+      <aside class="wb-sidebar" aria-label="同层与上下游导航">
+        <div class="wb-side-card">
+          <h2>同层节点 · L01</h2>
+          <ul class="wb-side-list">
+            <li><a href="/workbench/slack/">Slack<span>架构指南</span></a></li>
+            <li><a href="/workbench/wechat/" aria-current="page">微信<span>架构指南</span></a></li>
+            <li><a href="/workbench/lark/">飞书 (Lark)<span>架构指南</span></a></li>
+            <li><a href="/workbench/personal-agent/">Personal Agent<span>架构指南</span></a></li>
+          </ul>
+        </div>
+        <div class="wb-side-card">
+          <h2>上下游关联节点</h2>
+          <ul class="wb-side-list">
+            <li><a href="/guides/shopify-handbook/">Shopify<span>L02</span></a></li>
+            <li><a href="/workbench/ai-marketing/">AI Marketing<span>L02</span></a></li>
+            <li><a href="/workbench/aigc/">AIGC<span>L02</span></a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <main class="wb-main">
+        <section class="wb-section">
+          <h2>在六层工作台中的位置</h2>
+          <p>很多业务决策者与内容运营者并不常驻桌面 IDE。把高频通知和轻量指令放在微信生态，能显著缩短从业务灵感出现到触发下层工作流的延迟。</p>
+        </section>
+
+        <section class="wb-section">
+          <h2>核心能力</h2>
+          <div class="wb-cap-grid">
+            <article class="wb-cap-card">
+            <h3>零门槛移动端触达</h3>
+            <p>支持文字、语音转写与图片素材直接输入，把碎片灵感转成业务层工单或内容草稿。</p>
+          </article>
+          <article class="wb-cap-card">
+            <h3>企业微信机器人与自建应用</h3>
+            <p>通过群机器人 Webhook 与回调接口安全对接企业内部业务系统与编排服务。</p>
+          </article>
+          <article class="wb-cap-card">
+            <h3>关键节点推送与二次确认</h3>
+            <p>在发布上线、投放预算调整或大批量内容分发前，推送摘要卡片等待人工确认。</p>
+          </article>
+          <article class="wb-cap-card">
+            <h3>客户与私域反馈回流</h3>
+            <p>把一线客服或社群高频问题汇总后送入 AI Marketing 与 Shopify 知识库持续迭代。</p>
+          </article>
+          </div>
+        </section>
+
+        <section class="wb-section">
+          <h2>接入与落地步骤</h2>
+          <ol class="wb-steps">
+            <li class="wb-step">
+            <span class="wb-step-num">1</span>
+            <div>
+              <h3>优先使用企业微信官方接口</h3>
+              <p>生产环境通过企业微信自建应用或群机器人 Webhook 接入，避免依赖不稳定的非官方个人协议。</p>
+              
+            </div>
+          </li>
+          <li class="wb-step">
+            <span class="wb-step-num">2</span>
+            <div>
+              <h3>设计短指令与卡片回执</h3>
+              <p>约定清晰前缀（如周报、素材、选品），让下层编排器能稳定路由到对应业务流水线。</p>
+              
+            </div>
+          </li>
+          <li class="wb-step">
+            <span class="wb-step-num">3</span>
+            <div>
+              <h3>设置不可逆操作人工门禁</h3>
+              <p>凡涉及对外发帖、商品上架或代码合入的操作，只推送预览链接并在确认后执行。</p>
+              
+            </div>
+          </li>
+          </ol>
+        </section>
+
+        <section class="wb-section">
+          <h2>适用工作场景</h2>
+          <table class="wb-table">
+            <thead>
+              <tr><th>工作场景</th><th>预期产出与协同效果</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>移动端随时验收 AIGC 产出</td><td>后台批量生成商品图与社媒文案后，在企业微信推送对比图与一键确认入口。</td></tr>
+              <tr><td>每日经营与投放简报</td><td>定时汇总 Shopify 转化与广告表现，在早晨固定时间推送异常指标与优化建议。</td></tr>
+              <tr><td>老板或业务负责人语音派单</td><td>语音输入转化为结构化需求，自动进入下层编排任务队列。</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="wb-section">
+          <h2>边界与避坑提醒</h2>
+          <ul class="wb-pitfalls">
+            <li>切勿在微信群聊中直接发送明文 API Key 或店铺后台密码，凭证应留在下层运行环境。</li>
+          <li>个人微信自动化存在封号风险，团队业务流务必采用企业微信官方回调与机器人能力。</li>
+          </ul>
+        </section>
+
+        <nav class="wb-pager" aria-label="相邻架构节点">
+        <a href="/workbench/slack/"><small>← 上一节点</small><strong>Slack · 团队频道与 Bot 触发入口</strong></a>
+        <a class="is-next" href="/workbench/lark/"><small>下一节点 →</small><strong>飞书 (Lark) · 群聊、多维表格与审批协同入口</strong></a>
+      </nav>
+      </main>
+    </div>
+    <footer class="site-footer">Skills123 · 六层 AI 工作台架构指南 · <a href="/">返回首页</a> · <a href="/workbench/">查看全部 6 层</a></footer>
+  </div>
+</body>
+</html>

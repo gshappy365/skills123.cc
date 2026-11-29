@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>orca（Harness 编排层）· Skills123 AI 工作台</title>
+  <meta name="description" content="开源跨端 Agent IDE 与 Bot 编排台：用并行 Git Worktree 调度任意 CLI Agent，提供内置浏览器、手机 App 与远程执行。">
+  <link rel="canonical" href="https://skills123.cc/workbench/orca/">
+  <meta property="og:title" content="orca（Harness 编排层）· Skills123 AI 工作台">
+  <meta property="og:description" content="开源跨端 Agent IDE 与 Bot 编排台：用并行 Git Worktree 调度任意 CLI Agent，提供内置浏览器、手机 App 与远程执行。">
+  <meta property="og:type" content="article">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/workbench-guide.css">
+</head>
+<body>
+  <div class="wb-shell">
+    <header class="site-header">
+      <a class="brand" href="/"><span class="mark">S</span>Skills123</a>
+      <nav class="nav" aria-label="主导航">
+        <a href="/#workbench-architecture">AI 工作台架构</a>
+        <a href="/#package-group-index">技能包</a>
+        <a href="/#topic-guides">专题知识库</a>
+        <a href="/workbench/"><strong>学习路径</strong></a>
+      </nav>
+    </header>
+
+    <nav class="wb-breadcrumb" aria-label="面包屑">
+      <a href="/">Skills123 首页</a>
+      <span>/</span>
+      <a href="/workbench/">AI 工作台架构</a>
+      <span>/</span>
+      <a href="/workbench/#layer-orchestration">L03 Harness 编排层</a>
+      <span>/</span>
+      <span>orca</span>
+    </nav>
+
+    <section class="wb-hero is-accent-teal">
+      <div class="wb-hero-eyebrow">
+        <span class="wb-layer-pill">LAYER 03 · Harness 编排层</span>
+        <span class="wb-layer-pill">Harness Orchestration Layer</span>
+      </div>
+      <h1>orca</h1>
+      <p class="wb-hero-sub">stablyai · 多 Agent 并行 IDE</p>
+      <p class="wb-hero-lead">Orca（stablyai/orca）是开源跨端 Agent IDE 与 Bot 编排工作台，让工程师用自己的订阅并行驱动任意 CLI Agent，并在本地、远程主机与手机端无缝衔接。</p>
+      <div class="tags" style="margin-top:14px;"><span>orca</span><span>stablyai</span><span>Worktree</span><span>Agent IDE</span><span>并行开发</span><span>Bot</span></div>
+      <div class="wb-hero-actions">
+        <a class="wb-btn" href="/#workbench-architecture">返回 6 层架构图</a>
+        <a class="wb-btn wb-btn--ghost" href="https://github.com/stablyai/orca" target="_blank" rel="noopener noreferrer">stablyai/orca GitHub 仓库 ↗</a>
+          <a class="wb-btn wb-btn--ghost" href="https://orca.dev/" target="_blank" rel="noopener noreferrer">Orca 官网 ↗</a>
+      </div>
+    </section>
+
+    <div class="wb-layout">
+      <aside class="wb-sidebar" aria-label="同层与上下游导航">
+        <div class="wb-side-card">
+          <h2>同层节点 · L03</h2>
+          <ul class="wb-side-list">
+            <li><a href="/workbench/orca/" aria-current="page">orca<span>架构指南</span></a></li>
+            <li><a href="/workbench/first-tree/">first-tree<span>架构指南</span></a></li>
+            <li><a href="/guides/dsh-superagent/">dsh-superagent<span>已有专题</span></a></li>
+            <li><a href="/workbench/raft-build/">raft.build<span>架构指南</span></a></li>
+            <li><a href="/guides/teamai-cli/">teamai-cli<span>已有专题</span></a></li>
+          </ul>
+        </div>
+        <div class="wb-side-card">
+          <h2>上下游关联节点</h2>
+          <ul class="wb-side-list">
+            <li><a href="/workbench/slack/">Slack<span>L01</span></a></li>
+            <li><a href="/guides/shopify-handbook/">Shopify<span>L02</span></a></li>
+            <li><a href="/workbench/codex/">Codex<span>L04</span></a></li>
+            <li><a href="/workbench/deepseek-harness/">Deepseek harness<span>L04</span></a></li>
+            <li><a href="/workbench/zcode/">Zcode<span>L04</span></a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <main class="wb-main">
+        <section class="wb-section">
+          <h2>在六层工作台中的位置</h2>
+          <p>它位于 Harness 编排层，不绑定单一模型或厂商代理，而是用隔离 Git Worktree、分屏界面与 Bot 连接器，把 Codex、Claude Code、DeepSeek Harness 与 Zcode 统一编排起来。</p>
+        </section>
+
+        <section class="wb-section">
+          <h2>核心能力</h2>
+          <div class="wb-cap-grid">
+            <article class="wb-cap-card">
+            <h3>并行 Git Worktree 隔离</h3>
+            <p>为每个并发任务创建独立工作树，多个 Agent 同时改同一仓库互不覆盖，支持 Chat 与原始终端无损切换。</p>
+          </article>
+          <article class="wb-cap-card">
+            <h3>全栈交互与验证工具链</h3>
+            <p>内置浏览器 Design Mode（点选元素直传 DOM 与样式）、iOS/Android 模拟器、Computer Use 与行级 Diff 批注。</p>
+          </article>
+          <article class="wb-cap-card">
+            <h3>Orca Bots 与可审阅记忆</h3>
+            <p>支持从 Slack、Linear、GitHub 或定时任务唤醒 Bot，人格与记忆以明文 SOUL.md / MEMORY.md 保存，透明可控。</p>
+          </article>
+          <article class="wb-cap-card">
+            <h3>跨端与远程持续运行</h3>
+            <p>支持 macOS、Windows、Linux 桌面端，配合 iOS/Android 手机 App、Remote Orca Server、SSH 与云 VM，合盖不停机。</p>
+          </article>
+          </div>
+        </section>
+
+        <section class="wb-section">
+          <h2>接入与落地步骤</h2>
+          <ol class="wb-steps">
+            <li class="wb-step">
+            <span class="wb-step-num">1</span>
+            <div>
+              <h3>安装 Orca 并关联本地仓库</h3>
+              <p>下载对应系统安装包，打开目标 Git 仓库并确认已安装你的主力 CLI Agent（如 Codex、Claude Code、DeepSeek Harness）。</p>
+              <pre class="wb-code"><code>brew install --cask stablyai/orca/orca</code></pre>
+            </div>
+          </li>
+          <li class="wb-step">
+            <span class="wb-step-num">2</span>
+            <div>
+              <h3>按任务创建隔离 Worktree</h3>
+              <p>为每个功能或修复独立开工作树，避免多个代理争抢工作区文件。</p>
+              <pre class="wb-code"><code>orca worktree create --name feat-task --agent codex --prompt &quot;完成需求并跑通测试&quot;</code></pre>
+            </div>
+          </li>
+          <li class="wb-step">
+            <span class="wb-step-num">3</span>
+            <div>
+              <h3>审阅 Diff 并在需要时远程接管</h3>
+              <p>在分屏视图查看改动并留下行级批注回传 Agent；离开工位后通过配对手机 App 回复阻塞问题。</p>
+              
+            </div>
+          </li>
+          </ol>
+        </section>
+
+        <section class="wb-section">
+          <h2>适用工作场景</h2>
+          <table class="wb-table">
+            <thead>
+              <tr><th>工作场景</th><th>预期产出与协同效果</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>高强度个人或小队并行开发</td><td>同时开 3 至 5 个 Worktree 并行推进功能开发、单测补齐与 Bug 修复，统一做行级 Diff 验收。</td></tr>
+              <tr><td>前端与移动端全栈联调</td><td>Agent 直接驱动内置浏览器和手机模拟器截图自检，并用 Design Mode 精确定位样式修改。</td></tr>
+              <tr><td>定时巡检与 IM 触发修 Bug</td><td>在 Slack 派发问题或设置工作日定时巡检依赖与脆弱测试，验收后直接发 PR。</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="wb-section">
+          <h2>边界与避坑提醒</h2>
+          <ul class="wb-pitfalls">
+            <li>并发开过多 Worktree 容易导致人工 Review 队列积压，建议按自己能及时验收的节奏控制并发数。</li>
+          <li>远程或自动触发 Bot 前，先审查其 SOUL.md、命令权限与目标分支保护规则。</li>
+          </ul>
+        </section>
+
+        <nav class="wb-pager" aria-label="相邻架构节点">
+        <a href="/workbench/aigc/"><small>← 上一节点</small><strong>AIGC · 生成式图文、视频与品牌内容流水线</strong></a>
+        <a class="is-next" href="/workbench/first-tree/"><small>下一节点 →</small><strong>first-tree · first-tree-ai · 团队共享上下文树</strong></a>
+      </nav>
+      </main>
+    </div>
+    <footer class="site-footer">Skills123 · 六层 AI 工作台架构指南 · <a href="/">返回首页</a> · <a href="/workbench/">查看全部 6 层</a></footer>
+  </div>
+</body>
+</html>
