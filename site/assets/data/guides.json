@@ -98,5 +98,21 @@
       "Claude Code",
       "AI 编码词典"
     ]
+  },
+  {
+    "id": "first-tree-handbook",
+    "name": "First-Tree 入门教程",
+    "description": "让 Agent 带着团队上下文工作：从注册、装 CLI 到 Context Tree、消息与日常维护的中文入门教程。",
+    "label": "入门与实践",
+    "articleCount": 34,
+    "topicCount": 6,
+    "href": "/guides/first-tree-handbook/",
+    "tags": [
+      "First Tree",
+      "AI Agent",
+      "Context Tree",
+      "Claude Code",
+      "团队协作"
+    ]
   }
 ]
