@@ -100,6 +100,15 @@
               "href": "https://lewandiy.com/"
             }
           ]
+        },
+        {
+          "id": "good-first-issue",
+          "name": "Good First Issue",
+          "detail": "为开源新手收集仍开放、无人认领的 good first issue，用难度、时长与维护者响应速度帮你挑第一条贡献。",
+          "links": [
+            { "label": "官网", "href": "https://www.goodfirstissue.org/" }
+          ],
+          "siteRefs": [{ "type": "guide", "id": "gfi-handbook" }]
         }
       ]
     },

@@ -1,3 +1,5 @@
 # 逐字节校验的归档与版本戳文件：禁止换行规范化，保证 sha256 清单在任何平台一致
 docs/baocut-handbook-source/** -text
 site/guides/baocut-handbook/search-sections.json -text
+docs/gfi-handbook-source/** -text
+site/guides/gfi-handbook/search-sections.json -text
