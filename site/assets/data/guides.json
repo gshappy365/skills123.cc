@@ -149,5 +149,22 @@
       "字幕",
       "配音"
     ]
+  },
+  {
+    "id": "gfi-handbook",
+    "name": "Good First Issue 新手教程",
+    "description": "从挑到并做完第一个开源 PR：用 goodfirstissue.org 找活、认领、提交的中文入门教程。",
+    "label": "入门与实践",
+    "articleCount": 37,
+    "topicCount": 6,
+    "href": "/guides/gfi-handbook/",
+    "tags": [
+      "开源贡献",
+      "GitHub",
+      "Good First Issue",
+      "第一个 PR",
+      "Hacktoberfest",
+      "新手友好"
+    ]
   }
 ]

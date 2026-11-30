@@ -23,7 +23,7 @@ test("专题可从首页进入，栏目条目与来源说明齐备", async () =>
   const readme = await readFile(path.join(guide, "SOURCE-README.md"), "utf8");
 
   assert.ok(home.includes(`href="${prefix}"`));
-  assert.match(home, /<small>9 个专题<\/small>/);
+  assert.match(home, /<small>10 个专题<\/small>/);
   const entry = guides.find((item) => item.id === "baocut-handbook");
   assert.equal(entry.href, prefix);
   assert.equal(entry.articleCount, 37);
