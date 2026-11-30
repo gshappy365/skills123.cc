@@ -258,6 +258,12 @@
           "name": "DeepSeek-4.1-flash",
           "vendor": "DeepSeek",
           "detail": "DeepSeek 系列的 flash 模型。"
+        },
+        {
+          "id": "model-comparisons",
+          "name": "模型对比",
+          "detail": "2026-11 主流大模型横评：28 款模型的综合、编程、长程 Agent、前端与成本对比。",
+          "links": [{ "href": "https://skills123.cc/workbench/model-comparisons/" }]
         }
       ]
     }
