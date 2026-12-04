@@ -111,6 +111,16 @@ test("the personal agent layer sits between IM and orchestration, and multi-link
   assert.equal(layer.order, 3);
   assert.equal(layer.name, "Personal Agent 层");
   assert.deepEqual(layer.nodes.map((node) => node.id), ["muse", "grok-bot", "chatgpt-gpts"]);
+  assert.equal(findWorkbenchNode(model, "chatgpt-gpts").name, "ChatGPT dots");
+
+  // Harness 层收录 Claude Code 与 Grok Build，不再列出 Zcode 与 Workbuddy。
+  const harness = model.layers.find((item) => item.id === "harness");
+  assert.deepEqual(
+    harness.nodes.map((node) => node.id),
+    ["codex", "claude-code", "grok-build", "deepseek-harness"]
+  );
+  assert.equal(findWorkbenchNode(model, "zcode"), null);
+  assert.equal(findWorkbenchNode(model, "workbuddy"), null);
   // Personal Agent 不再是 IM 沟通层里的节点。
   assert.ok(!model.layers.find((item) => item.id === "im").nodes.some((node) => node.id === "personal-agent"));
 
@@ -271,7 +281,7 @@ test("global search finds architecture nodes by name, vendor, layer and linked s
 
   assert.deepEqual(
     searchWorkbench(model, "腾讯").map((node) => node.id),
-    ["teamai-cli", "workbuddy"]
+    ["teamai-cli"]
   );
   assert.ok(searchWorkbench(model, "编排").every((node) => node.layerName === "Harness 编排层"));
   assert.deepEqual(

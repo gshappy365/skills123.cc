@@ -579,16 +579,16 @@ test("workbench architecture renders on home and its own page", async () => {
 
   const mobile = await browser.newPage({ viewport: { width: 390, height: 844 } });
   await mobile.goto(`${baseUrl}/`, { waitUntil: "networkidle" });
-  await mobile.locator("#catalogue-query").fill("zcode");
+  await mobile.locator("#catalogue-query").fill("grok build");
   assert.equal(await mobile.locator("#workbench-strip").isHidden(), true);
-  assert.equal(await mobile.locator(".workbench-result").getAttribute("href"), "/workbench/#node-zcode");
+  assert.equal(await mobile.locator(".workbench-result").getAttribute("href"), "/workbench/#node-grok-build");
   assert.match(
     await mobile.locator(".workbench-result").innerText().then((text) => text.replace(/\s+/g, " ")),
-    /^工作台架构 Zcode .*Harness 层$/
+    /^工作台架构 Grok Build .*Harness 层$/
   );
   await mobile.locator(".workbench-result").click();
   await mobile.waitForSelector(".workbench-layer");
-  assert.equal(await mobile.locator(".is-target").getAttribute("id"), "node-zcode");
+  assert.equal(await mobile.locator(".is-target").getAttribute("id"), "node-grok-build");
   const mobileOverflow = await mobile.evaluate(
     () => document.documentElement.scrollWidth > document.documentElement.clientWidth
   );

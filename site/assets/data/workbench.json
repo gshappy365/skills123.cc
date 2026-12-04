@@ -100,15 +100,6 @@
               "href": "https://lewandiy.com/"
             }
           ]
-        },
-        {
-          "id": "good-first-issue",
-          "name": "Good First Issue",
-          "detail": "为开源新手收集仍开放、无人认领的 good first issue，用难度、时长与维护者响应速度帮你挑第一条贡献。",
-          "links": [
-            { "label": "官网", "href": "https://www.goodfirstissue.org/" }
-          ],
-          "siteRefs": [{ "type": "guide", "id": "gfi-handbook" }]
         }
       ]
     },
@@ -181,7 +172,7 @@
         },
         {
           "id": "chatgpt-gpts",
-          "name": "ChatGPT GPTs",
+          "name": "ChatGPT dots",
           "vendor": "OpenAI",
           "detail": "OpenAI 让用户自建并分享的定制版 ChatGPT。",
           "links": [
@@ -276,6 +267,15 @@
               "id": "teamai-cli"
             }
           ]
+        },
+        {
+          "id": "good-first-issue",
+          "name": "Good First Issue",
+          "detail": "为开源新手收集仍开放、无人认领的 good first issue，用难度、时长与维护者响应速度帮你挑第一条贡献。",
+          "links": [
+            { "label": "官网", "href": "https://www.goodfirstissue.org/" }
+          ],
+          "siteRefs": [{ "type": "guide", "id": "gfi-handbook" }]
         }
       ]
     },
@@ -298,6 +298,28 @@
           ]
         },
         {
+          "id": "claude-code",
+          "name": "Claude Code",
+          "vendor": "Anthropic",
+          "detail": "Anthropic 的终端编码 Agent，在本地仓库里读写文件、运行命令并提交改动。",
+          "links": [
+            {
+              "href": "https://github.com/anthropics/claude-code"
+            }
+          ]
+        },
+        {
+          "id": "grok-build",
+          "name": "Grok Build",
+          "vendor": "xAI",
+          "detail": "xAI 的自主编码 Agent，把编码任务拆成计划、由云端 Agent 并行推进。",
+          "links": [
+            {
+              "href": "https://grok.com/build/agents"
+            }
+          ]
+        },
+        {
           "id": "deepseek-harness",
           "name": "Deepseek harness",
           "vendor": "DeepSeek",
@@ -305,28 +327,6 @@
           "links": [
             {
               "href": "https://www.deepseek.com/en/harness/"
-            }
-          ]
-        },
-        {
-          "id": "zcode",
-          "name": "Zcode",
-          "vendor": "智谱 Z.ai",
-          "detail": "面向 GLM 深度优化的 Agentic 开发环境。",
-          "links": [
-            {
-              "href": "https://zcode.z.ai/cn"
-            }
-          ]
-        },
-        {
-          "id": "workbuddy",
-          "name": "Workbuddy",
-          "vendor": "腾讯",
-          "detail": "腾讯的 AI 编程与 Agent 助手，通过 MCP 工具连接外部应用。",
-          "links": [
-            {
-              "href": "https://www.workbuddy.cn/"
             }
           ]
         }

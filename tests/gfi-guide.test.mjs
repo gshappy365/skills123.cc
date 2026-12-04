@@ -31,7 +31,7 @@ test("专题可从首页进入，并保留界面组件的许可声明", async ()
   assert.equal(entry.articleCount, 37);
   assert.equal(entry.topicCount, 6);
   const node = workbench.layers
-    .find((layer) => layer.id === "business").nodes
+    .find((layer) => layer.id === "orchestration").nodes
     .find((item) => item.id === "good-first-issue");
   assert.deepEqual(node.siteRefs, [{ type: "guide", id: "gfi-handbook" }]);
   assert.match(readme, /PolyForm Noncommercial/);
