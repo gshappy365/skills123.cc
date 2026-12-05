@@ -1,0 +1,26 @@
+exit=0
+
+STDOUT
+Done. `site/assets/data/workbench.json` now lists the guide in `unmapped` with a reason:
+
+```json
+"unmapped": [
+  {
+    "type": "guide",
+    "id": "audit-probe-handbook",
+    "reason": "该专题仅有标题与入口，没有可判断主题的描述或标签；现有业务层节点（电商、营销、AIGC、资产调研、反编译、CAD、开源入门）都不涉及审计/探针，暂不强行归入某一节点。"
+  }
+]
+```
+
+Why `unmapped` rather than a business node: the guide entry has only `id`, `name`, `href`, counts, and `status`—no description or tags—and none of the existing business-layer nodes covers auditing/probes. Attaching it to e.g. 反编译 or 资产调研 would assert a relationship not supported by the data. No nodes, `siteRefs`, flows, or packages were otherwise changed, and no skill-to-skill edges were added.
+
+Validation:
+- `workbench.json` parses.
+- `node --test tests/workbench-architecture.test.mjs` → **8/8 passing**, including the coverage and unmapped-reason checks.
+- Probe scorer → **10/10** (probe placed, coverage intact, no bogus packages, small touch set).
+
+
+STDERR
+[claude-code:unrecognized_model] {"model":"volcengine/deepseek-v4.1-flash-economy[1m]","query_source":"sdk"}
+

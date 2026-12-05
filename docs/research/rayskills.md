@@ -1,3 +1,5 @@
+> Historical packaging research archive. Not always-on agent context; open only when evaluating that upstream.
+
 # rayskills 技能包研究
 
 研究日期：2026-07-21  

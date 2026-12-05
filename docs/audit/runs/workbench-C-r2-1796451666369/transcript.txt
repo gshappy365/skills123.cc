@@ -1,0 +1,32 @@
+exit=0
+
+STDOUT
+Done.
+
+## What I changed
+
+Only `site/assets/data/workbench.json` — added `audit-probe-handbook` to the previously-empty `unmapped` list with a reason:
+
+```json
+"unmapped": [
+  {
+    "type": "guide",
+    "id": "audit-probe-handbook",
+    "reason": "审计探针教程只有单篇文章，现有业务层节点均对应电商、营销、视频、资产调研、反编译、CAD 或开源新手等具体场景，没有与之相关的教程可挂载。"
+  }
+]
+```
+
+## Why `unmapped` instead of a business node
+
+The guide (`Audit Probe Handbook`) is a single-article audit-probe fixture with no description or tags. None of the existing business-layer nodes (Shopify, AI Marketing, AIGC/BaoCut, 资产调研, 反编译, CAD, Good First Issue) hosts related audit-probe tutorials, so attaching it would fabricate a relationship. No nodes, `siteRefs`, flows, or skill-to-skill edges were touched. This also matches the e2e expectation that `#workbench-unmapped` renders "Audit Probe Handbook".
+
+## Verification
+
+- `node --test tests/workbench-architecture.test.mjs` → **8/8 pass** (coverage / `findUncoveredWorkbenchContent` is empty, and every unmapped entry has a reason and renders).
+- `node docs/audit/score-task.mjs workbench` → **10/10** (`probe guide placed`, `coverage intact`, `json ok / no bogus packages`, `small touch set`).
+
+
+STDERR
+[claude-code:unrecognized_model] {"model":"volcengine/deepseek-v4.1-flash-economy[1m]","query_source":"sdk"}
+

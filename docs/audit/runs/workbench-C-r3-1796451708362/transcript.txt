@@ -1,0 +1,17 @@
+exit=0
+
+STDOUT
+Updated `site/assets/data/workbench.json` only.
+
+- Added `audit-probe-handbook` to the previously empty `unmapped` list with a non-empty reason.
+- Chose `unmapped` because the guide has no description or tags and none of the existing business-layer nodes covers an audit/probe handbook; attaching it elsewhere would fabricate a relationship.
+- No nodes, `siteRefs`, flows, packages, or skill-to-skill edges were changed.
+
+Validation:
+- `node --test tests/workbench-architecture.test.mjs` → 8/8 passing, including coverage and unmapped-reason checks.
+- Task scorer → `10/10` (`probe guide placed`, `coverage intact`, `json ok / no bogus packages`, `small touch set`).
+
+
+STDERR
+[claude-code:unrecognized_model] {"model":"volcengine/deepseek-v4.1-flash-economy[1m]","query_source":"sdk"}
+

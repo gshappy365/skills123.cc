@@ -1,0 +1,18 @@
+exit=0
+
+STDOUT
+Done. Updated `docs/audit/tasks/fixtures/broken-guide-page.html`:
+
+- Removed the `sync();` call that followed `X.init(document);`.
+- Added one host escape link in the top tools row, matching published snapshot convention:
+  ```html
+  <a class="site-up" href="/" aria-label="返回Skills123">← Skills123</a>
+  ```
+- Added no other site-path escape links; `PROBE_BODY_OK` remains intact.
+
+Only the fixture file was modified.
+
+
+STDERR
+[claude-code:unrecognized_model] {"model":"volcengine/deepseek-v4.1-flash-economy[1m]","query_source":"sdk"}
+
