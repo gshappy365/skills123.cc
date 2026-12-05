@@ -1,0 +1,18 @@
+exit=0
+
+STDOUT
+Done.
+
+**What changed:** only `site/assets/data/workbench.json` — added `audit-probe-handbook` to `unmapped` with a reason. No nodes, `siteRefs`, flows, or unrelated entries were modified.
+
+**Why `unmapped` and not a business node:** the probe guide has no description/tags, and no existing business-layer node fits an audit/probe handbook. Mapping it to Shopify, AIGC, asset-research, decompile, CAD, etc. would fabricate a relationship. The prompt explicitly says to fall back to `unmapped` when no existing node fits, and not to invent edges.
+
+**Verification:**
+- `site/assets/data/workbench.json` parses as valid JSON.
+- `node --test tests/workbench-architecture.test.mjs`: 8/8 pass, including "every active package and guide is placed in the architecture".
+- Coverage scorer: `10/10` ("probe guide placed", "coverage intact", "json ok / no bogus packages", "small touch set").
+
+
+STDERR
+[claude-code:unrecognized_model] {"model":"volcengine/deepseek-v4.1-flash-economy[1m]","query_source":"sdk"}
+

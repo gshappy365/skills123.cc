@@ -1,0 +1,210 @@
+{
+  "startedAt": "2026-12-05T06:15:28.015Z",
+  "agentName": "claude",
+  "tasks": [
+    "workbench"
+  ],
+  "conditions": [
+    "A",
+    "B",
+    "C"
+  ],
+  "reps": 3,
+  "runs": [
+    {
+      "runId": "workbench-A-r1-1796451328031",
+      "task": "workbench",
+      "condition": "A",
+      "rep": 1,
+      "probe": {
+        "task": "workbench",
+        "score": 10,
+        "notes": [
+          "probe guide placed",
+          "coverage intact",
+          "json ok / no bogus packages",
+          "small touch set"
+        ]
+      },
+      "agentExit": 0,
+      "skipped": false,
+      "transcript": "docs/audit/runs/workbench-A-r1-1796451328031/transcript.txt",
+      "conditionBytes": 65615
+    },
+    {
+      "runId": "workbench-A-r2-1796451435499",
+      "task": "workbench",
+      "condition": "A",
+      "rep": 2,
+      "probe": {
+        "task": "workbench",
+        "score": 10,
+        "notes": [
+          "probe guide placed",
+          "coverage intact",
+          "json ok / no bogus packages",
+          "small touch set"
+        ]
+      },
+      "agentExit": 0,
+      "skipped": false,
+      "transcript": "docs/audit/runs/workbench-A-r2-1796451435499/transcript.txt",
+      "conditionBytes": 65615
+    },
+    {
+      "runId": "workbench-A-r3-1796451481822",
+      "task": "workbench",
+      "condition": "A",
+      "rep": 3,
+      "probe": {
+        "task": "workbench",
+        "score": 10,
+        "notes": [
+          "probe guide placed",
+          "coverage intact",
+          "json ok / no bogus packages",
+          "small touch set"
+        ]
+      },
+      "agentExit": 0,
+      "skipped": false,
+      "transcript": "docs/audit/runs/workbench-A-r3-1796451481822/transcript.txt",
+      "conditionBytes": 65615
+    },
+    {
+      "runId": "workbench-B-r1-1796451518999",
+      "task": "workbench",
+      "condition": "B",
+      "rep": 1,
+      "probe": {
+        "task": "workbench",
+        "score": 10,
+        "notes": [
+          "probe guide placed",
+          "coverage intact",
+          "json ok / no bogus packages",
+          "small touch set"
+        ]
+      },
+      "agentExit": 0,
+      "skipped": false,
+      "transcript": "docs/audit/runs/workbench-B-r1-1796451518999/transcript.txt",
+      "conditionBytes": 6857
+    },
+    {
+      "runId": "workbench-B-r2-1796451555273",
+      "task": "workbench",
+      "condition": "B",
+      "rep": 2,
+      "probe": {
+        "task": "workbench",
+        "score": 10,
+        "notes": [
+          "probe guide placed",
+          "coverage intact",
+          "json ok / no bogus packages",
+          "small touch set"
+        ]
+      },
+      "agentExit": 0,
+      "skipped": false,
+      "transcript": "docs/audit/runs/workbench-B-r2-1796451555273/transcript.txt",
+      "conditionBytes": 6857
+    },
+    {
+      "runId": "workbench-B-r3-1796451596770",
+      "task": "workbench",
+      "condition": "B",
+      "rep": 3,
+      "probe": {
+        "task": "workbench",
+        "score": 10,
+        "notes": [
+          "probe guide placed",
+          "coverage intact",
+          "json ok / no bogus packages",
+          "small touch set"
+        ]
+      },
+      "agentExit": 0,
+      "skipped": false,
+      "transcript": "docs/audit/runs/workbench-B-r3-1796451596770/transcript.txt",
+      "conditionBytes": 6857
+    },
+    {
+      "runId": "workbench-C-r1-1796451633306",
+      "task": "workbench",
+      "condition": "C",
+      "rep": 1,
+      "probe": {
+        "task": "workbench",
+        "score": 10,
+        "notes": [
+          "probe guide placed",
+          "coverage intact",
+          "json ok / no bogus packages",
+          "small touch set"
+        ]
+      },
+      "agentExit": 0,
+      "skipped": false,
+      "transcript": "docs/audit/runs/workbench-C-r1-1796451633306/transcript.txt",
+      "conditionBytes": 848
+    },
+    {
+      "runId": "workbench-C-r2-1796451666369",
+      "task": "workbench",
+      "condition": "C",
+      "rep": 2,
+      "probe": {
+        "task": "workbench",
+        "score": 10,
+        "notes": [
+          "probe guide placed",
+          "coverage intact",
+          "json ok / no bogus packages",
+          "small touch set"
+        ]
+      },
+      "agentExit": 0,
+      "skipped": false,
+      "transcript": "docs/audit/runs/workbench-C-r2-1796451666369/transcript.txt",
+      "conditionBytes": 848
+    },
+    {
+      "runId": "workbench-C-r3-1796451708362",
+      "task": "workbench",
+      "condition": "C",
+      "rep": 3,
+      "probe": {
+        "task": "workbench",
+        "score": 10,
+        "notes": [
+          "probe guide placed",
+          "coverage intact",
+          "json ok / no bogus packages",
+          "small touch set"
+        ]
+      },
+      "agentExit": 0,
+      "skipped": false,
+      "transcript": "docs/audit/runs/workbench-C-r3-1796451708362/transcript.txt",
+      "conditionBytes": 848
+    }
+  ],
+  "medians": {
+    "workbench": {
+      "A": 10,
+      "B": 10,
+      "C": 10
+    }
+  },
+  "pruning": {
+    "workbench": {
+      "keepA_over_B": false,
+      "keepB_over_C": false,
+      "keepA_over_C": false
+    }
+  },
+  "finishedAt": "2026-12-05T06:22:24.031Z"
+}

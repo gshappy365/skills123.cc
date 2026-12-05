@@ -1,0 +1,16 @@
+exit=0
+
+STDOUT
+Updated `docs/audit/tasks/fixtures/broken-guide-page.html`:
+
+- Removed the `sync();` call immediately after `X.init(document);`.
+- Added a single host escape link as the first item in the tools row:
+  `<a class="site-up" href="/" aria-label="返回Skills123">← Skills123</a>`
+- Kept the `PROBE_BODY_OK` body marker and avoided adding escapes to any other site paths.
+
+No other files were touched.
+
+
+STDERR
+[claude-code:unrecognized_model] {"model":"volcengine/deepseek-v4.1-flash-economy[1m]","query_source":"sdk"}
+

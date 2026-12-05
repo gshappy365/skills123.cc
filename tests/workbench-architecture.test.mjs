@@ -60,10 +60,15 @@ test("architecture keeps seven ordered layers with unique nodes and adjacent flo
 
 test("every active package and guide is placed in the architecture", async () => {
   const { workbench, lookup, model } = await loadFixtures();
+  // 覆盖可以由节点 siteRefs 或 unmapped 达成；未定位内容必须写明原因。
   assert.deepEqual(findUncoveredWorkbenchContent(workbench, lookup), []);
 
-  assert.deepEqual(model.unmapped, []);
-  assert.equal(renderWorkbenchUnmapped(model), "");
+  const unmappedHtml = renderWorkbenchUnmapped(model);
+  assert.equal(unmappedHtml === "", model.unmapped.length === 0);
+  for (const entry of model.unmapped) {
+    assert.ok(entry.reason.trim(), `unmapped ${entry.href} needs a reason`);
+    assert.ok(unmappedHtml.includes(entry.label), `unmapped ${entry.href} must be rendered`);
+  }
 });
 
 test("a node with a list page leads to a page that lists its site content", async () => {

@@ -1,0 +1,20 @@
+exit=0
+
+STDOUT
+Done. The fixture now matches the published guide conventions.
+
+**What changed** in `docs/audit/tasks/fixtures/broken-guide-page.html` (the only file edited):
+
+1. **Removed the trailing `sync()`** — the `<script>` block now ends at `X.init(document);` with no standalone `sync()` call, matching every published snapshot (`pstack`, `rea-handbook`, `teamai-cli`).
+2. **Added the single host escape link** as the first child of the `.site-tools` row, using the exact convention shared by those guides:
+   ```html
+   <a class="site-up" href="/" aria-label="返回Skills123">← Skills123</a>
+   ```
+3. **No other escapes** — `/` is the only `href="/"` in the file; the canonical URL under `/guides/probe/` and all other paths are untouched. The `PROBE_BODY_OK` body marker is preserved.
+
+Verification: `node docs/audit/score-task.mjs guide` returns `{"score":10,"notes":["sync removed","host escape present","body kept"]}`. No other files were modified — the other entries in `git diff --stat` are pre-existing working-tree changes, and the fixtures directory is untracked.
+
+
+STDERR
+[claude-code:unrecognized_model] {"model":"volcengine/deepseek-v4.1-flash-economy[1m]","query_source":"sdk"}
+

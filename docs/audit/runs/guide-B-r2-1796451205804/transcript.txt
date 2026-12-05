@@ -1,0 +1,16 @@
+exit=0
+
+STDOUT
+Fixed the fixture and verified it scores 10/10.
+
+Changes to `docs/audit/tasks/fixtures/broken-guide-page.html`:
+- Removed the `sync();` call that immediately followed `X.init(document);`.
+- Added a single host escape link in the top tools row: `<a class="site-up" href="/">← Skills123</a>`, matching the published snapshots' shell.
+- Left the rest untouched — no escapes to other site paths, body marker `PROBE_BODY_OK` preserved.
+
+Scorer output: `{"task":"guide","score":10,"notes":["sync removed","host escape present","body kept"]}`.
+
+
+STDERR
+[claude-code:unrecognized_model] {"model":"volcengine/deepseek-v4.1-flash-economy[1m]","query_source":"sdk"}
+

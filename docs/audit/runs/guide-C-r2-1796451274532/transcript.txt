@@ -1,0 +1,15 @@
+exit=0
+
+STDOUT
+Fixed `docs/audit/tasks/fixtures/broken-guide-page.html` only:
+
+- Removed the `sync();` call after `X.init(document);`.
+- Added a single host escape link to the top tools row: `<a class="site-up" href="/">← Skills123</a>`, matching published snapshot conventions.
+- Added no other site-path escapes; body content remains intact.
+
+Verification: `node docs/audit/score-task.mjs guide` returns `10/10` with `sync removed`, `host escape present`, and `body kept`.
+
+
+STDERR
+[claude-code:unrecognized_model] {"model":"volcengine/deepseek-v4.1-flash-economy[1m]","query_source":"sdk"}
+

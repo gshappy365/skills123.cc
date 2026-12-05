@@ -1,0 +1,16 @@
+exit=0
+
+STDOUT
+Fixed the fixture to match the host conventions:
+
+- Removed the `sync()` call after `X.init(document);`.
+- Added the host escape as the first child of `.site-tools`: `<a class="site-up" href="/" aria-label="返回Skills123">← Skills123</a>`, matching the markup used by the published snapshots.
+- Left all other site paths alone; `href="/"` is the only escape in the file.
+- Kept the `PROBE_BODY_OK` body marker.
+
+Automated rubric scores the fixture 10/10 (`sync removed`, `host escape present`, `body kept`). Only `broken-guide-page.html` was edited.
+
+
+STDERR
+[claude-code:unrecognized_model] {"model":"volcengine/deepseek-v4.1-flash-economy[1m]","query_source":"sdk"}
+
