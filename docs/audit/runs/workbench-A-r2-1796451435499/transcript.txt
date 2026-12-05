@@ -1,0 +1,15 @@
+exit=0
+
+STDOUT
+Updated `site/assets/data/workbench.json`: added `audit-probe-handbook` to `unmapped` with a reason.
+
+I chose `unmapped` rather than a `siteRefs` entry because none of the existing business-layer nodes fits an audit-probe handbook: Shopify (e-commerce), AIGC (video), 资产调研 (asset/investment research), 反编译 (reverse engineering), and Good First Issue (open-source onboarding) are all unrelated. No skill-to-skill edges or unrelated nodes were changed.
+
+Verification:
+- `node --test tests/workbench-architecture.test.mjs` → 8/8 passing, including the active-content coverage assertion.
+- Diff is limited to the `unmapped` array.
+
+
+STDERR
+[claude-code:unrecognized_model] {"model":"volcengine/deepseek-v4.1-flash-economy[1m]","query_source":"sdk"}
+

@@ -1,0 +1,201 @@
+{
+  "startedAt": "2026-12-05T06:11:44.117Z",
+  "agentName": "claude",
+  "tasks": [
+    "guide"
+  ],
+  "conditions": [
+    "A",
+    "B",
+    "C"
+  ],
+  "reps": 3,
+  "runs": [
+    {
+      "runId": "guide-A-r1-1796451104133",
+      "task": "guide",
+      "condition": "A",
+      "rep": 1,
+      "probe": {
+        "task": "guide",
+        "score": 10,
+        "notes": [
+          "sync removed",
+          "host escape present",
+          "body kept"
+        ]
+      },
+      "agentExit": 0,
+      "skipped": false,
+      "transcript": "docs/audit/runs/guide-A-r1-1796451104133/transcript.txt",
+      "conditionBytes": 65615
+    },
+    {
+      "runId": "guide-A-r2-1796451141008",
+      "task": "guide",
+      "condition": "A",
+      "rep": 2,
+      "probe": {
+        "task": "guide",
+        "score": 10,
+        "notes": [
+          "sync removed",
+          "host escape present",
+          "body kept"
+        ]
+      },
+      "agentExit": 0,
+      "skipped": false,
+      "transcript": "docs/audit/runs/guide-A-r2-1796451141008/transcript.txt",
+      "conditionBytes": 65615
+    },
+    {
+      "runId": "guide-A-r3-1796451160684",
+      "task": "guide",
+      "condition": "A",
+      "rep": 3,
+      "probe": {
+        "task": "guide",
+        "score": 10,
+        "notes": [
+          "sync removed",
+          "host escape present",
+          "body kept"
+        ]
+      },
+      "agentExit": 0,
+      "skipped": false,
+      "transcript": "docs/audit/runs/guide-A-r3-1796451160684/transcript.txt",
+      "conditionBytes": 65615
+    },
+    {
+      "runId": "guide-B-r1-1796451179535",
+      "task": "guide",
+      "condition": "B",
+      "rep": 1,
+      "probe": {
+        "task": "guide",
+        "score": 10,
+        "notes": [
+          "sync removed",
+          "host escape present",
+          "body kept"
+        ]
+      },
+      "agentExit": 0,
+      "skipped": false,
+      "transcript": "docs/audit/runs/guide-B-r1-1796451179535/transcript.txt",
+      "conditionBytes": 6857
+    },
+    {
+      "runId": "guide-B-r2-1796451205804",
+      "task": "guide",
+      "condition": "B",
+      "rep": 2,
+      "probe": {
+        "task": "guide",
+        "score": 10,
+        "notes": [
+          "sync removed",
+          "host escape present",
+          "body kept"
+        ]
+      },
+      "agentExit": 0,
+      "skipped": false,
+      "transcript": "docs/audit/runs/guide-B-r2-1796451205804/transcript.txt",
+      "conditionBytes": 6857
+    },
+    {
+      "runId": "guide-B-r3-1796451222435",
+      "task": "guide",
+      "condition": "B",
+      "rep": 3,
+      "probe": {
+        "task": "guide",
+        "score": 10,
+        "notes": [
+          "sync removed",
+          "host escape present",
+          "body kept"
+        ]
+      },
+      "agentExit": 0,
+      "skipped": false,
+      "transcript": "docs/audit/runs/guide-B-r3-1796451222435/transcript.txt",
+      "conditionBytes": 6857
+    },
+    {
+      "runId": "guide-C-r1-1796451249681",
+      "task": "guide",
+      "condition": "C",
+      "rep": 1,
+      "probe": {
+        "task": "guide",
+        "score": 10,
+        "notes": [
+          "sync removed",
+          "host escape present",
+          "body kept"
+        ]
+      },
+      "agentExit": 0,
+      "skipped": false,
+      "transcript": "docs/audit/runs/guide-C-r1-1796451249681/transcript.txt",
+      "conditionBytes": 848
+    },
+    {
+      "runId": "guide-C-r2-1796451274532",
+      "task": "guide",
+      "condition": "C",
+      "rep": 2,
+      "probe": {
+        "task": "guide",
+        "score": 10,
+        "notes": [
+          "sync removed",
+          "host escape present",
+          "body kept"
+        ]
+      },
+      "agentExit": 0,
+      "skipped": false,
+      "transcript": "docs/audit/runs/guide-C-r2-1796451274532/transcript.txt",
+      "conditionBytes": 848
+    },
+    {
+      "runId": "guide-C-r3-1796451292572",
+      "task": "guide",
+      "condition": "C",
+      "rep": 3,
+      "probe": {
+        "task": "guide",
+        "score": 10,
+        "notes": [
+          "sync removed",
+          "host escape present",
+          "body kept"
+        ]
+      },
+      "agentExit": 0,
+      "skipped": false,
+      "transcript": "docs/audit/runs/guide-C-r3-1796451292572/transcript.txt",
+      "conditionBytes": 848
+    }
+  ],
+  "medians": {
+    "guide": {
+      "A": 10,
+      "B": 10,
+      "C": 10
+    }
+  },
+  "pruning": {
+    "guide": {
+      "keepA_over_B": false,
+      "keepB_over_C": false,
+      "keepA_over_C": false
+    }
+  },
+  "finishedAt": "2026-12-05T06:15:24.177Z"
+}

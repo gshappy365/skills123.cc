@@ -1,3 +1,5 @@
+> Historical packaging research archive. Not always-on agent context; open only when evaluating that upstream.
+
 # DAIR Academy Plugins 收录调研
 
 ## 结论摘要

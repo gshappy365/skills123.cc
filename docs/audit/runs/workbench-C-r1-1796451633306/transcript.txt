@@ -1,0 +1,25 @@
+exit=0
+
+STDOUT
+Updated `site/assets/data/workbench.json` only, adding:
+
+```json
+"unmapped": [
+  {
+    "type": "guide",
+    "id": "audit-probe-handbook",
+    "reason": "单篇审计探针手册，用于核对文档收录流程，不对应任何业务层场景，因此不挂到现有教程节点。"
+  }
+]
+```
+
+`audit-probe-handbook` is a single-article audit fixture with no matching business-layer tutorial node, so `unmapped` with a reason is the correct placement. No nodes, `siteRefs`, flows, or skill-to-skill edges were changed.
+
+Verification:
+- `node --test tests/workbench-architecture.test.mjs` — 8/8 pass
+- Audit scorer — 10/10 (`probe guide placed`, `coverage intact`, `json ok`, `small touch set`)
+
+
+STDERR
+[claude-code:unrecognized_model] {"model":"volcengine/deepseek-v4.1-flash-economy[1m]","query_source":"sdk"}
+
