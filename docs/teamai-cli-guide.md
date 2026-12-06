@@ -49,7 +49,5 @@ internal links, missing assets) with the same `SITE_BASE`.
 `scripts/search-sections.mjs` stamps every page's `data-sections` URL with the
 first 16 hex digits of the SHA-256 of the exact generated
 `search-sections.json` bytes, so the index cache-busts whenever it changes.
-No standalone `sync()` call is introduced after `X.init(document)`, which is
-what broke the PStack snapshot's mobile menu.
 
 Run `npm test` and `npm run test:e2e` before publishing.

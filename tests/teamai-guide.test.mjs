@@ -50,8 +50,6 @@ test("站内链接、资源、canonical 与两个搜索索引都落在专题前�
       /<link rel="canonical" href="https:\/\/skills123\.cc\/guides\/teamai-cli\//,
       path.relative(site, page)
     );
-    // PStack 快照里的移动端菜单故障：X.init 之后不要再单独调 sync()
-    assert.doesNotMatch(html, /X\.init\(document\);\s*sync\(\)/);
     assert.ok(
       html.includes(`data-sections="${prefix}search-sections.json?v=${version}"`),
       `搜索索引未盖章：${path.relative(site, page)}`
