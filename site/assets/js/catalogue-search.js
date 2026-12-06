@@ -1,4 +1,4 @@
-import { createCatalogueModel } from "./catalogue-model.js?v=20261130-1";
+import { createCatalogueModel } from "./catalogue-model.js?v=26ca8304013e";
 
 export const PACKAGE_GROUP_ORDER = Object.freeze([
   "development",
@@ -18,8 +18,6 @@ function packageHref(packageId, skillId = null) {
   return skillId ? `${base}?skill=${encodeURIComponent(skillId)}` : base;
 }
 
-// 只有 active 的技能包会出现在首页分组和全局搜索里；archived 的包保留数据与工作台页面，
-// 但不再从首页或搜索进入。
 const isListed = (pkg) => pkg.status === "active";
 
 export function buildPackageGroups(catalog) {

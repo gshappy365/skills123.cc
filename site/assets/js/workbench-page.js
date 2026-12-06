@@ -4,9 +4,8 @@ import {
   renderWorkbenchLayers,
   renderWorkbenchList,
   renderWorkbenchUnmapped,
-} from "./workbench-architecture.js?v=20261130-1";
+} from "./workbench-architecture.js?v=3001a54e003f";
 
-// 架构页有 #workbench-stack；业务列表页有 #workbench-list[data-node]。
 const elements = {
   stack: document.querySelector("#workbench-stack"),
   unmapped: document.querySelector("#workbench-unmapped"),
@@ -20,9 +19,9 @@ async function fetchJson(url) {
 
 async function loadModel() {
   const [workbench, catalog, guides] = await Promise.all([
-    fetchJson("/assets/data/workbench.json?v=20261130-1"),
-    fetchJson("/assets/data/catalog.json?v=20261115-1"),
-    fetchJson("/assets/data/guides.json?v=20261114-2"),
+    fetchJson("/assets/data/workbench.json?v=ce794b908cb7"),
+    fetchJson("/assets/data/catalog.json?v=9b9bf4fff3a5"),
+    fetchJson("/assets/data/guides.json?v=5fd41b267905"),
   ]);
   return buildWorkbenchModel(workbench, createWorkbenchLookup({ catalog, guides }));
 }

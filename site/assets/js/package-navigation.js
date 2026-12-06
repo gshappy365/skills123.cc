@@ -2,13 +2,13 @@ import {
   buildPackageGroups,
   loadPackageSkills,
   searchCatalogue,
-} from "./catalogue-search.js?v=20261130-1";
+} from "./catalogue-search.js?v=0222ccc14c8b";
 import {
   buildWorkbenchModel,
   createWorkbenchLookup,
   renderWorkbenchStrip,
   searchWorkbench,
-} from "./workbench-architecture.js?v=20261130-1";
+} from "./workbench-architecture.js?v=3001a54e003f";
 
 const state = {
   catalog: null,
@@ -199,7 +199,6 @@ function bindEvents() {
   });
 }
 
-// 数据缺失或站内引用失效时返回 null：首页在摘要条位置显示加载提示，不显示「工作台架构」搜索结果。
 function resolveWorkbench(workbench) {
   if (!workbench) return null;
   try {
@@ -211,8 +210,7 @@ function resolveWorkbench(workbench) {
 }
 
 async function renderWorkbenchStripWhenReady() {
-  // 架构条是附加信息：数据缺失、站内引用失效、请求慢或挂起，都不影响技能包目录与搜索。
-  const workbench = await fetch("/assets/data/workbench.json?v=20261130-1")
+  const workbench = await fetch("/assets/data/workbench.json?v=ce794b908cb7")
     .then((response) => response.json())
     .catch((error) => {
       console.error(error);
@@ -225,8 +223,8 @@ async function renderWorkbenchStripWhenReady() {
 
 async function init() {
   [state.catalog, state.guides] = await Promise.all([
-    fetch("/assets/data/catalog.json?v=20261115-1").then((response) => response.json()),
-    fetch("/assets/data/guides.json?v=20261114-2").then((response) => response.json()),
+    fetch("/assets/data/catalog.json?v=9b9bf4fff3a5").then((response) => response.json()),
+    fetch("/assets/data/guides.json?v=5fd41b267905").then((response) => response.json()),
   ]);
   state.packageSkills = await loadPackageSkills(state.catalog, (url) =>
     fetch(url).then((response) => response.json())

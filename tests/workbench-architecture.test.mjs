@@ -292,28 +292,16 @@ test("global search finds architecture nodes by name, vendor, layer and linked s
   assert.deepEqual(searchWorkbench(null, "codex"), []);
 });
 
-test("home page links the architecture and shares one cache version through its module graph", async () => {
-  const versionFor = (source, modulePath) =>
-    source.match(new RegExp(`${modulePath.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\?v=([^"'\\s)]+)`))?.[1];
-
-  const [home, navigation, page, pageScript] = await Promise.all([
+test("home page links the architecture page", async () => {
+  const [home, page] = await Promise.all([
     readFile(new URL("index.html", site), "utf8"),
-    readFile(new URL("assets/js/package-navigation.js", site), "utf8"),
     readFile(new URL("workbench/index.html", site), "utf8"),
-    readFile(new URL("assets/js/workbench-page.js", site), "utf8"),
   ]);
 
   assert.match(home, /<a href="\/workbench\/">工作台架构<\/a>/);
   assert.match(home, /<ol class="workbench-strip" id="workbench-layers"/);
   assert.match(home, /id="workbench-results"/);
   assert.match(home, /<section class="workbench-strip-index" id="workbench-strip"/);
-
-  const homeVersion = versionFor(home, "/assets/js/package-navigation.js");
-  assert.ok(homeVersion);
-  assert.equal(versionFor(navigation, "./workbench-architecture.js"), homeVersion);
-  assert.equal(versionFor(page, "/assets/js/workbench-page.js"), homeVersion);
-  assert.equal(versionFor(pageScript, "./workbench-architecture.js"), homeVersion);
-
   assert.match(page, /<link rel="canonical" href="https:\/\/skills123\.cc\/workbench\/">/);
   assert.match(page, /<ol class="workbench-stack" id="workbench-stack"/);
   assert.match(page, /<button type="button" id="workbench-site-toggle" aria-pressed="false">/);
