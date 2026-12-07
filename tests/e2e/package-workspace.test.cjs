@@ -552,10 +552,10 @@ test("workbench architecture renders on home and its own page", async () => {
   await page.waitForSelector("#workbench-list .package-index-row");
   assert.equal(new URL(page.url()).pathname, "/workbench/asset-research/");
   const listRows = page.locator("#workbench-list .package-index-row");
-  assert.equal(await listRows.count(), 3);
+  assert.equal(await listRows.count(), 4);
   assert.deepEqual(
     await listRows.evaluateAll((rows) => rows.map((row) => row.getAttribute("href"))),
-    ["/packages/wigolo/", "/packages/last30days/", "/packages/investment-research/"]
+    ["/packages/wigolo/", "/packages/last30days/", "/packages/investment-research/", "/packages/web-access/"]
   );
   assert.equal(await page.locator("#workbench-list").getAttribute("aria-busy"), "false");
   await listRows.nth(2).click();

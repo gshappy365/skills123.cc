@@ -74,7 +74,7 @@ test("a node with a list page leads to a page that lists its site content", asyn
 
   const html = renderWorkbenchLayers(model);
   assert.ok(html.includes('<a class="workbench-node-name" href="/workbench/asset-research/">资产调研</a>'));
-  assert.ok(html.includes('href="/workbench/asset-research/">3 项站内内容 · 查看列表 →</a>'));
+  assert.ok(html.includes('href="/workbench/asset-research/">4 项站内内容 · 查看列表 →</a>'));
 
   const list = renderWorkbenchList(model, "asset-research");
   assert.deepEqual(
@@ -117,7 +117,7 @@ test("the personal agent layer sits between IM and orchestration, and multi-link
   const harness = model.layers.find((item) => item.id === "harness");
   assert.deepEqual(
     harness.nodes.map((node) => node.id),
-    ["codex", "claude-code", "grok-build", "deepseek-harness"]
+    ["codex", "claude-code", "grok-build", "deepseek-harness", "ego-lite"]
   );
   assert.equal(findWorkbenchNode(model, "zcode"), null);
   assert.equal(findWorkbenchNode(model, "workbuddy"), null);

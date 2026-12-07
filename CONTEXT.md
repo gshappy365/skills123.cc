@@ -74,7 +74,15 @@
 
 ## 业务列表页
 
-声明了 `listPage` 的架构节点拥有的站内页面，永久路由为 `/workbench/<节点 id>/`。该节点的名称链接到这个页面而不是官网，页面按首页技能包行的样式列出节点引用的全部站内内容；节点必须至少引用一项站内内容。页面标题与说明写在该页面的静态 HTML 里，列表内容来自 `workbench.json`。目前只有业务层的「资产调研」，列出 Wigolo、Last 30 Days 和 Serenity.skill 三个技能包。
+声明了 `listPage` 的架构节点拥有的站内页面，永久路由为 `/workbench/<节点 id>/`。该节点的名称链接到这个页面而不是官网，页面按首页技能包行的样式列出节点引用的全部站内内容；节点必须至少引用一项站内内容。页面标题与说明写在该页面的静态 HTML 里，列表内容来自 `workbench.json`。目前只有业务层的「资产调研」，列出 Wigolo、Last 30 Days、Serenity.skill 和 Web Access 四个技能包。
+
+## Ego Lite 浏览器技能包
+
+收录 `citrolabs/ego-lite` 的开发场景技能包。稳定 ID 为 `ego-lite`，永久路由为 `/packages/ego-lite/`；首版固定上游快照收录 1 项技能条目 `ego-browser`。工作台挂在 Harness 层节点 `ego-lite`（官网与上游仓库双外链 + 站内技能包）。依赖本机 ego lite 桌面应用，不把桌面安装包打进本站仓库。
+
+## Web Access 联网技能包
+
+收录 `eze-is/web-access` 的研究场景技能包。稳定 ID 为 `web-access`，永久路由为 `/packages/web-access/`；首版固定上游快照收录 1 项技能条目。工作台并入业务层「资产调研」列表，不新建层节点。许可证以上游 `SKILL.md` frontmatter 的 MIT 声明为准（根目录暂无独立 LICENSE）；详情须转述自动化封号风险与 `~/.web-access/` 用户数据迁移注意。
 
 ## 层间流向
 

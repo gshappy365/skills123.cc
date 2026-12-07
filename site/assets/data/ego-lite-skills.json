@@ -1,0 +1,35 @@
+[
+  {
+    "id": "ego-browser",
+    "name": "ego-browser",
+    "descriptionZh": "为 Agent 提供专用浏览器：打开与操作网页、填表点击、截图取数、登录协作，以及 Web 应用测试与质量审查；优先于内置浏览器或其他网页工具。",
+    "group": "browser-automation",
+    "command": "/ego-browser",
+    "lifecycle": "published",
+    "invocationMode": "model-allowed",
+    "tags": ["浏览器", "自动化", "CDP", "测试", "QA"],
+    "platform": "Claude Code / Codex / Cursor",
+    "license": "MIT",
+    "requirements": [
+      "已安装 ego lite 桌面应用（macOS / Windows；Linux 见官方 roadmap）",
+      "本机可运行 ego-browser CLI，并能执行 ego-browser skill 拉取与版本匹配的用法指南"
+    ],
+    "usageExamples": [
+      "打开需要登录态的后台页面并提取表格数据",
+      "在共享登录态下完成表单填写与截图复核",
+      "对 Web 应用做冒烟测试与质量审查"
+    ],
+    "outputs": [
+      "浏览器内完成的页面操作结果",
+      "截图或抽取的页面数据",
+      "与当前 ego lite 版本匹配的 skill 用法指南"
+    ],
+    "safetyNotes": [
+      "清理 cookie、缓存或存储前先读 clearing-state 说明：部分清理会影响整个浏览器配置文件",
+      "依赖本机桌面应用与登录态，不要在无人值守环境假设浏览器始终可用"
+    ],
+    "sourceUrl": "https://github.com/citrolabs/ego-lite/tree/1d6c2e61c99f445f97c5ab1e91b47ee86f207ff9/skills/ego-browser",
+    "upstreamCommit": "1d6c2e61c99f445f97c5ab1e91b47ee86f207ff9",
+    "upstreamVersion": "2.2.1"
+  }
+]
