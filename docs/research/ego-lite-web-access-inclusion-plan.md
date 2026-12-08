@@ -1,3 +1,5 @@
+> Historical packaging research archive. Not always-on agent context; open only when evaluating that upstream.
+
 # ego-lite 与 web-access 技能包接入方案
 
 研究日期：2026-12-07  
