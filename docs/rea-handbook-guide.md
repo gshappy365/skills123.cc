@@ -45,7 +45,6 @@ Copy `dist/` into the guide root and keep `SOURCE-README.md`.
 first 16 hex digits of the SHA-256 of the exact generated
 `search-sections.json` bytes, so the index cache-busts whenever it changes.
 `scripts/verify.mjs` reports page count, dead internal links and missing assets
-under the same prefix. No standalone `sync()` call is introduced after
-`X.init(document)`, which is what broke the PStack snapshot's mobile menu.
+under the same prefix.
 
 Run `npm test` and `npm run test:e2e` before publishing.

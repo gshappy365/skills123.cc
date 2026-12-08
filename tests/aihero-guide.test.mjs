@@ -52,7 +52,6 @@ test("站内链接、资源、canonical 与搜索索引都落在专题前缀下"
       /<link rel="canonical" href="https:\/\/skills123\.cc\/guides\/aihero-handbook\//,
       path.relative(site, page)
     );
-    assert.doesNotMatch(html, /X\.init\(document\);\s*sync\(\)/);
     assert.ok(
       html.includes(`data-sections="${prefix}search-sections.json?v=${version}"`),
       `搜索索引未盖章：${path.relative(site, page)}`

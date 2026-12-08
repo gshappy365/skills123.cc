@@ -30,8 +30,8 @@ URLs work under the subpath. The page's search index URL contains the first 16
 hex digits of the SHA-256 of the exact generated `search-sections.json` bytes;
 the hash changes whenever the generated index changes. A clean build was
 compared byte-for-byte against the snapshot, excluding the separately preserved
-`SOURCE-README.md`. No standalone `sync()` call is introduced after
-`X.init(document)`; such a call breaks initialization in the PStack snapshot.
+`SOURCE-README.md`.
+
 Run `npm test` and `npm run test:e2e` before publishing.
 
 The top bar carries the same host link as the other guides

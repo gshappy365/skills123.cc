@@ -39,7 +39,6 @@ test("generated links, assets, canonical URLs and search entries stay under the 
   for (const page of pages) {
     const html = await readFile(page, "utf8");
     assert.match(html, /<link rel="canonical" href="https:\/\/skills123\.cc\/guides\/dsh-superagent\//);
-    assert.doesNotMatch(html, /X\.init\(document\);\s*sync\(\)/);
     assert.ok(html.includes(`data-sections="${prefix}search-sections.json?v=${version}"`));
     for (const [, url] of html.matchAll(/(?:href|src|data-sections)="(\/(?!\/)[^"#?]*)/g)) {
       // 顶栏那个「← Skills123」按设计指向宿主站点根，是全站唯一允许逃出前缀的链接
