@@ -3,12 +3,12 @@ import {
   createReadingUrl,
   derivePackageWorkspaceState,
   getPackageWorkspaceNavigationFromUrl,
-} from "./package-workspace-state.js?v=20261114-1";
-import { createPackageWorkspaceModel } from "./catalogue-model.js?v=20261114-1";
+} from "./package-workspace-state.js?v=7ed9fa67dac5";
+import { createPackageWorkspaceModel } from "./catalogue-model.js?v=26ca8304013e";
 import {
   createSkillRelationshipGraph,
   skillRelationshipGraphSvg,
-} from "./skill-relationship-graph.js?v=20261114-1";
+} from "./skill-relationship-graph.js?v=09bd4e12c6ba";
 const packageId = document.body.dataset.packageId;
 const workspaceInput = {
   packageId,
@@ -373,7 +373,7 @@ async function init() {
     if (!response.ok) throw new Error(`Unable to load ${url}: ${response.status}`);
     return response.json();
   };
-  const catalog = await fetchJson("/assets/data/catalog.json?v=20261028-1");
+  const catalog = await fetchJson("/assets/data/catalog.json?v=9b9bf4fff3a5");
   const workspace = await createPackageWorkspaceModel(catalog, packageId, fetchJson);
   packageData = workspace.package;
   skills = workspace.skills;
