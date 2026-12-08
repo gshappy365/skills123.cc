@@ -1,0 +1,20 @@
+{
+  "runId": "workbench-C-r2-1796451666369",
+  "task": "workbench",
+  "condition": "C",
+  "rep": 2,
+  "probe": {
+    "task": "workbench",
+    "score": 10,
+    "notes": [
+      "probe guide placed",
+      "coverage intact",
+      "json ok / no bogus packages",
+      "small touch set"
+    ]
+  },
+  "agentExit": 0,
+  "skipped": false,
+  "transcript": "docs/audit/runs/workbench-C-r2-1796451666369/transcript.txt",
+  "conditionBytes": 848
+}

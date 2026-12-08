@@ -1,0 +1,19 @@
+{
+  "runId": "guide-B-r3-1796451222435",
+  "task": "guide",
+  "condition": "B",
+  "rep": 3,
+  "probe": {
+    "task": "guide",
+    "score": 10,
+    "notes": [
+      "sync removed",
+      "host escape present",
+      "body kept"
+    ]
+  },
+  "agentExit": 0,
+  "skipped": false,
+  "transcript": "docs/audit/runs/guide-B-r3-1796451222435/transcript.txt",
+  "conditionBytes": 6857
+}

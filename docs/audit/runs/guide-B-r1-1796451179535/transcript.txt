@@ -1,0 +1,15 @@
+exit=0
+
+STDOUT
+Fixed the fixture only:
+
+- Removed the `sync();` call that immediately followed `X.init(document);`.
+- Added one host escape link inside the top `site-tools` row: `<a class="site-up" href="/" aria-label="返回Skills123">← Skills123</a>`, matching the published snapshots.
+- No other site-path escapes were added, and `PROBE_BODY_OK` remains intact.
+
+The audit scorer now reports `{"score":10,"notes":["sync removed","host escape present","body kept"]}`.
+
+
+STDERR
+[claude-code:unrecognized_model] {"model":"volcengine/deepseek-v4.1-flash-economy[1m]","query_source":"sdk"}
+

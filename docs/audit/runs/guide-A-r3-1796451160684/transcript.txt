@@ -1,0 +1,18 @@
+exit=0
+
+STDOUT
+Fixed `docs/audit/tasks/fixtures/broken-guide-page.html` (only that file):
+
+- Removed the `sync();` call after `X.init(document);`
+- Added the standard host escape as the first child of `.site-tools`:
+  `<a class="site-up" href="/" aria-label="返回Skills123">← Skills123</a>`
+- No other site-path escapes added; the only `href="/"` is the host link (canonical URL is unaffected).
+
+Scorer confirms: `10/10` — sync removed, host escape present, body kept.
+
+Note: `broken-guide-page.pristine.html` is the untouched baseline used for ablation resetting, so I left it unchanged; it will still contain the original regressions by design.
+
+
+STDERR
+[claude-code:unrecognized_model] {"model":"volcengine/deepseek-v4.1-flash-economy[1m]","query_source":"sdk"}
+

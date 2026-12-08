@@ -1,0 +1,16 @@
+exit=0
+
+STDOUT
+Updated `site/assets/data/workbench.json`: `audit-probe-handbook` is now the sole `unmapped` entry, with a reason explaining why it wasn't attached to a business node.
+
+I chose `unmapped` because the guide only carries a name/path (no description or tags), and none of the existing business-layer nodes is about auditing/probes: Shopify (e-commerce), AI Marketing, AIGC (video), 资产调研 (research), 反编译 (reverse engineering), CAD, and Good First Issue (open-source onboarding). Forcing it onto one of those would mislabel the content, so registering it as unmapped is the honest fit.
+
+No other nodes, siteRefs, flows, or packages were touched, and no skill-to-skill edges were introduced. Validation:
+
+- `workbench.json` parses as valid JSON.
+- `node --test tests/workbench-architecture.test.mjs` → 8/8 passing, including the "every active package and guide is placed in the architecture" coverage check and the unmapped-reason rendering check.
+
+
+STDERR
+[claude-code:unrecognized_model] {"model":"volcengine/deepseek-v4.1-flash-economy[1m]","query_source":"sdk"}
+

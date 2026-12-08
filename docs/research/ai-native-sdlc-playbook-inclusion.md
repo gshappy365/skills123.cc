@@ -1,3 +1,5 @@
+> Historical packaging research archive. Not always-on agent context; open only when evaluating that upstream.
+
 # AI 原生 SDLC 实战手册接入说明
 
 研究/落地日期：2026-12-08
