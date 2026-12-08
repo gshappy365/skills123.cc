@@ -34,10 +34,17 @@ test("专题可从首页进入，并保留界面组件的许可声明", async ()
   assert.equal(entry.href, prefix);
   assert.equal(entry.label, "整理与归档");
   assert.equal(entry.articleCount, 1);
-  const node = workbench.layers
-    .find((layer) => layer.id === "composition")
-    .nodes.find((item) => item.id === "ai-native-sdlc");
-  assert.deepEqual(node.siteRefs, [{ type: "guide", id: "ai-native-sdlc-playbook" }]);
+  assert.equal(
+    workbench.layers.find((layer) => layer.id === "composition").nodes.some((item) => item.id === "ai-native-sdlc"),
+    false
+  );
+  assert.deepEqual(workbench.unmapped, []);
+  assert.ok(
+    workbench.layers
+      .find((layer) => layer.id === "composition")
+      .nodes.find((item) => item.id === "mattpocock-skills")
+      .siteRefs.some((ref) => ref.type === "guide" && ref.id === "ai-native-sdlc-playbook")
+  );
   assert.match(readme, /PolyForm Noncommercial|xxd\/LICENSE/);
   assert.match(license, /PolyForm Noncommercial License 1\.0\.0/);
 });

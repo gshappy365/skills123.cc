@@ -12,7 +12,7 @@
 
 | 上游 | 建议稳定 id | 形态 | 任务场景 | 工作台 |
 |---|---|---|---|---|
-| [citrolabs/ego-lite](https://github.com/citrolabs/ego-lite) | `ego-lite` | 技能包 | `development` | **Harness 层**新建节点 `ego-lite` |
+| [citrolabs/ego-lite](https://github.com/citrolabs/ego-lite) | `ego-lite` | 技能包 | `research` | **业务层「资产调研」**追加 `siteRefs`（已从 Harness 层迁出） |
 | [eze-is/web-access](https://github.com/eze-is/web-access) | `web-access` | 技能包 | `research` | **业务层「资产调研」**追加 `siteRefs` |
 
 不收录为专题知识库：主体不是连读教程（ego 虽有 https://lite.ego.app/document/，主物是浏览器产品 + Skill）。
@@ -44,7 +44,7 @@
 | 技能方向（包内） | 单一方向即可，如「浏览器自动化」 |
 | 平台文案 | Claude Code / Codex / Cursor 等（以 README「any agent CLI」为准，落地时对照 install 文档） |
 | 外部依赖 | 需安装 **ego lite 桌面应用**（macOS / Windows；Linux 在官方 roadmap）；Skill 通过 `ego-browser` CLI 驱动 |
-| workbench 节点 | Harness 层 `ego-lite`：多链接带 label——官网 `https://lite.ego.app`、上游仓库；`siteRefs: [{type:package,id:ego-lite}]` |
+| workbench 节点 | 并入业务层「资产调研」`siteRefs`（与 web-access 等并列）；不再单独占 Harness 层节点 |
 | scenario 选择理由 | 面向编码 Agent 的浏览器运行时与 skill，归 **development**；不进 research（那是情报/调研技能族） |
 
 ### web-access

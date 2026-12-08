@@ -10,7 +10,7 @@
 - 稳定 id：`ai-native-sdlc-playbook`
 - 路由：`/guides/ai-native-sdlc-playbook/`
 - HTML 壳：精简 xxd（左栏本页 H2/H3 目录，无右栏）；对比过 Shopify 文章页壳后选定。
-- 工作台：Skill 组合层节点 `ai-native-sdlc`
+- 工作台：不再单独占 Skill 组合层节点；专题挂在 `mattpocock-skills` 的 `siteRefs`，首页仍可进入
 - 开篇视频：X `dotey/status/.../video/2` 本地 720p 快照，页内可点播
 
 ## 重建

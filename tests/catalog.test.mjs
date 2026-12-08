@@ -16,7 +16,7 @@ test("new upstream libraries preserve their package placement and snapshots", as
     wigolo: ["research", 11, "unconfirmed", "56da0c80d52bba51cc428545f468ec0dbd6651c3", "active"],
     last30days: ["research", 1, "MIT", "a22c8e7576c2c69885b895002cc15968cd4cb25a", "active"],
     "web-access": ["research", 1, "MIT", "d173a75978ceb2c63fa0b27f7408cd2bf7fe4310", "active"],
-    "ego-lite": ["development", 1, "MIT", "1d6c2e61c99f445f97c5ab1e91b47ee86f207ff9", "active"],
+    "ego-lite": ["research", 1, "MIT", "1d6c2e61c99f445f97c5ab1e91b47ee86f207ff9", "active"],
     // Waza 已从首页下架，数据与工作台页面保留，状态改记为 archived
     waza: ["development", 8, "MIT", "9c97ccb6d96e776bf814e27498d0afc0ed3d1e94", "archived"],
   };
