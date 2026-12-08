@@ -406,6 +406,24 @@
               "id": "pstack"
             }
           ]
+        },
+        {
+          "id": "ai-native-sdlc",
+          "name": "AI-native SDLC",
+          "vendor": "Anthropic",
+          "detail": "围绕 Claude 重构软件开发生命周期：规划到维护的六阶段实践打法与产物闭环。",
+          "links": [
+            {
+              "label": "英文原文",
+              "href": "https://claude.com/resources/articles/the-ai-native-sdlc-playbook"
+            }
+          ],
+          "siteRefs": [
+            {
+              "type": "guide",
+              "id": "ai-native-sdlc-playbook"
+            }
+          ]
         }
       ]
     },

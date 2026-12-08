@@ -182,5 +182,21 @@
       "Hacktoberfest",
       "新手友好"
     ]
+  },
+  {
+    "id": "ai-native-sdlc-playbook",
+    "name": "AI 原生 SDLC 实战手册",
+    "description": "Anthropic 的 AI 原生软件开发生命周期中文译本：从规划到维护的六阶段实践打法与产物闭环。",
+    "label": "整理与归档",
+    "articleCount": 1,
+    "topicCount": 1,
+    "href": "/guides/ai-native-sdlc-playbook/",
+    "tags": [
+      "AI-native SDLC",
+      "Anthropic",
+      "Claude Code",
+      "软件生命周期",
+      "Agent"
+    ]
   }
 ]
