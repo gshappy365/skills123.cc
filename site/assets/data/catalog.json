@@ -402,7 +402,7 @@
     {
       "id": "ego-lite",
       "name": "Ego Lite 浏览器技能包",
-      "scenario": "development",
+      "scenario": "research",
       "description": "为编码 Agent 提供专用浏览器运行时与 ego-browser 技能：隔离空间、共享登录态、用 JS 工具驱动页面。",
       "skillCount": 1,
       "tags": [

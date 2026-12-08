@@ -48,7 +48,7 @@
         {
           "id": "asset-research",
           "name": "资产调研",
-          "detail": "围绕资产做多源调研：网页情报、近况趋势、联网浏览器取证和供应链瓶颈投研。",
+          "detail": "围绕资产做多源调研：网页情报、近况趋势、联网/浏览器取证和供应链瓶颈投研。",
           "listPage": true,
           "siteRefs": [
             {
@@ -66,6 +66,10 @@
             {
               "type": "package",
               "id": "web-access"
+            },
+            {
+              "type": "package",
+              "id": "ego-lite"
             }
           ]
         },
@@ -212,23 +216,6 @@
           ]
         },
         {
-          "id": "first-tree",
-          "name": "first-tree",
-          "vendor": "first-tree-ai",
-          "detail": "以团队共享上下文为核心的 Agent 工作区。",
-          "links": [
-            {
-              "href": "https://github.com/first-tree-ai/first-tree"
-            }
-          ],
-          "siteRefs": [
-            {
-              "type": "guide",
-              "id": "first-tree-handbook"
-            }
-          ]
-        },
-        {
           "id": "dsh-superagent",
           "name": "dsh-superagent",
           "vendor": "deepseek",
@@ -246,12 +233,13 @@
           ]
         },
         {
-          "id": "raft",
-          "name": "raft.build",
-          "detail": "人类与 Agent 共用的工作区，Agent 以队友身份认领和交接任务。",
+          "id": "mira",
+          "name": "Mira",
+          "vendor": "Mirasim",
+          "detail": "多人一起指挥编码智能体的协作工作台：并行调度多种 Agent，上下文留在本机文件里。",
           "links": [
             {
-              "href": "https://raft.build/"
+              "href": "https://mirasim.ai/zh"
             }
           ]
         },
@@ -269,6 +257,10 @@
             {
               "type": "guide",
               "id": "teamai-cli"
+            },
+            {
+              "type": "guide",
+              "id": "first-tree-handbook"
             }
           ]
         },
@@ -277,9 +269,17 @@
           "name": "Good First Issue",
           "detail": "为开源新手收集仍开放、无人认领的 good first issue，用难度、时长与维护者响应速度帮你挑第一条贡献。",
           "links": [
-            { "label": "官网", "href": "https://www.goodfirstissue.org/" }
+            {
+              "label": "官网",
+              "href": "https://www.goodfirstissue.org/"
+            }
           ],
-          "siteRefs": [{ "type": "guide", "id": "gfi-handbook" }]
+          "siteRefs": [
+            {
+              "type": "guide",
+              "id": "gfi-handbook"
+            }
+          ]
         }
       ]
     },
@@ -333,28 +333,6 @@
               "href": "https://www.deepseek.com/en/harness/"
             }
           ]
-        },
-        {
-          "id": "ego-lite",
-          "name": "Ego Lite",
-          "vendor": "Citrolabs",
-          "detail": "人与 Agent 并行使用的浏览器：Agent 在独立空间自动化，可继承本机登录态。",
-          "links": [
-            {
-              "label": "官网",
-              "href": "https://lite.ego.app"
-            },
-            {
-              "label": "上游仓库",
-              "href": "https://github.com/citrolabs/ego-lite"
-            }
-          ],
-          "siteRefs": [
-            {
-              "type": "package",
-              "id": "ego-lite"
-            }
-          ]
         }
       ]
     },
@@ -383,6 +361,10 @@
             {
               "type": "guide",
               "id": "aihero-handbook"
+            },
+            {
+              "type": "guide",
+              "id": "ai-native-sdlc-playbook"
             }
           ]
         },
@@ -404,24 +386,6 @@
             {
               "type": "guide",
               "id": "pstack"
-            }
-          ]
-        },
-        {
-          "id": "ai-native-sdlc",
-          "name": "AI-native SDLC",
-          "vendor": "Anthropic",
-          "detail": "围绕 Claude 重构软件开发生命周期：规划到维护的六阶段实践打法与产物闭环。",
-          "links": [
-            {
-              "label": "英文原文",
-              "href": "https://claude.com/resources/articles/the-ai-native-sdlc-playbook"
-            }
-          ],
-          "siteRefs": [
-            {
-              "type": "guide",
-              "id": "ai-native-sdlc-playbook"
             }
           ]
         }
@@ -462,7 +426,21 @@
           "id": "model-comparisons",
           "name": "模型对比",
           "detail": "2026-11 主流大模型横评：28 款模型的综合、编程、长程 Agent、前端与成本对比。",
-          "links": [{ "href": "https://skills123.cc/workbench/model-comparisons/" }]
+          "links": [
+            {
+              "href": "https://skills123.cc/workbench/model-comparisons/"
+            }
+          ]
+        },
+        {
+          "id": "translation-accuracy",
+          "name": "精翻大模型评测",
+          "detail": "五大模型英译中准确度对比：以 Anthropic AI-native SDLC Playbook 长文实测原意保真、术语一致与防漏译。",
+          "links": [
+            {
+              "href": "https://skills123.cc/workbench/translation-accuracy/"
+            }
+          ]
         }
       ]
     }

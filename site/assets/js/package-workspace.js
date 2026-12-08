@@ -373,7 +373,7 @@ async function init() {
     if (!response.ok) throw new Error(`Unable to load ${url}: ${response.status}`);
     return response.json();
   };
-  const catalog = await fetchJson("/assets/data/catalog.json?v=9dc06f5a4f71");
+  const catalog = await fetchJson("/assets/data/catalog.json?v=1ef12414be6f");
   const workspace = await createPackageWorkspaceModel(catalog, packageId, fetchJson);
   packageData = workspace.package;
   skills = workspace.skills;

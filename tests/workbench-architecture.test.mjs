@@ -79,7 +79,7 @@ test("a node with a list page leads to a page that lists its site content", asyn
 
   const html = renderWorkbenchLayers(model);
   assert.ok(html.includes('<a class="workbench-node-name" href="/workbench/asset-research/">资产调研</a>'));
-  assert.ok(html.includes('href="/workbench/asset-research/">4 项站内内容 · 查看列表 →</a>'));
+  assert.ok(html.includes('href="/workbench/asset-research/">5 项站内内容 · 查看列表 →</a>'));
 
   const list = renderWorkbenchList(model, "asset-research");
   assert.deepEqual(
@@ -118,11 +118,31 @@ test("the personal agent layer sits between IM and orchestration, and multi-link
   assert.deepEqual(layer.nodes.map((node) => node.id), ["muse", "grok-bot", "chatgpt-gpts"]);
   assert.equal(findWorkbenchNode(model, "chatgpt-gpts").name, "ChatGPT dots");
 
-  // Harness 层收录 Claude Code 与 Grok Build，不再列出 Zcode 与 Workbuddy。
+  // Harness 层收录 Claude Code 与 Grok Build，不再列出 Zcode、Workbuddy 与 Ego Lite。
   const harness = model.layers.find((item) => item.id === "harness");
   assert.deepEqual(
     harness.nodes.map((node) => node.id),
-    ["codex", "claude-code", "grok-build", "deepseek-harness", "ego-lite"]
+    ["codex", "claude-code", "grok-build", "deepseek-harness"]
+  );
+  assert.equal(findWorkbenchNode(model, "ego-lite"), null);
+  assert.ok(
+    findWorkbenchNode(model, "asset-research").siteLinks.some((link) => link.href === "/packages/ego-lite/")
+  );
+  assert.equal(findWorkbenchNode(model, "first-tree"), null);
+  assert.equal(findWorkbenchNode(model, "ai-native-sdlc"), null);
+  assert.equal(findWorkbenchNode(model, "raft"), null);
+  assert.equal(findWorkbenchNode(model, "mira").links[0].href, "https://mirasim.ai/zh");
+  assert.ok(
+    findWorkbenchNode(model, "teamai-cli").siteLinks.some((link) => link.href === "/guides/first-tree-handbook/")
+  );
+  assert.ok(
+    findWorkbenchNode(model, "mattpocock-skills").siteLinks.some(
+      (link) => link.href === "/guides/ai-native-sdlc-playbook/"
+    )
+  );
+  assert.equal(
+    findWorkbenchNode(model, "translation-accuracy").links[0].href,
+    "https://skills123.cc/workbench/translation-accuracy/"
   );
   assert.equal(findWorkbenchNode(model, "zcode"), null);
   assert.equal(findWorkbenchNode(model, "workbuddy"), null);

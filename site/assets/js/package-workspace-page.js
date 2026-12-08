@@ -70,4 +70,4 @@ app.innerHTML = `
     </div>
   </template>`;
 
-await import("./package-workspace.js?v=6f6ae178f486");
+await import("./package-workspace.js?v=b2bdeee0d0f7");
