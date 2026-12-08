@@ -95,3 +95,7 @@
 ## 专题知识库的归档源码
 
 `docs/<专题>-source/` 保存生成该专题静态页面的源码（`source/`）与逐文件 SHA-256 清单（`source-sha256.txt`）。清单不含 `node_modules/`、`dist/`、`.astro/` 这三类只在本机出现的目录，单测按清单逐字节核对，所以源码里的生成文件（如 `content/site-index.json`）不能写入时间戳之类的易变字段。
+
+## AI 原生 SDLC 实战手册
+
+收录 Anthropic《The AI-native SDLC playbook》中文译本的专题知识库。稳定 ID 为 `ai-native-sdlc-playbook`，永久路由为 `/guides/ai-native-sdlc-playbook/`，标签为「整理与归档」。页面壳采用精简 xxd 形态：左栏展示本页详细目录，无右栏；开篇可用页内 `<video>` 播放对应讲解视频。工作台挂在 Skill 组合层节点 `ai-native-sdlc`。
