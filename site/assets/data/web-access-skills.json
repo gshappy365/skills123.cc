@@ -1,0 +1,47 @@
+[
+  {
+    "id": "web-access",
+    "name": "web-access",
+    "descriptionZh": "所有联网操作经由此技能处理：搜索、网页抓取、登录后操作、动态渲染页面与社交媒体取证；自动选择通道、并行分治，并在用户目录积累站点经验。",
+    "group": "network-access",
+    "command": "/web-access",
+    "lifecycle": "published",
+    "invocationMode": "model-allowed",
+    "tags": ["联网", "CDP", "浏览器", "搜索", "抓取"],
+    "platform": "Claude Code / Cursor / Codex / Gemini CLI",
+    "license": "MIT",
+    "requirements": [
+      "Node.js 22+（原生 WebSocket）",
+      "本机已安装 Chromium 内核浏览器，并以 CDP 可供连接",
+      "用户数据位于 ~/.web-access/（config.env 与站点经验）；从旧版升级前先按上游迁移说明备份"
+    ],
+    "environmentVariables": [
+      {
+        "name": "WEB_ACCESS_BROWSER",
+        "description": "浏览器用户数据目录路径（含 Local State 的那一层），写入 ~/.web-access/config.env"
+      },
+      {
+        "name": "WEB_ACCESS_CDP_PORT",
+        "description": "可选：为日常浏览器显式指定已核对的 CDP 端口，避免自动猜测"
+      }
+    ],
+    "usageExamples": [
+      "搜索并综合近况网页证据",
+      "抓取需登录或动态渲染的页面内容",
+      "在真实浏览器里完成网络交互与取证"
+    ],
+    "outputs": [
+      "搜索或抓取得到的网页内容与摘要",
+      "经 CDP 完成的页面操作结果",
+      "写入 ~/.web-access/ 的站点经验（若任务产生）"
+    ],
+    "safetyNotes": [
+      "许可证以 SKILL.md frontmatter 的 MIT 声明为准（上游仓库根目录暂无独立 LICENSE 文件）",
+      "部分站点对自动化敏感，存在封号或风控风险；按上游温馨提示谨慎操作",
+      "npx skills update 会先删再装 skill 目录：升级前务必迁移 ~/.web-access/ 用户数据"
+    ],
+    "sourceUrl": "https://github.com/eze-is/web-access/blob/d173a75978ceb2c63fa0b27f7408cd2bf7fe4310/SKILL.md",
+    "upstreamCommit": "d173a75978ceb2c63fa0b27f7408cd2bf7fe4310",
+    "upstreamVersion": "2.6.0"
+  }
+]

@@ -280,6 +280,47 @@
       }
     },
     {
+      "id": "web-access",
+      "name": "Web Access 联网技能包",
+      "scenario": "research",
+      "description": "给本机 Agent 补齐联网策略与 CDP 浏览器操作：自动选择搜索/抓取通道、并行分治，并积累站点经验。",
+      "skillCount": 1,
+      "tags": [
+        "联网",
+        "CDP",
+        "浏览器",
+        "搜索",
+        "Agent Skill"
+      ],
+      "status": "active",
+      "installCommand": "npx -y skills add eze-is/web-access",
+      "platform": "Claude Code / Cursor / Codex / Gemini CLI",
+      "license": "MIT",
+      "source": {
+        "name": "eze-is/web-access",
+        "url": "https://github.com/eze-is/web-access",
+        "commit": "d173a75978ceb2c63fa0b27f7408cd2bf7fe4310",
+        "syncedAt": "2026-12-07"
+      },
+      "groups": [
+        "联网调度"
+      ],
+      "workspace": {
+        "skillsUrl": "/assets/data/web-access-skills.json",
+        "eyebrow": "WEB ACCESS AGENT SKILL",
+        "groupFacetLabel": "技能方向",
+        "groupLabels": {
+          "network-access": "联网调度"
+        },
+        "lifecycleLabels": {
+          "published": "已发布"
+        },
+        "invocationModeLabels": {
+          "model-allowed": "自然语言触发"
+        }
+      }
+    },
+    {
       "id": "founder-project-evaluator",
       "name": "Founder Project Evaluator 创业项目评估技能包",
       "scenario": "research",
@@ -349,6 +390,47 @@
           "thinking-learning": "思考学习",
           "research-writing": "研究写作",
           "interface-design": "界面设计"
+        },
+        "lifecycleLabels": {
+          "published": "已发布"
+        },
+        "invocationModeLabels": {
+          "model-allowed": "自然语言触发"
+        }
+      }
+    },
+    {
+      "id": "ego-lite",
+      "name": "Ego Lite 浏览器技能包",
+      "scenario": "development",
+      "description": "为编码 Agent 提供专用浏览器运行时与 ego-browser 技能：隔离空间、共享登录态、用 JS 工具驱动页面。",
+      "skillCount": 1,
+      "tags": [
+        "浏览器",
+        "Agent",
+        "自动化",
+        "ego-browser",
+        "CDP"
+      ],
+      "status": "active",
+      "installCommand": "npx -y skills add citrolabs/ego-lite",
+      "platform": "Claude Code / Codex / Cursor",
+      "license": "MIT",
+      "source": {
+        "name": "citrolabs/ego-lite",
+        "url": "https://github.com/citrolabs/ego-lite",
+        "commit": "1d6c2e61c99f445f97c5ab1e91b47ee86f207ff9",
+        "syncedAt": "2026-12-07"
+      },
+      "groups": [
+        "浏览器自动化"
+      ],
+      "workspace": {
+        "skillsUrl": "/assets/data/ego-lite-skills.json",
+        "eyebrow": "EGO LITE AGENT BROWSER",
+        "groupFacetLabel": "技能方向",
+        "groupLabels": {
+          "browser-automation": "浏览器自动化"
         },
         "lifecycleLabels": {
           "published": "已发布"

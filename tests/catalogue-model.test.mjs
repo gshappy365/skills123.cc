@@ -18,8 +18,10 @@ test("catalogue model loads and validates every package through one boundary", a
     "/assets/data/research-skills.json": await readJson("research-skills.json"),
     "/assets/data/wigolo-skills.json": await readJson("wigolo-skills.json"),
     "/assets/data/last30days-skills.json": await readJson("last30days-skills.json"),
+    "/assets/data/web-access-skills.json": await readJson("web-access-skills.json"),
     "/assets/data/waza-skills.json": await readJson("waza-skills.json"),
     "/assets/data/founder-project-evaluator-skills.json": await readJson("founder-project-evaluator-skills.json"),
+    "/assets/data/ego-lite-skills.json": await readJson("ego-lite-skills.json"),
   };
   const model = await createCatalogueModel(catalog, async (url) => sources[url]);
   assert.deepEqual(Object.keys(model.packageSkills), [
@@ -29,16 +31,20 @@ test("catalogue model loads and validates every package through one boundary", a
     "investment-research",
     "wigolo",
     "last30days",
+    "web-access",
     "founder-project-evaluator",
     "waza",
+    "ego-lite",
   ]);
   assert.equal(getPackageWorkspaceModel(model, "development").skills.length, 37);
   assert.equal(getPackageWorkspaceModel(model, "pstack").skills.length, 51);
   assert.equal(getPackageWorkspaceModel(model, "addyosmani-agent-skills").skills.length, 25);
   assert.equal(getPackageWorkspaceModel(model, "wigolo").skills.length, 11);
   assert.equal(getPackageWorkspaceModel(model, "last30days").skills.length, 1);
+  assert.equal(getPackageWorkspaceModel(model, "web-access").skills.length, 1);
   assert.equal(getPackageWorkspaceModel(model, "waza").skills.length, 8);
   assert.equal(getPackageWorkspaceModel(model, "founder-project-evaluator").skills.length, 1);
+  assert.equal(getPackageWorkspaceModel(model, "ego-lite").skills.length, 1);
 });
 test("catalogue boundary rejects a skill whose group has no package label", async () => {
   const catalog = {

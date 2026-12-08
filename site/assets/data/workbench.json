@@ -48,7 +48,7 @@
         {
           "id": "asset-research",
           "name": "资产调研",
-          "detail": "围绕资产做多源调研：网页情报、近况趋势和供应链瓶颈投研。",
+          "detail": "围绕资产做多源调研：网页情报、近况趋势、联网浏览器取证和供应链瓶颈投研。",
           "listPage": true,
           "siteRefs": [
             {
@@ -62,6 +62,10 @@
             {
               "type": "package",
               "id": "investment-research"
+            },
+            {
+              "type": "package",
+              "id": "web-access"
             }
           ]
         },
@@ -327,6 +331,28 @@
           "links": [
             {
               "href": "https://www.deepseek.com/en/harness/"
+            }
+          ]
+        },
+        {
+          "id": "ego-lite",
+          "name": "Ego Lite",
+          "vendor": "Citrolabs",
+          "detail": "人与 Agent 并行使用的浏览器：Agent 在独立空间自动化，可继承本机登录态。",
+          "links": [
+            {
+              "label": "官网",
+              "href": "https://lite.ego.app"
+            },
+            {
+              "label": "上游仓库",
+              "href": "https://github.com/citrolabs/ego-lite"
+            }
+          ],
+          "siteRefs": [
+            {
+              "type": "package",
+              "id": "ego-lite"
             }
           ]
         }
