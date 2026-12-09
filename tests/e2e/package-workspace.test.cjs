@@ -302,27 +302,23 @@ test("research package uses the shared workspace and exposes Serenity reading co
   assert.equal(await page.locator(".skill-row").count(), 1);
   await page.close();
 });
-test("Shopify 专题在全局搜索中只显示入口，专题内搜索正确隐藏文章", async () => {
+test("Shopify 专题在全局搜索中只显示入口，专题内搜索可直达文章", async () => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   await page.goto(`${baseUrl}/`, { waitUntil: "networkidle" });
   await page.getByPlaceholder("搜索技能包、技能或 /command").fill("Liquid");
   assert.equal(await page.locator(".catalogue-result.guide-result").count(), 1);
   await page.locator(".catalogue-result.guide-result").click();
   await page.waitForLoadState("networkidle");
-  assert.equal(await page.locator("[data-guide-card]").count(), 157);
-  await page.getByPlaceholder("搜索 Shopify、SEO、Liquid…").fill("SEO");
-  const visibleCards = page.locator("[data-guide-card]:visible");
-  assert.ok((await visibleCards.count()) > 0);
-  assert.ok((await visibleCards.count()) < 157);
-  await assert.doesNotReject(
-    page.getByText("Shopify Google SEO 完全指南", { exact: true }).waitFor()
-  );
-  assert.equal(
-    await page.locator("[data-guide-card][hidden]").first().evaluate(
-      (node) => getComputedStyle(node).display
-    ),
-    "none"
-  );
+  assert.equal(new URL(page.url()).pathname, "/guides/shopify-handbook/");
+  await page.locator("#site-search").click();
+  await page.getByPlaceholder("搜教程、专题、工具、问题……").fill("Google SEO");
+  await page
+    .getByRole("option")
+    .filter({ hasText: "Shopify Google SEO 完全指南" })
+    .first()
+    .click();
+  await page.waitForURL(/\/guides\/shopify-handbook\/.+\/$/);
+  assert.match(await page.locator("h1").first().innerText(), /SEO/);
   assert.equal(
     await page.evaluate(
       () => document.documentElement.scrollWidth > document.documentElement.clientWidth
@@ -336,9 +332,9 @@ test("Shopify 深层技术文章可直达并保留代码与表格阅读结构", 
   await page.goto(`${baseUrl}/guides/shopify-handbook/liquid/getting-started/`, {
     waitUntil: "networkidle",
   });
-  assert.match(await page.locator(".guide-article h1").innerText(), /Liquid/);
-  assert.ok((await page.locator(".article-content pre code").count()) > 0);
-  assert.ok((await page.locator(".article-content table").count()) > 0);
+  assert.match(await page.locator("h1").first().innerText(), /Liquid/);
+  assert.ok((await page.locator(".xxd-prose pre code").count()) > 0);
+  assert.ok((await page.locator(".xxd-prose table").count()) > 0);
   assert.equal(
     await page.evaluate(
       () => document.documentElement.scrollWidth > document.documentElement.clientWidth
