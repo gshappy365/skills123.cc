@@ -10,15 +10,14 @@ app.innerHTML = `
       <a href="/packages/">技能包总览</a>
       <strong>技能目录</strong>
     </nav>
-    <p class="workspace-count"><strong id="total-count">--</strong><small>SKILLS</small></p>
+    <p class="workspace-count"><strong id="total-count">--</strong><small>项技能</small></p>
   </header>
   <div class="package-install-banner" id="package-install" hidden></div>
 
   <main class="workspace-shell" aria-busy="true">
     <aside class="workspace-filters" aria-labelledby="filters-title">
       <div class="workspace-section-head">
-        <span>01</span>
-        <div><small>FILTER</small><h1 id="filters-title">筛选技能</h1></div>
+        <h1 id="filters-title">筛选技能</h1>
       </div>
       <div class="filter-surface">
         <label class="workspace-search">
@@ -38,8 +37,7 @@ app.innerHTML = `
 
     <section class="workspace-directory" aria-labelledby="directory-title">
       <div class="workspace-section-head directory-head">
-        <span>02</span>
-        <div><small>CATALOGUE</small><h2 id="directory-title">技能目录</h2></div>
+        <h2 id="directory-title">技能目录</h2>
         <div class="view-toggle" role="group" aria-label="切换技能目录视图">
           <button type="button" id="view-directory" aria-pressed="true">目录</button>
           <button type="button" id="view-graph" aria-pressed="false">关系图</button>
@@ -64,10 +62,9 @@ app.innerHTML = `
 
   <template id="detail-empty-template">
     <div class="detail-empty">
-      <p class="detail-eyebrow">SELECTED SKILL</p>
       <h2 id="detail-title">等待选择</h2>
       <p>从技能目录中选择一项，查看用途、命令和关联信息。</p>
     </div>
   </template>`;
 
-await import("./package-workspace.js?v=b2bdeee0d0f7");
+await import("./package-workspace.js?v=6b05daa1ac7e");
