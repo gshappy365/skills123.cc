@@ -49,8 +49,8 @@ function truncateToWidth(text, fontSize, maxWidth) {
 
 function chipWidthFor(chip) {
   const inner = Math.max(
-    estimateTextWidth(chip.name, 11),
-    estimateTextWidth(chip.command, 9)
+    estimateTextWidth(chip.name, 13),
+    estimateTextWidth(chip.command, 13)
   );
   return Math.min(190, Math.max(110, Math.ceil(inner) + 24));
 }
@@ -179,8 +179,8 @@ export function createSkillRelationshipGraph({ packageInfo, skills, labels }) {
 }
 
 function chipMarkup(chip, selected) {
-  const name = truncateToWidth(chip.name, 11, chip.width - 20);
-  const command = truncateToWidth(chip.command, 9, chip.width - 20);
+  const name = truncateToWidth(chip.name, 13, chip.width - 20);
+  const command = truncateToWidth(chip.command, 13, chip.width - 20);
   const label = chip.summary ? `${chip.name} · ${chip.summary}` : chip.name;
   const statusDot =
     chip.lifecycle && chip.lifecycle !== "published"
@@ -188,9 +188,9 @@ function chipMarkup(chip, selected) {
       : "";
   return `<g class="skill-graph-chip${selected ? " is-selected" : ""} invocation-${escapeHtml(chip.invocationMode ?? "")} lifecycle-${escapeHtml(chip.lifecycle ?? "")}" role="button" tabindex="0" aria-pressed="${selected ? "true" : "false"}" data-skill-id="${escapeHtml(chip.id)}">
     <title>${escapeHtml(label)}</title>
-    <rect class="chip-rect" rx="7" x="${chip.x}" y="${chip.y}" width="${chip.width}" height="${CHIP_H}" />${statusDot}
+    <rect class="chip-rect" x="${chip.x}" y="${chip.y}" width="${chip.width}" height="${CHIP_H}" />${statusDot}
     <text class="chip-name" x="${chip.x + 12}" y="${chip.y + 19}">${escapeHtml(name)}</text>
-    <text class="chip-command" x="${chip.x + 12}" y="${chip.y + 33}">${escapeHtml(command)}</text>
+    <text class="chip-command" x="${chip.x + 12}" y="${chip.y + 36}">${escapeHtml(command)}</text>
   </g>`;
 }
 
@@ -201,12 +201,12 @@ function clusterMarkup(cluster, selectedId) {
     .join("");
   const directionCount = `${cluster.count} 项`;
   return `<g class="skill-graph-band">
-    <rect class="band-rect" rx="10" x="${BAND_X - 12}" y="${cluster.y}" width="${bandWidth}" height="${cluster.height}" />
+    <rect class="band-rect" x="${BAND_X - 12}" y="${cluster.y}" width="${bandWidth}" height="${cluster.height}" />
     <path class="band-link" d="M ${SPINE_X} ${cluster.directionCenterY} H ${BAND_X}" />
     <circle class="band-joint" cx="${SPINE_X}" cy="${cluster.directionCenterY}" r="2.5" />
     <g class="skill-graph-direction">
-      <rect class="direction-rect" rx="7" x="${BAND_X}" y="${cluster.directionY}" width="${DIRECTION_COL - 12}" height="${DIRECTION_H}" />
-      <text class="direction-label" x="${BAND_X + 12}" y="${cluster.directionY + 17}">${escapeHtml(truncateToWidth(cluster.label, 11, DIRECTION_COL - 36))}</text>
+      <rect class="direction-rect" x="${BAND_X}" y="${cluster.directionY}" width="${DIRECTION_COL - 12}" height="${DIRECTION_H}" />
+      <text class="direction-label" x="${BAND_X + 12}" y="${cluster.directionY + 17}">${escapeHtml(truncateToWidth(cluster.label, 13, DIRECTION_COL - 36))}</text>
       <text class="direction-count" x="${BAND_X + 12}" y="${cluster.directionY + 32}">${escapeHtml(directionCount)}</text>
     </g>
     ${rows}
@@ -220,8 +220,8 @@ function legendMarkup(legend, y) {
       const x = BAND_X + 46 + index * 140;
       const swatch =
         item.kind === "invocation"
-          ? `<rect class="legend-swatch invocation-${escapeHtml(item.value)}" rx="3" x="${x}" y="${y - 9}" width="18" height="14" />`
-          : `<rect class="legend-swatch lifecycle-${escapeHtml(item.value)}" rx="3" x="${x}" y="${y - 9}" width="18" height="14" />`;
+          ? `<rect class="legend-swatch invocation-${escapeHtml(item.value)}" x="${x}" y="${y - 9}" width="18" height="14" />`
+          : `<rect class="legend-swatch lifecycle-${escapeHtml(item.value)}" x="${x}" y="${y - 9}" width="18" height="14" />`;
       const dot =
         item.kind === "lifecycle" && item.value !== "published"
           ? `<circle class="chip-status lifecycle-${escapeHtml(item.value)}" cx="${x + 9}" cy="${y - 2}" r="3" />`
@@ -244,9 +244,8 @@ export function skillRelationshipGraphSvg(graph, { selectedSkillId = null } = {}
     <title>${escapeHtml(graph.pack.name)}技能关系图</title>
     <path class="pack-spine" d="M ${SPINE_X} ${PACK_Y + PACK_H} V ${spineBottom}" />
     <g class="skill-graph-pack">
-      <rect class="pack-rect" rx="9" x="${PAD}" y="${PACK_Y}" width="${packWidth}" height="${PACK_H}" />
-      <text class="pack-eyebrow" x="${PAD + 16}" y="${PACK_Y + 18}">SKILL PACKAGE</text>
-      <text class="pack-name" x="${PAD + 16}" y="${PACK_Y + 36}">${escapeHtml(graph.pack.name)}</text>
+      <rect class="pack-rect" x="${PAD}" y="${PACK_Y}" width="${packWidth}" height="${PACK_H}" />
+      <text class="pack-name" x="${PAD + 16}" y="${PACK_Y + 28}">${escapeHtml(graph.pack.name)}</text>
       <text class="pack-count" x="${PAD + packWidth - 16}" y="${PACK_Y + 28}" text-anchor="end">${escapeHtml(String(graph.pack.skillCount))} 项技能</text>
     </g>
     ${graph.clusters.map((cluster) => clusterMarkup(cluster, selectedSkillId)).join("")}

@@ -8,7 +8,7 @@ import { createPackageWorkspaceModel } from "./catalogue-model.js?v=26ca8304013e
 import {
   createSkillRelationshipGraph,
   skillRelationshipGraphSvg,
-} from "./skill-relationship-graph.js?v=09bd4e12c6ba";
+} from "./skill-relationship-graph.js?v=29aa8fe3e02f";
 const packageId = document.body.dataset.packageId;
 const workspaceInput = {
   packageId,
@@ -88,12 +88,11 @@ function renderFilterGroup(container, filterName, facet, facetLabels) {
 }
 function renderList(state) {
   elements.list.innerHTML = state.visibleSkills
-    .map((skill, index) => {
+    .map((skill) => {
       const selected = skill.id === state.selectedSkill?.id;
       const summary = skill.descriptionZh ?? skill.descriptionEn ?? "";
       return `<li>
         <button class="skill-row${selected ? " is-selected" : ""}" type="button" data-skill-id="${escapeHtml(skill.id)}" aria-pressed="${selected}">
-          <span class="skill-number">${String(index + 1).padStart(2, "0")}</span>
           <span class="skill-identity"><strong>${escapeHtml(skill.id)}</strong><code>${escapeHtml(skill.command)}</code></span>
           <span class="skill-copy"><strong>${escapeHtml(summary)}</strong><small>${escapeHtml(labels.groups[skill.group] ?? skill.group)} · ${escapeHtml(labels.lifecycles[skill.lifecycle] ?? skill.lifecycle)}</small></span>
           <span class="skill-status">${escapeHtml(labels.lifecycles[skill.lifecycle] ?? skill.lifecycle)}</span>
@@ -110,9 +109,7 @@ function renderDetail(state) {
     elements.detailContent.replaceChildren(elements.detailEmptyTemplate.content.cloneNode(true));
     return;
   }
-  const tagMarkup = detail.tags
-    .map((tag) => `<span>${escapeHtml(tag)}</span>`)
-    .join("");
+  const tagMarkup = detail.tags.map((tag) => escapeHtml(tag)).join(" · ");
   const relatedMarkup = detail.relatedSkillIds.length
     ? detail.relatedSkillIds
         .map(
@@ -184,11 +181,10 @@ function renderDetail(state) {
       ? `<p class="detail-summary-en" lang="en">${escapeHtml(detail.descriptionEn)}</p>`
       : "";
   elements.detailContent.innerHTML = `
-    <p class="detail-eyebrow">SELECTED SKILL</p>
     <h2 id="detail-title">${escapeHtml(detail.name)}</h2>
     <p class="detail-summary">${escapeHtml(detail.summary)}</p>
     ${summaryEnMarkup}
-    <div class="detail-tags">${tagMarkup}</div>
+    ${tagMarkup ? `<p class="detail-tags">${tagMarkup}</p>` : ""}
     ${commandMarkup}
     ${packageInstallMarkup}
     ${verifyMarkup}
