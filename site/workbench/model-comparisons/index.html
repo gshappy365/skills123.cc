@@ -9,40 +9,40 @@
   <meta property="og:title" content="模型对比 · AI 工作台架构 · Skills123">
   <meta property="og:description" content="2026-11 主流大模型横评：28 款模型的综合、编程、长程 Agent、前端与知识可靠性对比，Fable 5.2、Gemini 4 Neon、GPT-6.2、Qwen4 与 GLM-5.4 怎么选。">
   <meta property="og:type" content="article">
+  <link rel="preload" href="/assets/fonts/space-grotesk-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/site.css?v=bcefe9a5dade">
   <link rel="stylesheet" href="/assets/css/package-navigation.css">
   <link rel="stylesheet" href="/assets/css/workbench.css">
   <style>
-    /* 模型对比报告页专用样式：只新增 mc- 前缀类，颜色一律取 site.css 的 token。 */
+    /* 模型对比报告页专用样式（Gallery Editorial）：颜色只用 site.css 的 token，正文字号只用 20 / 15 / 13 三档。 */
     .mc-article { max-width: 980px; }
-    .mc-meta { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 4px 0 24px; color: var(--muted); font-size: 12px; }
-    .mc-meta .tag { padding: 3px 8px; border-radius: 4px; background: var(--blue-soft); color: var(--blue); font: 700 10px/1.7 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .04em; }
-    .mc-toc { margin: 0 0 32px; padding: 16px 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); font-size: 13px; }
-    .mc-toc strong { display: block; margin-bottom: 8px; }
-    .mc-toc ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 32px; }
-    .mc-toc a { color: var(--blue); }
-    .mc-article h2 { margin: 46px 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--line); font-size: 24px; }
-    .mc-article h3 { margin: 28px 0 12px; font-size: 17px; }
-    .mc-article p { margin: 12px 0; }
+    .mc-article .mc-meta { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; margin: 0 0 28px; color: var(--muted); font-size: 13px; }
+    .mc-meta .tag { color: var(--accent); font-weight: 700; }
+    .mc-toc { margin: 0 0 36px; padding: 16px 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); font-size: 15px; }
+    .mc-toc strong { display: block; margin-bottom: 10px; font-size: 15px; }
+    .mc-toc ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 32px; }
+    .mc-article .mc-toc a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+    .mc-article .mc-toc a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+    .mc-article h2 { margin: 48px 0 16px; padding-bottom: 10px; border-bottom: 1px solid var(--ink); font-size: 20px; font-weight: 700; line-height: 1.3; }
+    .mc-article h3 { margin: 28px 0 10px; font-size: 15px; font-weight: 700; }
+    .mc-article p { max-width: 65ch; margin: 12px 0; font-size: 15px; line-height: 1.7; }
     .mc-article ul, .mc-article ol { padding-left: 1.6em; margin: 12px 0; }
-    .mc-article li { margin: 7px 0; }
-    .mc-article a { color: var(--blue); text-decoration: underline; text-underline-offset: 2px; }
-    .mc-article code { padding: 1px 5px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); font: .92em ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .mc-table-wrap { overflow-x: auto; margin: 16px 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+    .mc-article li { margin: 8px 0; font-size: 15px; line-height: 1.65; }
+    .mc-article a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+    .mc-article code { padding: 0 4px; border: 0; border-radius: 0; background: var(--surface); font: 13px/1.6 var(--font-mono); }
+    .mc-table-wrap { overflow-x: auto; margin: 16px 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); background: var(--bg); }
     .mc-table-wrap table { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.6; }
-    .mc-table-wrap th, .mc-table-wrap td { padding: 8px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; white-space: nowrap; }
+    .mc-table-wrap th, .mc-table-wrap td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; white-space: nowrap; }
     .mc-table-wrap td.mc-wrap { white-space: normal; min-width: 180px; }
-    .mc-table-wrap thead th { background: var(--blue-soft); color: var(--blue); font-weight: 700; }
-    .mc-table-wrap tbody tr:nth-child(even) { background: var(--paper); }
+    .mc-table-wrap thead th { border-bottom: 1px solid var(--ink); color: var(--ink); font-weight: 700; }
     .mc-table-wrap tbody tr:last-child td { border-bottom: 0; }
     .mc-table-wrap td.mc-num { text-align: right; font-variant-numeric: tabular-nums; }
-    .mc-table-wrap tr.mc-hl td { background: var(--blue-soft); }
+    .mc-table-wrap tr.mc-hl td { background: var(--accent-soft); }
     .mc-article figure { margin: 24px 0; text-align: center; }
-    .mc-article figure img { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
-    .mc-article figcaption { margin-top: 8px; color: var(--muted); font-size: 12px; line-height: 1.6; }
-    .mc-note { margin: 14px 0; padding: 10px 14px; border-left: 3px solid var(--gold); border-radius: 0 var(--radius) var(--radius) 0; background: var(--surface); color: var(--muted); font-size: 13px; }
+    .mc-article figure img { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 0; background: #fff; }
+    .mc-article figcaption { margin-top: 8px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .mc-note { margin: 14px 0; padding: 10px 16px; border-left: 3px solid var(--accent); border-radius: 0; background: var(--surface); color: var(--muted); font-size: 13px; line-height: 1.6; }
     @media (max-width: 760px) {
-      .package-index-intro { grid-template-columns: 1fr; gap: 14px; }
       .mc-toc ol { grid-template-columns: 1fr; }
       .mc-article h2 { font-size: 20px; }
     }
@@ -60,10 +60,7 @@
 
     <main>
       <section class="package-index-intro">
-        <div>
-          <p class="eyebrow">MODEL LAYER · 模型层</p>
-          <h1>模型对比</h1>
-        </div>
+        <h1>模型对比</h1>
         <p>2026年11月主流大模型能力对比：Fable 5.2、Gemini 4 Neon、GPT-6.2、Qwen4 与 GLM-5.4 怎么选。数据来源 Artificial Analysis v5.0.2、LiveBench 2.0（11/06）、Arena WebDev（11/23）、AA-Omniscience v1.1，另附 KingBench 4 个人实测；仅据公开数据与官方文档整理，无主观打分。</p>
       </section>
 
