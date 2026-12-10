@@ -51,7 +51,7 @@ function packageHref(pkg) {
 function renderGroups() {
   const groups = buildPackageGroups(state.catalog);
   elements.groups.innerHTML = groups
-    .map((group, index) => {
+    .map((group) => {
       const activePackages = group.packages.filter((pkg) => pkg.status === "active");
       const countLabel = activePackages.length
         ? `${activePackages.length} 个技能包`
@@ -61,14 +61,14 @@ function renderGroups() {
             .map((pkg) => {
               const groupCount = Object.keys(pkg.workspace?.groupLabels ?? {}).length;
               const secondaryMetric = groupCount
-                ? `${groupCount} GROUPS`
+                ? `${groupCount} 个方向`
                 : pkg.featuredSkill
-                  ? "FEATURED SKILL"
-                  : `${pkg.tags.length} TAGS`;
+                  ? "精选技能"
+                  : `${pkg.tags.length} 个标签`;
               return `<a class="package-index-row" href="${packageHref(pkg)}">
                 <h3>${escapeHtml(pkg.name)}</h3>
                 <p>${escapeHtml(pkg.description)}</p>
-                <span class="package-metrics">${escapeHtml(pkg.skillCount)} SKILLS<br>${escapeHtml(secondaryMetric)}</span>
+                <span class="package-metrics">${escapeHtml(pkg.skillCount)} 项技能 · ${escapeHtml(secondaryMetric)}</span>
                 <strong>进入工作台 →</strong>
               </a>`;
             })
@@ -76,12 +76,11 @@ function renderGroups() {
         : `<div class="package-index-row is-coming-soon" aria-label="${escapeHtml(group.name)} 即将添加">
             <h3>${escapeHtml(group.name)}技能包</h3>
             <p>${escapeHtml(group.description)}</p>
-            <span class="package-metrics">COMING SOON</span>
             <strong>即将添加</strong>
           </div>`;
 
       return `<section class="package-index-group${activePackages.length ? "" : " is-coming-soon"}">
-        <header><span>${String(index + 1).padStart(2, "0")}</span><h2>${escapeHtml(group.name)}</h2><small>${countLabel}</small></header>
+        <header><h2>${escapeHtml(group.name)}</h2><small>${countLabel}</small></header>
         ${packageRows}
       </section>`;
     })
