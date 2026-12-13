@@ -74,19 +74,31 @@ const MERGE_CLUSTERS = [
     title: "选主题",
     description:
       "按品类、SKU 规模、免费或付费、以及是否定制来选 Shopify 主题。",
+    sidebarTopic: "themes",
+    prev: {
+      href: `${docsHome}themes/theme-setup/`,
+      label: "如何设置Shopify店铺主题",
+    },
+    next: {
+      href: `${docsHome}themes/menu/`,
+      label: "Shopify 菜单(Menu)创建与设置教程",
+    },
     sources: [
       {
         oldUrl: `${guideBase}basic/how-to-choose-shopify-theme/`,
+        hb2Url: `${docsHome}getting-started/how-to-choose-shopify-theme/`,
         heading: "choose-a-theme",
         prefix: "choose",
       },
       {
         oldUrl: `${guideBase}basic/shopify-free-vs-paid-theme-guide/`,
+        hb2Url: `${docsHome}themes/shopify-free-vs-paid-theme-guide/`,
         heading: "free-vs-paid-theme",
         prefix: "paid",
       },
       {
         oldUrl: `${guideBase}advanced/shopify-free-theme-vs-custom-theme/`,
+        hb2Url: `${docsHome}themes/shopify-free-theme-vs-custom-theme/`,
         heading: "free-vs-custom-theme",
         prefix: "custom",
       },
@@ -98,14 +110,24 @@ const MERGE_CLUSTERS = [
     title: "Shopify 邮件营销",
     description:
       "从工具选型、订阅列表、自动化流程到可达性与合规，完成 Shopify 邮件营销设置。",
+    prev: {
+      href: `${docsHome}marketing/tiktok-shop-integration/`,
+      label: "Shopify × TikTok Shop 集成指南",
+    },
+    next: {
+      href: `${docsHome}marketing/content-marketing/`,
+      label: "内容营销策略指南",
+    },
     sources: [
       {
         oldUrl: `${guideBase}advanced/email-marketing/`,
+        hb2Url: `${docsHome}marketing/email-marketing/`,
         heading: "email-marketing",
         prefix: "email",
       },
       {
         oldUrl: `${guideBase}basic/email-marketing-setup/`,
+        hb2Url: `${docsHome}marketing/email-marketing-setup/`,
         heading: "email-marketing-setup",
         prefix: "email-setup",
       },
@@ -117,14 +139,24 @@ const MERGE_CLUSTERS = [
     title: "Shopify 库存管理",
     description:
       "从 SKU、库存追踪、多地点库存到安全库存、补货点和多仓同步，管理 Shopify 库存。",
+    prev: {
+      href: `${docsHome}analytics/shopify-analytics-setup/`,
+      label: "Shopify数据分析设置完整指南",
+    },
+    next: {
+      href: `${docsHome}getting-started/store-security-setup/`,
+      label: "Shopify店铺安全设置",
+    },
     sources: [
       {
         oldUrl: `${guideBase}basic/inventory-management-basics/`,
+        hb2Url: `${docsHome}products-orders/inventory-management-basics/`,
         heading: "inventory-basics",
         prefix: "inv-basic",
       },
       {
         oldUrl: `${guideBase}advanced/inventory-optimization/`,
+        hb2Url: `${docsHome}products-orders/inventory-optimization/`,
         heading: "inventory-optimization",
         prefix: "inv-opt",
       },
@@ -136,14 +168,24 @@ const MERGE_CLUSTERS = [
     title: "Shopify 商店性能优化",
     description:
       "诊断 Core Web Vitals，并按页面类型优化 Shopify 商店的加载、布局和交互性能。",
+    prev: {
+      href: `${docsHome}seo/ai-traffic-attribution/`,
+      label: "AI 搜索流量归因与度量",
+    },
+    next: {
+      href: `${docsHome}performance/web-performance-dashboard/`,
+      label: "Shopify Web 性能控制面板",
+    },
     sources: [
       {
         oldUrl: `${guideBase}advanced/improving-web-performance/`,
+        hb2Url: `${docsHome}themes/improving-web-performance/`,
         heading: "improving-web-performance",
         prefix: "perf-ops",
       },
       {
         oldUrl: `${guideBase}advanced/web-performance/`,
+        hb2Url: `${docsHome}performance/web-performance/`,
         heading: "web-performance",
         prefix: "perf-deep",
       },
@@ -155,14 +197,24 @@ const MERGE_CLUSTERS = [
     title: "Shopify Headless",
     description:
       "先判断 Shopify 店是否值得做 Headless，再比较架构差异、实现路径和迁移风险。",
+    prev: {
+      href: `${docsHome}operations/shopify-plus/`,
+      label: "Shopify Plus高级功能全解析",
+    },
+    next: {
+      href: `${docsHome}cross-border/shopify-geo-redirect/`,
+      label: "Shopify地理位置自动切换与重定向指南",
+    },
     sources: [
       {
         oldUrl: `${guideBase}advanced/shopify-headless-intro/`,
+        hb2Url: `${docsHome}apps-api/shopify-headless-intro/`,
         heading: "headless-intro",
         prefix: "headless-intro",
       },
       {
         oldUrl: `${guideBase}advanced/headless-commerce-architecture/`,
+        hb2Url: `${docsHome}apps-api/headless-commerce-architecture/`,
         heading: "headless-architecture",
         prefix: "headless-arch",
       },
@@ -301,7 +353,8 @@ function reverseRedirects(redirects) {
   const reverse = {};
   for (const [oldUrl, next] of Object.entries(redirects)) {
     const dest = pathOnly(next);
-    if (!reverse[dest]) reverse[dest] = oldUrl;
+    if (!reverse[dest]) reverse[dest] = [];
+    reverse[dest].push(oldUrl);
   }
   return reverse;
 }
@@ -311,8 +364,11 @@ function membershipFromMain(html, reverse = {}) {
   const found = new Set();
   for (const match of main.matchAll(/href="(\/guides\/shopify-handbook\/[^"#?]+\/?)(?:[?#][^"]*)?"/g)) {
     const href = match[1].endsWith("/") ? match[1] : `${match[1]}/`;
-    const oldUrl = reverse[href] || href;
-    if (oldUrl.startsWith(guideBase) && oldUrl !== guideBase) found.add(oldUrl);
+    const mapped = reverse[href];
+    const oldUrls = Array.isArray(mapped) ? mapped : [mapped || href];
+    for (const oldUrl of oldUrls) {
+      if (oldUrl.startsWith(guideBase) && oldUrl !== guideBase) found.add(oldUrl);
+    }
   }
   return [...found].filter(
     (href) => !href.startsWith(`${guideBase}topics/`) && !href.startsWith(docsHome)
@@ -338,6 +394,12 @@ function rewriteHtml(html, redirects) {
     const next = rewriteHref(value, redirects);
     return `${attr}="${next}"`;
   });
+}
+
+function ensureHeadingId(body, url) {
+  if (/<h[123]\b[^>]*\bid="[^"]+"/.test(body)) return body;
+  const slug = url.replace(/\/$/, "").split("/").at(-1) || "page";
+  return body.replace(/<h1\b([^>]*)>/, `<h1 id="${slug}"$1>`);
 }
 
 function tocHtml(body) {
@@ -508,6 +570,33 @@ function headingSection(html, heading) {
 function clusterForUrl(url) {
   const dest = pathOnly(url);
   return MERGE_CLUSTERS.find((cluster) => cluster.url === dest) || null;
+}
+
+function retargetPrevNext(body, cluster) {
+  return body.replace(/<nav class="sh-prevnext"[\s\S]*?<\/nav>/g, () => {
+    const prev = cluster.prev;
+    const next = cluster.next;
+    return `<nav class="sh-prevnext" aria-label="上一篇和下一篇"><a href="${prev.href}" data-dir="prev"><small>上一篇</small><span>${escapeHtml(prev.label)}</span></a><a href="${next.href}" data-dir="next"><small>下一篇</small><span>${escapeHtml(next.label)}</span></a></nav>`;
+  });
+}
+
+function collapseMergedDestinations(body) {
+  const seen = new Set();
+  let next = body.replace(/<li>([\s\S]*?)<\/li>/g, (full, inner) => {
+    const href = inner.match(/href="([^"]+)"/)?.[1];
+    const cluster = href ? clusterForUrl(href) : null;
+    if (!cluster) return full;
+    if (seen.has(cluster.url)) return "";
+    seen.add(cluster.url);
+    const rewritten = inner
+      .replace(href, cluster.url)
+      .replace(/>([\s\S]*?)<\/a>/, `>${escapeHtml(cluster.label)}</a>`);
+    return `<li>${rewritten}</li>`;
+  });
+  return next.replace(/href="([^"]+)"/g, (full, href) => {
+    const cluster = clusterForUrl(href);
+    return cluster ? `href="${cluster.url}"` : full;
+  });
 }
 
 function mergedBody(cluster, sources, linkMap, overviewUrl) {
@@ -713,18 +802,23 @@ async function main() {
     redirects[url] = next;
   }
 
-  const retiredDocs = new Set();
   const mergedOldUrls = new Set();
+  const retiredHb2 = [];
   for (const cluster of MERGE_CLUSTERS) {
     usedPaths.add(cluster.url);
     for (const source of cluster.sources) {
       mergedOldUrls.add(source.oldUrl);
-      const previous = pathOnly(redirects[source.oldUrl] || existingRedirects[source.oldUrl] || "");
-      if (previous && previous !== cluster.url) retiredDocs.add(previous);
-      redirects[source.oldUrl] = `${cluster.url}#${source.heading}`;
+      const target = `${cluster.url}#${source.heading}`;
+      const previous = pathOnly(
+        source.hb2Url || redirects[source.oldUrl] || existingRedirects[source.oldUrl] || ""
+      );
+      if (previous && previous !== cluster.url) {
+        retiredHb2.push({ url: previous, target });
+        redirects[previous] = target;
+      }
+      redirects[source.oldUrl] = target;
     }
   }
-  for (const retired of retiredDocs) usedPaths.delete(retired);
 
   const model = {
     topicOrder,
@@ -763,12 +857,15 @@ async function main() {
   }
   for (const cluster of MERGE_CLUSTERS) {
     const topics = new Set();
-    for (const source of cluster.sources) {
-      const found = source.oldUrl.startsWith(`${guideBase}liquid/`)
-        ? ["theme-dev"]
-        : [...(membership.get(source.oldUrl) || [])];
-      if (!found.length) found.push("operations");
-      for (const slug of found) topics.add(slug);
+    if (cluster.sidebarTopic) {
+      topics.add(cluster.sidebarTopic);
+    } else {
+      for (const source of cluster.sources) {
+        const found = source.oldUrl.startsWith(`${guideBase}liquid/`)
+          ? ["theme-dev"]
+          : [...(membership.get(source.oldUrl) || [])];
+        for (const slug of found) topics.add(slug);
+      }
     }
     const page = { url: cluster.url, label: cluster.label };
     for (const slug of topics) {
@@ -820,7 +917,7 @@ async function main() {
     description: homeDesc,
     url: docsHome,
     currentUrl: docsHome,
-    body: docsHomeBody,
+    body: ensureHeadingId(docsHomeBody, docsHome),
     searchTag,
     initScript,
     model,
@@ -835,7 +932,7 @@ async function main() {
       description: homeDesc,
       url: guideBase,
       currentUrl: guideBase,
-      body: docsHomeBody,
+      body: ensureHeadingId(docsHomeBody, docsHome),
       searchTag,
       initScript,
       model,
@@ -846,7 +943,7 @@ async function main() {
 
   for (const cluster of MERGE_CLUSTERS) {
     const existing = await readHtmlIfPresent(cluster.url);
-    const body =
+    const body = retargetPrevNext(
       existing && looksMerged(existing, cluster)
         ? retargetCrumbs(
             rewriteHtml(innerMain(existing), linkMap),
@@ -857,7 +954,9 @@ async function main() {
             cluster.sources.map((source) => sourcePages.get(source.oldUrl)),
             linkMap,
             overviewFor(cluster.url, model)
-          );
+          ),
+      cluster
+    );
     await writePage(
       cluster.url,
       docsPage({
@@ -865,7 +964,7 @@ async function main() {
         description: cluster.description,
         url: cluster.url,
         currentUrl: cluster.url,
-        body,
+        body: ensureHeadingId(body, cluster.url),
         searchTag,
         initScript,
         model,
@@ -912,10 +1011,13 @@ async function main() {
     }
 
     const source = sourcePages.get(url);
-    const body = retargetCrumbs(
+    let body = retargetCrumbs(
       rewriteHtml(innerMain(source), linkMap),
       overviewFor(target, model)
     );
+    if (url.startsWith(`${guideBase}topics/`)) {
+      body = collapseMergedDestinations(body);
+    }
     const title = `${titles.get(url)} · Shopify 独立站手册`;
     await writePage(
       target,
@@ -924,7 +1026,7 @@ async function main() {
         description: descriptions.get(url),
         url: target,
         currentUrl: target,
-        body,
+        body: ensureHeadingId(body, target),
         searchTag,
         initScript,
         model,
@@ -938,6 +1040,23 @@ async function main() {
         title: "页面已移动 · Shopify 独立站手册",
         url,
         target,
+        stamps,
+        aboutUrl,
+        model,
+        searchTag,
+        initScript,
+      })
+    );
+  }
+
+  for (const retired of retiredHb2) {
+    usedPaths.add(retired.url);
+    await writePage(
+      retired.url,
+      stubPage({
+        title: "页面已移动 · Shopify 独立站手册",
+        url: retired.url,
+        target: retired.target,
         stamps,
         aboutUrl,
         model,
@@ -964,7 +1083,7 @@ async function main() {
       description: "没有找到这个页面",
       url: `${guideBase}404/`,
       currentUrl: docsHome,
-      body: notFoundBody,
+      body: ensureHeadingId(notFoundBody, `${guideBase}404/`),
       searchTag,
       initScript,
       model,

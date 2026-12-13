@@ -201,5 +201,14 @@
   "/guides/shopify-handbook/tools/": "/guides/shopify-handbook/docs/tools/",
   "/guides/shopify-handbook/tools/store-search/": "/guides/shopify-handbook/docs/operations/store-search/",
   "/guides/shopify-handbook/tools/whatshop/": "/guides/shopify-handbook/docs/operations/whatshop/",
-  "/guides/shopify-handbook/topics/": "/guides/shopify-handbook/docs/topics/"
+  "/guides/shopify-handbook/topics/": "/guides/shopify-handbook/docs/topics/",
+  "/guides/shopify-handbook/docs/getting-started/how-to-choose-shopify-theme/": "/guides/shopify-handbook/docs/themes/choose-a-theme/#choose-a-theme",
+  "/guides/shopify-handbook/docs/themes/shopify-free-vs-paid-theme-guide/": "/guides/shopify-handbook/docs/themes/choose-a-theme/#free-vs-paid-theme",
+  "/guides/shopify-handbook/docs/themes/shopify-free-theme-vs-custom-theme/": "/guides/shopify-handbook/docs/themes/choose-a-theme/#free-vs-custom-theme",
+  "/guides/shopify-handbook/docs/marketing/email-marketing-setup/": "/guides/shopify-handbook/docs/marketing/email-marketing/#email-marketing-setup",
+  "/guides/shopify-handbook/docs/products-orders/inventory-management-basics/": "/guides/shopify-handbook/docs/products-orders/inventory/#inventory-basics",
+  "/guides/shopify-handbook/docs/products-orders/inventory-optimization/": "/guides/shopify-handbook/docs/products-orders/inventory/#inventory-optimization",
+  "/guides/shopify-handbook/docs/themes/improving-web-performance/": "/guides/shopify-handbook/docs/performance/web-performance/#improving-web-performance",
+  "/guides/shopify-handbook/docs/apps-api/shopify-headless-intro/": "/guides/shopify-handbook/docs/apps-api/headless/#headless-intro",
+  "/guides/shopify-handbook/docs/apps-api/headless-commerce-architecture/": "/guides/shopify-handbook/docs/apps-api/headless/#headless-architecture"
 }
