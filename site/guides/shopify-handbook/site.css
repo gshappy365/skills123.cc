@@ -96,6 +96,7 @@
     position: sticky; top: var(--site-top-h); max-height: calc(100vh - var(--site-top-h));
     padding-block: var(--space-8); padding-inline: var(--site-toc-pad-start) var(--site-toc-pad-end); overflow-y: auto;
   }
+  .site-toc .xxd-toc [data-depth="3"] a { font-size: var(--text-xs); }
 
   .site-foot {
     max-width: var(--read-width, 680px); margin-top: var(--space-8); padding-top: var(--space-4);
