@@ -35,10 +35,16 @@ function localTarget(reference) {
     : path.join(guideRoot, rel);
 }
 
-test("Shopify 专题知识库发布 202 篇可直达文章", async () => {
-  const htmlFiles = (await walk(guideRoot)).filter((file) => file.endsWith(".html"));
-  assert.equal(htmlFiles.length, ARTICLE_COUNT + 2, "202 篇文章 + 专题首页 + 404");
+function fileFromUrl(url) {
+  if (url === guideBase) return path.join(guideRoot, "index.html");
+  return path.join(guideRoot, url.slice(guideBase.length), "index.html");
+}
 
+async function loadRedirects() {
+  return JSON.parse(await readFile(path.join(guideRoot, "redirects.json"), "utf8"));
+}
+
+test("Shopify 专题知识库保留旧栏目 stub 与资料页", async () => {
   for (const [category, count] of Object.entries(CATEGORY_COUNTS)) {
     const pages = (await walk(path.join(guideRoot, category))).filter((file) =>
       file.endsWith("index.html")
@@ -46,12 +52,30 @@ test("Shopify 专题知识库发布 202 篇可直达文章", async () => {
     assert.equal(pages.length, count, `${category} 栏目页数`);
   }
 
+  const htmlFiles = (await walk(guideRoot)).filter((file) => file.endsWith(".html"));
   const generalPages = htmlFiles.filter((file) =>
     /^(?:topics|about|cases|contact|pricing|terms|privacy-policy|shopify-independent-site)\//.test(
       path.relative(guideRoot, file).replaceAll(path.sep, "/")
     )
   );
   assert.equal(generalPages.length, GENERAL_COUNT, "专题与站点资料页数");
+});
+
+test("每条旧手册 URL 都有重定向目标，每条新 URL 都能落到文件", async () => {
+  const redirects = await loadRedirects();
+  const oldUrls = Object.keys(redirects).sort();
+  assert.ok(oldUrls.length >= 203, `旧 URL 数偏少：${oldUrls.length}`);
+
+  for (const oldUrl of oldUrls) {
+    assert.ok(oldUrl.startsWith(guideBase), oldUrl);
+    const target = redirects[oldUrl];
+    assert.ok(typeof target === "string" && target.startsWith(guideBase), oldUrl);
+    await assert.doesNotReject(access(fileFromUrl(target)), `新 URL 缺少文件：${target}`);
+    await assert.doesNotReject(access(fileFromUrl(oldUrl)), `旧 URL 缺少 stub 或首页：${oldUrl}`);
+  }
+
+  const registration = redirects["/guides/shopify-handbook/basic/shopify-registration/"];
+  assert.equal(registration, "/guides/shopify-handbook/docs/getting-started/register-your-store/");
 });
 
 test("Skills123 首页与全局搜索只暴露专题入口", async () => {
@@ -81,15 +105,16 @@ test("Skills123 首页与全局搜索只暴露专题入口", async () => {
 });
 
 test("代表文章通过本地静态路由发布且不暴露上游来源", async () => {
+  const redirects = await loadRedirects();
   const routes = [
-    "basic/getting-started/index.html",
-    "advanced/shopify-seo/index.html",
-    "liquid/getting-started/index.html",
-    "topics/seo/index.html",
+    redirects["/guides/shopify-handbook/basic/getting-started/"],
+    redirects["/guides/shopify-handbook/advanced/shopify-seo/"],
+    redirects["/guides/shopify-handbook/liquid/getting-started/"],
+    redirects["/guides/shopify-handbook/topics/seo/"],
   ];
 
   for (const route of routes) {
-    const html = await readFile(path.join(guideRoot, route), "utf8");
+    const html = await readFile(fileFromUrl(route), "utf8");
     assert.match(html, /class="xxd-prose"/, route);
     assert.doesNotMatch(
       html,
@@ -100,12 +125,21 @@ test("代表文章通过本地静态路由发布且不暴露上游来源", async
   }
 
   const gettingStarted = await readFile(
-    path.join(guideRoot, "basic/getting-started/index.html"),
+    fileFromUrl(redirects["/guides/shopify-handbook/basic/getting-started/"]),
     "utf8"
   );
   assert.match(
     gettingStarted,
-    /href="\/guides\/shopify-handbook\/basic\/shopify-registration\/"/
+    /href="\/guides\/shopify-handbook\/docs\/getting-started\/register-your-store\/"/
+  );
+
+  const oldRegistration = await readFile(
+    fileFromUrl("/guides/shopify-handbook/basic/shopify-registration/"),
+    "utf8"
+  );
+  assert.match(
+    oldRegistration,
+    /\/guides\/shopify-handbook\/docs\/getting-started\/register-your-store\//
   );
 });
 
