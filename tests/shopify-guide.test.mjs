@@ -40,6 +40,17 @@ function fileFromUrl(url) {
   return path.join(guideRoot, url.slice(guideBase.length), "index.html");
 }
 
+function decodeLabel(text) {
+  return text
+    .replaceAll("&quot;", '"')
+    .replaceAll("&#39;", "'")
+    .replaceAll("&amp;", "&")
+    .replaceAll("&lt;", "<")
+    .replaceAll("&gt;", ">")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 async function loadRedirects() {
   return JSON.parse(await readFile(path.join(guideRoot, "redirects.json"), "utf8"));
 }
@@ -218,6 +229,41 @@ test("首页栏目入口和旧栏目地址离开手册首页", async () => {
     const stub = await readFile(fileFromUrl(oldUrl), "utf8");
     assert.match(stub, /data-handbook-redirect=/, oldUrl);
     assert.match(stub, new RegExp(target.replaceAll("/", "\\/")), oldUrl);
+  }
+});
+
+test("侧栏文章链接显示文章标题而不是站点名", async () => {
+  const html = await readFile(
+    fileFromUrl("/guides/shopify-handbook/docs/getting-started/register-your-store/"),
+    "utf8"
+  );
+  const nav = html.match(/<nav class="xxd-sidebar[\s\S]*?<\/nav>/)?.[0] || "";
+  const items = [
+    ...nav.matchAll(
+      /<a class="xxd-sidebar__item"[^>]*href="(\/guides\/shopify-handbook\/docs\/[^"]+)"[^>]*>\s*<span>([^<]*)<\/span>/g
+    ),
+  ].map((match) => ({ href: match[1], label: decodeLabel(match[2]) }));
+
+  const articles = items.filter((item) => item.label !== "概览");
+  assert.ok(articles.length > 0, "注册页侧栏应列出文章");
+
+  const siteName = "Shopify 独立站手册";
+  const siteNamed = articles.filter((item) => item.label === siteName);
+  assert.equal(
+    siteNamed.length,
+    0,
+    `侧栏文章链接不应写成站点名：${siteNamed.length} 条仍是 ${siteName}`
+  );
+
+  for (const item of articles) {
+    const article = await readFile(fileFromUrl(item.href), "utf8");
+    const title = decodeLabel(
+      (article.match(/<title>([\s\S]*?)<\/title>/i)?.[1] || "").replace(
+        /\s·\sShopify 独立站手册$/,
+        ""
+      )
+    );
+    assert.equal(item.label, title, `${item.href} 侧栏应显示文章标题`);
   }
 });
 

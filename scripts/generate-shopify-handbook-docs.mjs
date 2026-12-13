@@ -8,6 +8,7 @@ const repoRoot = fileURLToPath(new URL("..", import.meta.url));
 const guideRoot = path.join(repoRoot, "site/guides/shopify-handbook");
 const guideBase = "/guides/shopify-handbook/";
 const docsHome = `${guideBase}docs/`;
+const SITE_NAME = "Shopify 独立站手册";
 
 const TOPIC_ORDER = [
   "getting-started",
@@ -153,7 +154,7 @@ function topicName(html) {
 
 function pageTitle(html) {
   const title = html.match(/<title>([\s\S]*?)<\/title>/i);
-  return decode(title?.[1] || "").replace(/\s·\sShopify 独立站手册$/, "");
+  return decode(title?.[1] || "").replace(new RegExp(`\\s·\\s${SITE_NAME}$`), "");
 }
 
 function pageDescription(html) {
@@ -162,12 +163,30 @@ function pageDescription(html) {
 }
 
 function navLabel(html, url) {
+  if (!html || !url) return "";
   const escaped = url.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const match = html.match(
     new RegExp(`href="${escaped}"[^>]*><span>([\\s\\S]*?)</span>`, "i")
   );
-  if (match) return decode(match[1]);
-  return pageTitle(html);
+  return match ? decode(match[1]) : "";
+}
+
+function usableLabel(label) {
+  return label && label !== SITE_NAME ? label : "";
+}
+
+function articleLabel(homeHtml, articleHtml, oldUrl, newUrl) {
+  for (const label of [
+    navLabel(homeHtml, oldUrl),
+    navLabel(articleHtml, oldUrl),
+    navLabel(homeHtml, newUrl),
+    navLabel(articleHtml, newUrl),
+    pageTitle(articleHtml),
+  ]) {
+    const next = usableLabel(label);
+    if (next) return next;
+  }
+  return pageTitle(articleHtml);
 }
 
 function reverseRedirects(redirects) {
@@ -413,7 +432,10 @@ async function main() {
   const titles = new Map();
   const descriptions = new Map();
   for (const [url, html] of sourcePages) {
-    labels.set(url, navLabel(homeHtml, url) || pageTitle(html));
+    labels.set(
+      url,
+      articleLabel(homeHtml, html, url, existingRedirects[url] || url)
+    );
     titles.set(url, pageTitle(html));
     descriptions.set(url, pageDescription(html));
   }
