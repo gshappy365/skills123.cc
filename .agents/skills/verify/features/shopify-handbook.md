@@ -53,7 +53,7 @@ Observable end states:
 - `/guides/shopify-handbook/` at `1440x900` shows the handbook home and `report.json` has `"errors": []`. The category cards do not link back to `/guides/shopify-handbook/` or `/guides/shopify-handbook/docs/`.
 - `/guides/shopify-handbook/` at `390x844` has `"overflow": false`.
 - `/guides/shopify-handbook/docs/basic/` lists basic tutorials.
-- `/guides/shopify-handbook/docs/getting-started/register-your-store/` at `1440x900` shows `#site-nav` and `nav.site-toc`.
+- `/guides/shopify-handbook/docs/getting-started/register-your-store/` at `1440x900` shows `#site-nav` and `nav.site-toc`. Sidebar article links show the article title, not `Shopify 独立站手册`.
 - `/guides/shopify-handbook/docs/theme-dev/getting-started/` opens 主题开发与 Liquid and lists Liquid 快速入门 once.
 - `/guides/shopify-handbook/basic/` prints `/guides/shopify-handbook/docs/basic/` and links there.
 - `/` still contains `href="/guides/shopify-handbook/"`.
