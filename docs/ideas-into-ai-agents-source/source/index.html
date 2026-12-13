@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anthropic 工程师如何将构想落地为 AI 智能体</title>
+  <meta name="description" content="Anthropic 前线部署工程师团队的实战方法论：详解如何通过 5 个阶段、13 个步骤，推动大型企业里的 AI 智能体从构想走向正式上线与持续运营。">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #fdfcfb; --paper: #ffffff; --wash: #f6f4f1; --ink: #111111; --muted: #6d6b67;
+      --line: #e9e7e4; --line-strong: #ccc9c5; --brand: #1a7f37; --brand-soft: color-mix(in srgb, var(--brand) 9%, var(--bg));
+      --brand-line: color-mix(in srgb, var(--brand) 26%, var(--line));
+      --nav-w: 248px; --read: 760px; --pad: 40px; --top-h: 56px;
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #141311; --paper: #1b1a18; --wash: #242220; --ink: #f4f1ea; --muted: #b0aaa0;
+      --line: #2e2c29; --line-strong: #4a4742; --brand: #3fb950; --brand-soft: color-mix(in srgb, var(--brand) 16%, var(--bg));
+      --brand-line: color-mix(in srgb, var(--brand) 34%, var(--line));
+    }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: calc(var(--top-h) + 16px); }
+    body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink); font: 15px/1.75 "Iowan Old Style", "Source Han Serif SC", "Noto Serif SC", "Songti SC", Georgia, serif; }
+    a { color: var(--brand); }
+    .skip { position: absolute; left: -999px; }
+    .skip:focus { left: 12px; top: 12px; background: var(--paper); padding: 6px 10px; z-index: 40; }
+    .top {
+      position: sticky; top: 0; z-index: 20; height: var(--top-h);
+      display: grid; grid-template-columns: var(--nav-w) minmax(0, 1fr); align-items: center;
+      padding: 0 20px 0 16px; border-bottom: 1px solid var(--line);
+      background: color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter: blur(10px);
+    }
+    .brand { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none; font-family: ui-sans-serif, system-ui, sans-serif; font-weight: 600; letter-spacing: -.01em; }
+    .mark { width: 20px; height: 20px; }
+    .mark rect { fill: var(--brand); }
+    .mark path { stroke: #fff; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .top-end { display: flex; justify-content: flex-end; align-items: center; gap: 8px; }
+    .search-btn, .ghost {
+      display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 10px;
+      border: 1px solid var(--line-strong); border-radius: 8px; background: var(--paper); color: var(--muted);
+      font: 13px/1 ui-sans-serif, system-ui, sans-serif; cursor: pointer; text-decoration: none;
+    }
+    .search-btn { min-width: min(360px, 42vw); justify-content: flex-start; }
+    .search-btn kbd { margin-left: auto; font: 11px ui-sans-serif, system-ui, sans-serif; }
+    .menu { display: none; }
+    .layout { display: grid; grid-template-columns: var(--nav-w) minmax(0, 1fr); }
+    .nav {
+      position: sticky; top: var(--top-h); height: calc(100vh - var(--top-h)); overflow: auto;
+      padding: 16px 12px 40px; border-right: 1px solid var(--line); background: var(--bg);
+      font-family: ui-sans-serif, system-ui, sans-serif;
+    }
+    .nav h2 { margin: 14px 8px 8px; color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .04em; }
+    .nav-item { display: block; padding: 6px 8px; border-radius: 8px; color: var(--ink); text-decoration: none; font-size: 13.5px; line-height: 1.45; }
+    .nav-item:hover, .nav-item.is-active { background: color-mix(in oklab, var(--ink) 8%, transparent); }
+    .nav-h3, .nav-sub { padding-left: 22px; color: var(--muted); font-size: 12.5px; }
+    .main { min-width: 0; padding: 28px var(--pad) 120px; }
+    .doc { max-width: var(--read); }
+    .crumb { display: flex; gap: 6px; align-items: center; margin-bottom: 16px; color: var(--muted); font: 12px ui-sans-serif, system-ui, sans-serif; }
+    .crumb span { color: var(--ink); }
+    .head { margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+    .eyebrow { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; color: var(--muted); font: 12px ui-sans-serif, system-ui, sans-serif; }
+    .badge { display: inline-flex; padding: 2px 8px; border: 1px solid var(--brand-line); border-radius: 999px; background: var(--brand-soft); color: var(--brand); font-weight: 600; }
+    .head h1 { margin: 0 0 10px; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.28; letter-spacing: -.02em; }
+    .desc { max-width: 60ch; margin: 0; color: var(--muted); font-size: 15px; line-height: 1.8; }
+    .meta { margin: 10px 0 0; color: var(--muted); font: 13px ui-sans-serif, system-ui, sans-serif; }
+    .prose { font-size: 16px; line-height: 1.85; }
+    .prose h2 { margin: 2.1em 0 .7em; font-size: 24px; line-height: 1.35; letter-spacing: -.02em; }
+    .prose h3 { margin: 1.7em 0 .55em; font-size: 19px; line-height: 1.4; }
+    .prose h4 { margin: 1.4em 0 .45em; font-size: 16px; }
+    .prose p { margin: 0 0 1em; }
+    .prose .lead { color: var(--muted); }
+    .prose .caption { margin-top: -.4em; color: var(--muted); font-size: 13.5px; }
+    .prose ul, .prose ol { margin: 0 0 1em; padding-left: 1.3em; }
+    .prose li { margin: .25em 0; }
+    .prose hr { border: 0; border-top: 1px solid var(--line); margin: 2em 0; }
+    .prose blockquote { margin: 0 0 1.2em; padding: 12px 14px; border: 1px solid var(--line); border-left: 3px solid var(--brand); border-radius: 0 10px 10px 0; background: var(--brand-soft); }
+    .prose figure { margin: 0 0 .6em; }
+    .prose img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--wash); }
+    .prose code { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--wash); padding: 1px 5px; border-radius: 4px; }
+    .foot { margin-top: 48px; color: var(--muted); font: 13px ui-sans-serif, system-ui, sans-serif; }
+    .scrim { display: none; }
+    .palette { position: fixed; inset: 0; display: none; place-items: start center; padding-top: 12vh; background: color-mix(in srgb, #000 28%, transparent); z-index: 30; }
+    .palette[data-open] { display: grid; }
+    .palette-box { width: min(560px, calc(100vw - 32px)); background: var(--paper); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: 0 18px 50px color-mix(in srgb, #000 16%, transparent); }
+    .palette input { width: 100%; border: 0; border-bottom: 1px solid var(--line); padding: 14px 16px; background: transparent; color: var(--ink); font: 15px ui-sans-serif, system-ui, sans-serif; outline: none; }
+    .palette-list { max-height: 50vh; overflow: auto; }
+    .palette a { display: block; padding: 10px 16px; color: var(--ink); text-decoration: none; font: 14px ui-sans-serif, system-ui, sans-serif; }
+    .palette a:hover, .palette a.is-active { background: var(--wash); }
+    .empty { padding: 16px; color: var(--muted); font: 14px ui-sans-serif, system-ui, sans-serif; }
+    @media (max-width: 900px) {
+      .top, .layout { grid-template-columns: 1fr; }
+      .menu { display: inline-flex; }
+      .top { padding-left: 10px; }
+      .brand-name { display: none; }
+      .search-btn { min-width: 0; flex: 1; }
+      .nav { position: fixed; inset: var(--top-h) auto 0 0; width: min(86vw, 300px); transform: translateX(-105%); transition: transform .18s ease; z-index: 25; }
+      .nav[data-open] { transform: none; }
+      .scrim { display: block; position: fixed; inset: var(--top-h) 0 0; background: color-mix(in srgb, #000 28%, transparent); opacity: 0; pointer-events: none; z-index: 24; }
+      .scrim[data-open] { opacity: 1; pointer-events: auto; }
+      .main { padding: 22px 16px 96px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="top">
+    <div style="display:flex;align-items:center;gap:8px">
+      <button class="ghost menu" id="menu" type="button" aria-label="打开目录" aria-controls="nav" aria-expanded="false">目录</button>
+      <a class="brand" href="#main">
+        <svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="4.5"></rect><path d="M5.4 10.6l3.1 3.2 6-7.4"></path></svg>
+        <span class="brand-name">构想落地为智能体</span>
+      </a>
+    </div>
+    <div class="top-end">
+      <button class="search-btn" id="search" type="button" aria-label="搜索章节"><span>搜索章节</span><kbd>⌘K</kbd></button>
+      <button class="ghost" id="theme" type="button">外观</button>
+      <a class="ghost" href="https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents" target="_blank" rel="noreferrer">英文原文 ↗</a>
+    </div>
+  </header>
+  <div class="layout">
+    <nav class="nav" id="nav" aria-label="本页目录">
+      <h2>开始</h2>
+      <a class="nav-item" href="#main"><span>全文</span></a>
+      <a class="nav-item" href="https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents" target="_blank" rel="noreferrer"><span>英文原文 ↗</span></a>
+      <h2>本页目录</h2>
+      <a class="nav-item" href="#阶段一-评估优先级-prioritize" data-spy-link><span>阶段一：评估优先级（Prioritize）</span></a>
+<a class="nav-item nav-h3" href="#01-评估业务场景优先级" data-spy-link><span>01 评估业务场景优先级</span></a>
+<a class="nav-item nav-h3" href="#检查点-该业务场景是否适合用智能体承接" data-spy-link><span>检查点：该业务场景是否适合用智能体承接？</span></a>
+<a class="nav-item nav-sub" href="#先排除其他更合适的方案" data-spy-link><span>先排除其他更合适的方案</span></a>
+<a class="nav-item nav-sub" href="#这项工作该不该用智能体来做-检查清单" data-spy-link><span>“这项工作该不该用智能体来做？”检查清单</span></a>
+<a class="nav-item nav-h3" href="#检查点-该业务场景是否已具备构建条件" data-spy-link><span>检查点：该业务场景是否已具备构建条件？</span></a>
+<a class="nav-item" href="#阶段二-调研与设计-discover-and-design" data-spy-link><span>阶段二：调研与设计（Discover and design）</span></a>
+<a class="nav-item nav-h3" href="#02-深度调研业务场景" data-spy-link><span>02 深度调研业务场景</span></a>
+<a class="nav-item nav-h3" href="#03-设计智能体架构" data-spy-link><span>03 设计智能体架构</span></a>
+<a class="nav-item nav-h3" href="#04-设计智能体平台" data-spy-link><span>04 设计智能体平台</span></a>
+<a class="nav-item nav-h3" href="#05-设计验收标准" data-spy-link><span>05 设计验收标准</span></a>
+<a class="nav-item" href="#阶段三-构建-评估与生产验证-build-evaluate-and-prove-it-in-production" data-spy-link><span>阶段三：构建、评估与生产验证（Build, evaluate, and prove it in production）</span></a>
+<a class="nav-item nav-h3" href="#06-构建智能体原型" data-spy-link><span>06 构建智能体原型</span></a>
+<a class="nav-item nav-h3" href="#07-搭建评估集" data-spy-link><span>07 搭建评估集</span></a>
+<a class="nav-item nav-h3" href="#08-基于评估集爬坡调优" data-spy-link><span>08 基于评估集爬坡调优</span></a>
+<a class="nav-item nav-h3" href="#09-搭建生产环境" data-spy-link><span>09 搭建生产环境</span></a>
+<a class="nav-item nav-h3" href="#10-进入生产影子模式运行" data-spy-link><span>10 进入生产影子模式运行</span></a>
+<a class="nav-item" href="#阶段四-正式上线-go-live" data-spy-link><span>阶段四：正式上线（Go live）</span></a>
+<a class="nav-item nav-h3" href="#11-完成上线签字放行" data-spy-link><span>11 完成上线签字放行</span></a>
+<a class="nav-item" href="#阶段五-持续运营-sustain" data-spy-link><span>阶段五：持续运营（Sustain）</span></a>
+<a class="nav-item nav-h3" href="#12-规划上线放量" data-spy-link><span>12 规划上线放量</span></a>
+<a class="nav-item nav-h3" href="#13-持续维护智能体" data-spy-link><span>13 持续维护智能体</span></a>
+<a class="nav-item" href="#可复制的落地流程-与智能体本身同样宝贵" data-spy-link><span>可复制的落地流程，与智能体本身同样宝贵</span></a>
+<a class="nav-item" href="#延伸阅读" data-spy-link><span>延伸阅读</span></a>
+<a class="nav-item" href="#致谢" data-spy-link><span>致谢</span></a>
+    </nav>
+    <main id="main" class="main">
+      <article class="doc">
+        <nav class="crumb" aria-label="面包屑"><span>本地译本</span><span>/</span><span>一线实战笔记</span></nav>
+        <header class="head">
+          <div class="eyebrow"><span class="badge">整理与归档</span><span>Anthropic · 中文译本</span></div>
+          <h1>Anthropic 工程师如何将构想落地为 AI 智能体</h1>
+          <p class="desc">Anthropic 前线部署工程师团队的实战方法论：详解如何通过 5 个阶段、13 个步骤，推动大型企业里的 AI 智能体从构想走向正式上线与持续运营。</p>
+          <p class="meta">Abby Sticha · 2026-12-07</p>
+        </header>
+        <div class="prose">
+          <p><em>在<a href="https://claude.com/resources/collections/notes-from-the-field" target="_blank" rel="noreferrer">《一线实战笔记》</a>系列中，Anthropic 的前线部署工程师（FDE，<strong>派驻客户一线、共同推进项目落地的工程师</strong>）与技术部署负责人会分享真实客户项目中的最佳实践。本文完整呈现了我们与客户携手、将单个 AI 智能体从最初构想推向生产环境的整套流程，希望帮助企业依托自身的技术与业务团队独立跑通这套方法。</em></p>
+<p>如今，企业团队花上几天就能搭出一个能跑起来的智能体原型。但以我们的经验来看，要把这个原型真正送进生产环境，耗时会漫长得多——在强监管行业尤其如此。而且，大部分时间并不是花在智能体本身，而是花在它外围的配套工作上。比如，项目团队往往需要落实这些事项：</p>
+<ul><li>打通智能体读取和写入数据所需的各类业务系统权限；</li><li>协调业务领域专家（SME，<strong>精通具体业务流程的一线骨干</strong>）抽出时间，逐一核验智能体的输出是否正确；</li><li>争取风控与合规相关方的签字放行——毕竟一旦线上出事，承担最终责任的是他们。</li></ul>
+<p>如果没有一套清晰的方法论保驾护航，走完这段路往往令人望而生畏。</p>
+<p>企业内部不同干系人团队，对智能体该做什么、上线前要拿出什么证明，往往各有各的期待。结果，各类隐患总在项目后期才接连暴露，让一线团队屡屡受挫——数据权限缺口迟迟补不上，验收门槛不断水涨船高，甚至到了上线前一周才迎来第一次安全审查。而一套可复制的实战手册，能让团队提前把这些关卡纳入节奏，稳步把项目推向生产环境。</p>
+<p>构建 AI 智能体是一门新兴的工程实践，许多企业仍在锻造这方面的体系化落地能力。写下这篇文章，正是为了公开我们 FDE 团队总结出的一线实战手册，让企业团队从灵光一现到正式投产，每一步都有章可循。</p>
+<p>整套方法论分为五个阶段，共计 13 个步骤：</p>
+<ul><li><strong>阶段一：评估优先级：</strong> 判断某个业务场景是否适合用智能体承接（agent-shaped）、是否值得投入构建，以及组织是否已做好落地准备。</li><li><strong>阶段二：调研与设计：</strong> 深入调研当前业务的实际运转方式，据此设计智能体架构、智能体平台以及验收标准。</li><li><strong>阶段三：构建、评估与生产验证：</strong> 搭建智能体原型，创建评估集（Eval，<strong>用于检验智能体输出质量的标准测试集</strong>），并对照评估集开展爬坡调优（Hillclimbing，<strong>以测试得分为标尺反复迭代优化</strong>）；随后搭建生产环境，让智能体进入生产影子模式（Production Shadow Mode，<strong>与现有人力团队同步试跑，暂不直接对外生效</strong>）。</li><li><strong>阶段四：正式上线：</strong> 依据实测证据做出上线放行决策（Go/No-Go），完成最终的上线签字放行。</li><li><strong>阶段五：持续运营：</strong> 逐步放量推广智能体，随着它赢得信任而递减人工复核，并明确专人持续跟踪评估其运行表现。</li></ul>
+<figure><img src="images/01-build-loop.gif" alt="由 13 个步骤构成的构建闭环：单个业务场景沿闭环流转并最终进入持续运营阶段，每个新业务场景都在同一平台上从第 1 步重新出发。"></figure>
+<p class="caption">图 1：从构想到正式上线与持续运维的完整构建闭环。</p>
+<h2 id="阶段一-评估优先级-prioritize">阶段一：评估优先级（Prioritize）</h2>
+<p>在给业务场景排优先级之前，企业必须先想清楚自身的 AI 战略，以及希望在 AI 生态中占据怎样的位置。凡是跑得成功的智能体项目，起点都离不开清晰的战略抱负，以及公司管理层与数字化转型办公室之间的高度共识：你们想走多远、走多快？又打算如何让组织准备好迎接这场变革？</p>
+<p><strong>你的战略抱负</strong>决定了你会优先挑哪些业务场景，以及这些场景离技术前沿有多近。<strong>你的推进节奏</strong>则决定了落地路径：你可以逐块渐进式改造组织，也可以多线并行推进变革，甚至从零搭建一个 AI 原生的“镜像组织”。</p>
+<p>接下来的内容，我们将重点探讨战略与目标敲定之后的具体落地打法。</p>
+<h3 id="01-评估业务场景优先级">01 评估业务场景优先级</h3>
+<p>与我们合作的大多数企业，手头往往攒着几十甚至上百个智能体化的业务场景构想。我们 FDE 团队接手后的头一件事，就是帮他们从这份长长的需求池里做减法，筛出那些既具高业务价值、又具备开工条件的场景。</p>
+<p>我们会让每个候选场景依次通过两道检查点。第一道检查点从技术与商业双重视角发问：这个场景到底适不适合用智能体承接？第二道检查点则追问：它现在是否已经具备构建条件？</p>
+<p>根据两道关卡的评估结果，我们会将场景分流至四个去向，其中只有一类会晋级下一环节——阶段二：调研与设计（见图 2）。</p>
+<figure><img src="images/02-priority-gates.png" alt="两道优先级检查点：候选业务场景先后通过“适合智能体形态”检查点与“就绪度”检查点后进入立即构建（Build），否则分别分流至暂缓推进（Delay）、转向其他方案（Redirect）或纳入待办池（Backlog）"></figure>
+<p class="caption">图 2：两道优先级检查点与四种分流去向。</p>
+<h3 id="检查点-该业务场景是否适合用智能体承接">检查点：该业务场景是否适合用智能体承接？</h3>
+<p>一个真正适合智能体形态的优质场景，必须同时满足两点：既能充分发挥大模型的推理能力，又能为业务带来实打实的价值回报。</p>
+<h4 id="先排除其他更合适的方案">先排除其他更合适的方案</h4>
+<p>在着手界定智能体范围之前，我们总会先反问一句：有没有其他方案能把这活干得更好？举个例子，如果现成的 Claude 产品已经能覆盖这项任务，我们建议直接从现成工具用起。</p>
+<p>很多时候，非 AI 工具反而更趁手。做数值预测，传统 ML 模型往往更擅长；做最优调度，运筹优化求解器（OR solver，<strong>基于数学规划求解排班、路径等最优化问题的专用软件</strong>）更有优势；完全按固定规则流转的确定性工作流，直接写常规代码就足够了；至于单次即可完成的文本分类或摘要，调用一次 API 就能搞定。</p>
+<p>真实企业里的业务流程，大多是多种方案的混合体。以理赔审核为例，其中通常既有硬性的确定性规则校验，又有几处需要人工权衡的判断环节，中间还夹杂着大量的数据拉取与格式整理。</p>
+<p>我们会把流程拆开，逐个环节审视。凡是靠确定性规则就能解决的地方，我们都建议直接写代码（见图 3）。一个很常见的踩坑模式，就是兴师动众地造了一个智能体，结果把业务规则往纸上一写才发现，整件事从头到尾其实是完全确定性的。</p>
+<p>只有排除了这些更简单的选项，我们才会进入下一步的检查清单。</p>
+<figure><img src="images/03-workflow-vs-agent.png" alt="确定性工作流与高判断力智能体的对比"></figure>
+<p class="caption">图 3：确定性工作流与高判断力智能体对比。</p>
+<h4 id="这项工作该不该用智能体来做-检查清单">“这项工作该不该用智能体来做？”检查清单</h4>
+<p>如果对照下面这份清单，你的回答全部是“是”或绝大多数为“是”，我们就建议启动智能体构建。</p>
+<p>技术匹配度：智能体能把这活干好吗？</p>
+<p><strong>多步编排：</strong> 这项工作是否横跨多个步骤与多个系统，且环节衔接之间需要推理决策？</p>
+<p><strong>情境判断：</strong> 每笔业务是否都需要结合上下文、处理模糊地带或解读政策条文？还是只需按固定规则照章办事？</p>
+<p><strong>可控引导：</strong> 手头是否有成文的标准作业程序（SOP，<strong>写明每一步操作规范的业务指南</strong>）、制度文件或模板用来约束智能体？如果没有，团队能否在几天内写出来？</p>
+<p><strong>输出可核验：</strong> 产出的结果是否结构清晰、便于核查，例如分析报告、申报文件、信息抽取结果或决策备忘录？</p>
+<p><strong>边界可界定：</strong> 你能否各自用一句话，说清这项任务的触发条件、输入信息以及完成标准？</p>
+<p>商业匹配度：我们值不值得做？</p>
+<p><strong>业务价值：</strong> 能否对应到业务方真正关心的可量化指标，比如降低成本、缩短处理周期、扩大产能、创造营收或压降风险？</p>
+<p><strong>业务量与频次：</strong> 业务体量和发生频次是否足够高，把单笔处理的成本算进去后，自动化依然能跨过 ROI 门槛？</p>
+<p><strong>容错空间：</strong> 这条流程能否承受智能体特有的出错模式与风险敞口？如果不能，需要配齐怎样的人工复核与管控措施？</p>
+<p><strong>补偿性控制：</strong> 流程中是否设有层层兜底的控制机制——比如人工经办复核制（Maker-Checker，<strong>一人经办、另一人复核的双人把关机制</strong>）、对账核对与合规鉴证——确保即便偶有一道检查漏网，智能体的失误也不会直接流入最终结果？</p>
+<p><strong>长期生命力：</strong> 一年之后，这套方案是否依然有存在价值？还是很快就会让新一代模型自带的能力取而代之？</p>
+<p>结合技术与商业两半清单的评估结果，就能在图 4 的矩阵中精准定位该业务场景的位置。</p>
+<figure><img src="images/04-fit-matrix.png" alt="技术匹配度与商业匹配度矩阵"></figure>
+<p class="caption">图 4：业务场景在智能体开发技术标准与商业标准上的匹配分布。</p>
+<h3 id="检查点-该业务场景是否已具备构建条件">检查点：该业务场景是否已具备构建条件？</h3>
+<p>即便一个场景既适合智能体形态又极具价值，也未必意味着现在就能开工。这道检查点紧盯实际构建所需的各项前置条件，逐项核查它们是否已经就位，或者至少有了明确的落地时间表。只有全部落实，才应该为项目配置专职团队：</p>
+<ul><li><strong>系统与环境：</strong> 明确源系统与 API 清单，敲定凭证和网络通路，并备好与生产环境镜像一致的测试环境，确保后续无论是模型上下文协议（MCP，<strong>智能体对接外部企业系统的通用接口标准</strong>）服务器还是生产环境，都不会中途卡壳。</li><li><strong>流程知识：</strong> 备齐现行 SOP、成文的决策逻辑，以及老员工平时凭直觉化解的边界特例。</li><li><strong>数据权限：</strong> 拿到真实生产数据的读取权限，最好还支持数据快照。这样团队就能基于线上系统的真实快照来搭建评估集，避免只靠人工挑拣历史案例，也能更快跑进生产影子模式。</li><li><strong>关键人员：</strong> 有一位有权在争议案例上拍板的业务直接负责人（DRI，<strong>对项目成败负最终决策责任的唯一负责人</strong>）；有每周留出固定时间参与评审的 SME；有能开发并部署系统连接器的工程师；有能扫清跨部门障碍的项目发起高管；还有愿意拥抱新工作方式的一线团队。要知道，如果组织本身还没准备好改变工作方式，再强大的智能体也难以发挥多大作用。</li><li><strong>安全与合规：</strong> 提前摸清审批路径，并尽早启动流程，让安全合规审查与开发构建并行推进，绝不拖到临近上线才临时抱佛脚。</li></ul>
+<p>以我们的实战经验来看，项目里绝大部分延期风险都藏在这份清单里。我们建议从第一天就同步启动权限申请、环境开通以及安全与架构评审——这些环节往往依赖其他团队配合，耗费的时间常常比开发本身还要长。</p>
+<p>如果一个场景适合智能体形态，但眼下条件尚未成熟，就会归入暂缓推进（Delay）队列（见图 2），同时附上一份简短的待补齐事项清单。唯有同时闯过两道检查点的业务场景，才会获配专职团队，正式进入阶段二：调研与设计。</p>
+<h2 id="阶段二-调研与设计-discover-and-design">阶段二：调研与设计（Discover and design）</h2>
+<p>业务场景通过优先级筛选后，紧接着就进入调研与设计阶段。业务调研与方案设计之所以要并行推进，是因为二者彼此印证、互相打磨。</p>
+<h3 id="02-深度调研业务场景">02 深度调研业务场景</h3>
+<p>现实情况是，在绝大多数企业里，业务当下究竟是怎么跑的，往往压根没落成文字；就算有文档，多半也早已过时。真正的门道都装在一线经办人的脑子里，而他们的时间又极其宝贵，所以业务调研必须把每一分钟都用在刀刃上。</p>
+<p>具备以下条件时，业务调研推进得最快：</p>
+<ul><li>清晰明确的 SOP；</li><li>交代透彻的边界特例；</li><li>一位能在信息口径打架时一锤定音的业务 DRI；</li><li>拥有固定评审时间的 SME；</li><li>留存调研会议的音视频录像，供 Claude 辅助分析梳理。</li></ul>
+<p>我们建议采用一系列深度拆解会的形式开展调研，由业务 SME 和工程师共同参与。在会上，我们端到端地旁观真实业务流转，逐一记下每个操作步骤，以及过程中用到的所有系统与工具。</p>
+<p>同时，我们也建议顺手记下现状基线指标——包括业务量、处理周期、差错率以及团队现行的各类质量度量标准——它们将作为衡量该业务场景落地价值的参照基准。</p>
+<p>这一系列深度拆解会最终会沉淀为一份智能体需求文档（ARD，<strong>类似产品需求文档，用于对齐智能体的业务目标、能力边界与验收标准</strong>），涵盖以下模块：</p>
+<ul><li>业务痛点与预期收益</li><li>现状业务流程</li><li>拟定智能体职责范围</li><li>护栏机制与人工复核环节</li><li>评估方案与成功标准</li><li>安全与治理要求</li><li>角色分工、风险清单与时间表</li></ul>
+<p>在调研阶段就把上述每个模块里的风险和外部依赖翻出来摆在明面上，就能趁早指定负责人，在开发期间同步化解。同样是这些问题，要是拖到上线前一周才冒出来，往往就成了拖慢工期的不速之客。</p>
+<blockquote><p><strong>实战贴士：</strong> 建议在调研第一天就起草 ARD，哪怕此时绝大多数章节都还空着。草稿里的空白项，正好就是下一场深度拆解会的议程清单——相比漫无边际的开放式访谈，这样利用专家的宝贵一小时高效得多。</p></blockquote>
+<p>这份草稿还能早早亮出风向标：帮你判断项目范围是不是切得太窄以至于难以推广，或者铺得太宽以至于技术上难以实现。调研收官之时，ARD 便成为后续智能体设计的起点工作文档。</p>
+<h3 id="03-设计智能体架构">03 设计智能体架构</h3>
+<p>智能体架构设计，立足于调研阶段摸清的现状流程。</p>
+<p>在动手设计智能体之前，我们建议先重构一遍流程：一旦引入了智能体，整条端到端工作流原本应该长什么样？有些旧步骤可以删减，有些新环节需要补上，甚至整条流转路径都可能随之改写。</p>
+<p>尽早规划新流程如何与上下游关联工作流衔接，会省去后续大量麻烦。目标态流程需要把几件事写清楚：哪些步骤交给智能体，哪些继续留给人工，员工的工作方式会有什么变化，在哪些节点由人工复核智能体的产出，以及遇到智能体搞不定的案例时该如何兜底。</p>
+<blockquote><p><strong>实战贴士：</strong> 目标态流程的颗粒度要写得与现状流程同样细致，方便 SME 把新旧两套流程并排摆在一起对照，逐项确认现有工作里没有任何环节被悄悄漏掉。</p></blockquote>
+<p>随后，再围绕这套目标工作流设计智能体架构：包括触发机制、所需工具、决策节点、升级流转路径，以及如何把任务拆解给子智能体与具体工具。我们在<a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noreferrer">《构建高效智能体》</a>一文中，梳理了我们最常优先选用的可组合设计模式。</p>
+<h3 id="04-设计智能体平台">04 设计智能体平台</h3>
+<p>接下来要设计的是智能体平台，涵盖连接企业内部系统的 MCP 服务器、承载智能体运行的智能体运行时（Agent Runtime），以及外围的配套基础设施。</p>
+<p>在首次构建时，我们通常会把这些平台组件与具体业务场景捆绑在一起设计——因为脱离具体场景纸上谈兵很难一次设计到位。但从第二个场景开始，这套平台就应当沉淀复用，让同一业务部门里的每个新智能体都能直接站在已有底座上开发，而无需推倒重来。</p>
+<blockquote><p><strong>实战贴士：</strong> 打造集中的智能体平台（例如共享的智能体运行时与 MCP 网关），能让智能体开发团队在这一步大幅省时。根据我们的经验，一家企业或一个业务部门共用一套平台效果最好；每做一个新场景就另起炉灶搭一套平台，绝非明智之举。</p></blockquote>
+<p><strong>MCP 服务器。</strong> 我们需要敲定架构里的每一个工具如何对接企业系统，落在实操层面，就是<a href="https://claude.com/resources/articles/building-agents-that-reach-production-systems-with-mcp" target="_blank" rel="noreferrer">设计 MCP 服务器</a>。具体做法是：列出每个步骤所需的读写操作，将其归组为不同服务器（通常每个源系统对应一个），并且要围绕智能体实际要完成的任务来抽象工具，而不要机械地把每个底层 API 接口原封不动地照搬映射。关于工具设计的更多深层技巧，可参阅<a href="https://www.anthropic.com/engineering/writing-tools-for-agents" target="_blank" rel="noreferrer">《为智能体编写高效工具》</a>。</p>
+<p><strong>智能体运行时。</strong> 智能体运行时是供智能体运转及执行工具调用的沙箱环境，设计时必须周全考虑环境隔离、凭证管理与网络访问控制。关于各类沙箱隔离方案的深入解析，请参阅<a href="https://code.claude.com/docs/en/agent-sdk/secure-deployment" target="_blank" rel="noreferrer">《安全部署 AI 智能体》</a>。</p>
+<p><strong>配套基础设施。</strong> 除了运行时本身，平台还必须覆盖容器生命周期管理、会话状态存储和可观测性。趁早投入时间把这些底座搭扎实，后续搭建生产环境时就能省下大把工夫。</p>
+<p>运行时与配套基础设施有三种部署去向：托管在 Anthropic 平台（详见处于公测阶段的 <a href="https://www.anthropic.com/engineering/managed-agents" target="_blank" rel="noreferrer">Claude Managed Agents</a>）、交由第三方云服务商，或是部署在企业自有基础设施内——比如采用 <a href="https://platform.claude.com/docs/en/managed-agents/self-hosted" target="_blank" rel="noreferrer">Self-hosted Claude Managed Agents</a>，既能让智能体运行在企业本地环境，又能沿用托管的运行框架（Harness）。</p>
+<p>根据我们的观察，团队做部署选型时，拍板依据往往不是智能体本身，而是手头既有的现实约束——比如数据允许流向哪里、平台团队现成运维着什么技术栈、项目交接后由谁负责长期维护。除此之外，团队还会权衡自己愿意、且有精力亲手管多少底层基础设施。</p>
+<h3 id="05-设计验收标准">05 设计验收标准</h3>
+<p>这一步敲定的，是所有审批方用来评判智能体是否过关的全部标尺，囊括了界定智能体价值、风险与功能表现的最核心维度，具体涵盖：</p>
+<ul><li><strong>准确率目标：</strong> 明确衡量口径，包括抽样覆盖范围以及回归测试方法。</li><li><strong>致命错误清单：</strong> 与风控和合规团队达成共识的一份简短红线清单，列明智能体绝对不能犯、或一旦出现必须百分之百拦截的错误。按风险等级分层后，团队就能针对不同风险层级分别设定准确率目标。</li><li><strong>人工介入检查点（Human-in-the-loop）：</strong> 为高风险或不可逆操作加装的人工审核护栏。</li><li><strong>操作权限清单（Entitlements）：</strong> 划定智能体可以读取哪些系统与数据、可以写入哪些目标，以及哪些操作必须严格保留给人工。</li><li><strong>交互方式：</strong> 明确智能体如何被触发、用户在何处查看输出，以及遇到异常时如何升级转人工或由人工直接覆盖改写。</li><li><strong>业务指标：</strong> 确定先行指标与滞后指标，以及各项指标的基线采集方法。</li></ul>
+<p>我们建议在开发启动之前，就与负责签字放行的各方团队以书面形式把这些标准敲定下来。具体的质量指标可以先当作初始起点——毕竟在用真实数据跑过实验之前，往往很难摸清技术上到底能做到多高——等拿到实测数据后再做校准。但在进入生产测试之前，必须把目标彻底锁定，因为游移不定的验收门槛，正是导致上线一再延期的常见元凶（见图 5）。请记住，敲定的验收门槛是上线的准入关卡，而非能力的上限天花板：智能体正式投产之后，团队依然可以持续打磨精进。</p>
+<figure><img src="images/05-acceptance-bar.gif" alt="看到结果后再定的门槛只会不断水涨船高，而在设计阶段就敲定的门槛能让上线变成清晰的放行决策（Go/No-Go）"></figure>
+<p class="caption">图 5：事后才定的验收门槛与设计阶段就敲定的验收门槛对比。</p>
+<h2 id="阶段三-构建-评估与生产验证-build-evaluate-and-prove-it-in-production">阶段三：构建、评估与生产验证（Build, evaluate, and prove it in production）</h2>
+<p>智能体开发团队通常按以下五个步骤推进构建工作：</p>
+<ul><li>搭建智能体原型；</li><li>创建界定“何为优秀表现”的评估集；</li><li>围绕这些评估集对智能体开展爬坡调优；</li><li>搭建并配置生产环境；</li><li>让智能体进入生产影子模式，与当前承接业务的人力团队并行试跑。</li></ul>
+<p>在实际落地中，这几个步骤往往交叉并行——哪怕到了生产影子模式阶段，我们依然会不断扩充评估集并持续<a href="https://claude.dev/blog/automating-eval-design-and-hillclimbing/" target="_blank" rel="noreferrer">爬坡调优</a>——但按这个顺序依次启动，在实战中非常顺手。</p>
+<h3 id="06-构建智能体原型">06 构建智能体原型</h3>
+<p>这一步我们要搭出零日原型（初始验证版），以 SOP 和 ARD 为蓝本，形成智能体的第一版规范。这个原型把智能体的核心积木拼装到了一起：系统提示词、<a href="https://claude.com/resources/articles/building-agents-with-skills-equipping-agents-for-specialized-work" target="_blank" rel="noreferrer">沉淀具体工作方法的技能（Skills）</a>、用来对接公司内部系统的工具，以及它需要调用的业务知识。后续在爬坡调优阶段，团队反复打磨的也正是这几块核心要素。</p>
+<blockquote><p><strong>实战贴士：</strong> 相比对着一份白纸黑字的文档提意见，SME 看到可交互的原型后给出反馈的速度会快得多，项目发起高管也能尽早看到实打实的进展。</p></blockquote>
+<p>等 SME 看完演示并给出反馈后，我们就在选定的智能体运行时上，构建出第一个真正能跑起来的可用版本。</p>
+<h3 id="07-搭建评估集">07 搭建评估集</h3>
+<p>我们用黄金数据集（Golden Dataset，<strong>作为考核基准的权威测试集</strong>）来衡量智能体的表现：这是一组真实案例，完整记录了智能体收到的原始输入，以及这项工作理应产出的正确结果。</p>
+<p>评估数据越贴近真实生产环境越好。智能体是从它未来真正要干的活里学会成长的；如果它长期在偏离真实生产的数据上打转，表现就很难达到理想状态。最理想的起点，是针对智能体需要读取的每一个生产系统，截取某一段时间内全部案例的完整数据快照，而不是让 SME 手动挑出几条历史案例导出来凑数。</p>
+<blockquote><p><strong>实战贴士：</strong> 直接基于智能体将来要对接的生产系统快照来构建评估集，并通过与生产接口完全一致的模拟 MCP 服务器（Mock MCP Server，<strong>在测试环境中仿照生产系统接口行为搭建的替身服务</strong>）对外提供服务。只要评估数据和模拟接口忠实还原了生产环境的真实形态，智能体后续迁入生产并正式上线时，意料之外的状况就会少得多。</p></blockquote>
+<p>直接用生产数据有两个明显好处。第一，省掉了一道弯路：团队不必先对着离线历史数据一顿爬坡调优，等碰上真实线上数据后再推倒重来。第二，它把搭建生产环境的准备工作前置到了开发之前，而不是拖到开发完成之后再去补课。</p>
+<p>这种做法也不必劳烦 SME 从头编写测试用例，而是把他们宝贵的精力留到刀刃上——审阅智能体的输出结果，标出哪里出了错，并用直白的自然语言写明它本来应该怎么做。</p>
+<p>我们通常会建议搭一个简洁的审阅 UI，让 SME 不用碰一行代码就能完成复核。界面背后支撑运转的是一套评估框架：只需一条命令，就能把所有测试用例在智能体上跑一遍、自动打分并输出成绩单，方便团队把每一轮迭代的结果和上一轮直接对比。</p>
+<p>随后，另一个智能体会把这些文字反馈转化成提示词或技能的修改建议，交由工程师审核；而每一次纠偏，都会顺势沉淀为评估集里的一条新用例。</p>
+<p>如果项目初期还拿不到线上数据的只读权限，团队也可以先从历史案例起步，由 SME 补全每个结果背后的判断依据。这能让开发尽早启动，但往往会在后续的生产影子模式阶段多出不少返工——因为历史归档往往偏重常规路径，而且很少记录当初做决定时的来龙去脉。</p>
+<p>合成数据听起来也像是个不错的权宜之计，但除了最初期的原型验证外，我们不建议过度依赖它——单靠合成数据很难撑起高质量的评估。更稳妥的替代方案，是采用经过清洗脱敏的历史数据，同时保留智能体将来真正要面对的数据结构与杂乱原貌。</p>
+<p>无论团队从哪个渠道获取评估数据，有几条铁律始终适用：</p>
+<ul><li><strong>按智能体所见的原样冻结输入。</strong> 不要提前清理，也不要刻意挑拣好看的案例：生产数据原本有多杂乱，评估数据就该有多杂乱。</li><li><strong>还原生产环境的真实分布比例。</strong> 常规路径、边界特例以及已知的疑难变体都要覆盖到，且各自占比应与团队日常面对的实际情况大致相当。</li><li><strong>保留判断依据，而不只留对错标签。</strong> 光给一个“通过”或“失败”只能告诉你智能体答错了，却给不出任何帮你排查和修复问题的上下文。</li><li><strong>做好版本化管理并锁定数据集。</strong> 爬坡调优时要盯着一个冻结的版本猛攻，新用例则统一归入下一个版本。偶尔也会发现某条旧用例本身有误，需要删掉或修正，数据规模还小时尤其常见。遇到这种情况，对比两次运行得分前务必把考题变动折算进去，确保分数起伏反映的是智能体能力的升降，而不是考卷本身变了。</li><li><strong>单独保留一份留出测试集。</strong> 反复修改提示词和技能，很容易把智能体调成“应试高手”——只顾着迎合评估集，却偏离了真实任务本身。留出一批团队在爬坡调优中绝不触碰的案例，做成留出测试集（Held-out Set，<strong>刻意隔离、不参与日常调优的独立验收考卷</strong>），每次发版前都拿它来检验一遍。</li><li><strong>先定好敏感数据的处理规范。</strong> 在任何数据开始流转之前，先把敏感信息的脱敏与合规边界敲定下来。</li></ul>
+<p>接下来，我们建议把在阶段二：调研与设计里敲定的验收标准转化为评分器（Grader，<strong>自动检验智能体输出是否达标的评判程序</strong>）。对于有明确答案可比对的项目，直接用代码规则校验；对于需要综合判断的环节，则由模型对照 SME 起草的评分细则（Rubric，<strong>用来给主观判断类任务打分的明文标准</strong>）来打分，同时由 SME 定期抽样复核。</p>
+<p>我们通常会按犯错的代价来给不同评分器分配权重。在绝大多数受监管的业务流程里，漏掉一个真问题，远比多报一次虚警严重得多。我们在实践中参考的方法论详见<a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank" rel="noreferrer">《揭秘 AI 智能体的评估方法》</a>。</p>
+<h3 id="08-基于评估集爬坡调优">08 基于评估集爬坡调优</h3>
+<p>我们所说的爬坡调优，就是不断迭代打磨智能体指令、持续拉升它在基准测试上的表现，直到跨过验收标准的过程。团队通常会借助基于 Claude Code 的工作流，来复盘智能体的运行记录、定位失败模式并提出改进方案。一轮典型的爬坡调优通常包含四个步骤：</p>
+<ol><li><strong>跑完整个评估集。</strong> 把每一条用例都跑一遍，理想情况下每条用例多跑几次，以排除偶然波动。</li><li><strong>研读执行轨迹。</strong> 让 SME 查看最终输出以及完整的执行轨迹（Trace，<strong>单次运行中每一步操作的完整追踪记录</strong>），透过完整运行记录里的工具调用、推理过程和中间结果，分辨出智能体做对了哪些动作、又在哪一步走了弯路。</li><li><strong>对失败案例聚类归因。</strong> 团队用 Claude Code 批量解析大量运行轨迹和 SME 反馈，挖出背后的根因，把问题归拢成几类典型的失败模式——比如还没核验输出就提前收尾，或者选错了工具。我们通常会优先解决出现频次最高的那类问题，而不是头疼医头、去修刚撞见的最新一条个案。先聚类、再修补，才能保证智能体是围绕端到端流程做系统优化，而不是在给单个案例打补丁。</li><li><strong>修补底层构建要素。</strong> 通过调整系统提示词、工具或技能来堵住这一类失败模式，随后重跑全量评估集，既确认目标问题确实改善，也验证其他环节没有出现回退。</li></ol>
+<p>调优过程中，我们不仅在修智能体，还经常顺手修正标准答案（Ground Truth，<strong>经核准、作为评判基准的参考答案</strong>）。比如，某位理赔审核员把一笔案件标成了“批准”，但智能体却给出了拒赔结论——一查才发现，政策上个季度刚改过，反而是智能体判对了。</p>
+<p>我们也建议每次改动都按版本号发布，这样就能清清楚楚地追溯到哪个版本跑出了哪份结果；如此循环往复，直到智能体在黄金数据集上跨过验收标准。</p>
+<p>动手之前，团队最好先给爬坡调优设好预算上限和止损规则——因为每一轮都要全量跑完所有用例和评分器，长链路运行的开销很快就会滚起来。日常在调优主循环之外，可以用一个小规模子集做快速摸底，把全量跑测留给真正值得拍板验证的关键改动。</p>
+<figure><img src="images/06-hillclimb.gif" alt="四步爬坡调优循环示意图，右侧展示各版本发布得分逐步攀升至验收门槛"></figure>
+<p class="caption">图 6：爬坡调优循环与各版本逐步逼近验收门槛的示意图。图中数值仅供示意。</p>
+<h3 id="09-搭建生产环境">09 搭建生产环境</h3>
+<p>智能体一旦在黄金数据集上达标，我们就会把整套技术栈推进到生产环境。企业内部的开发团队需要完成以下几件事：</p>
+<ul><li>将测试环境中的 MCP 服务器、容器及智能体运行时部署到生产环境；</li><li>为每个工具配置生产级凭证，并将其指向真实的生产权威记录系统（System of Record，<strong>企业中存放官方主数据的核心业务系统</strong>）；</li><li>将智能体接入上下游需要读写交互的周边系统，例如案件管理系统、工单系统或文档库；</li><li>搭好启动智能体的触发机制，例如定时任务、上游系统事件或用户主动发起的请求；</li><li>部署智能体交互界面，供业务用户和复核人员查看输出结果并直接处理；</li><li>按照验收标准中商定的要求，落实智能体的身份标识、访问控制以及操作权限清单。</li></ul>
+<p>环境就绪后，我们建议先跑一轮生产冒烟测试（Smoke Test，<strong>正式运行前快速验证核心链路是否畅通的基础体检</strong>），确认智能体能顺利连上每一个工具，并且能完整走通一笔业务案例。</p>
+<h3 id="10-进入生产影子模式运行">10 进入生产影子模式运行</h3>
+<p>生产技术栈全部就位后，我们会让智能体与现有业务流程并行处理线上真实案例，但不采纳、不执行它的输出结果。SME 会用同一套评分细则，同时给智能体和现有人工流程打分。</p>
+<p>这一阶段揪出的每一处智能体失误，都会收录进黄金数据集，团队据此继续爬坡调优。影子模式还能在正式上线前为团队攒足信心，实测真实的运行成本与响应延迟，并把那些在测试环境里永远露不出马脚的系统集成问题提前暴露出来。</p>
+<blockquote><p><strong>实战贴士：</strong> 越早把智能体送进生产影子模式越好。爬坡调优完全可以顺着影子模式继续推进，从而大大减少甚至省去在静态快照上反复折腾的功夫；与此同时，智能体一边跑着真实业务，团队还能一边把线上案例持续拍成快照，不断充实静态评估集。</p></blockquote>
+<h2 id="阶段四-正式上线-go-live">阶段四：正式上线（Go live）</h2>
+<h3 id="11-完成上线签字放行">11 完成上线签字放行</h3>
+<p>走到这一步，上线放行决策理应几乎水到渠成、按章拍板：各利益相关方早在阶段二：调研与设计就已对验收标准达成共识，而对照这些标准所需的验证证据，也已在阶段三：构建、评估与生产验证全部收齐。</p>
+<p>团队只需把上线放行决策连同支撑证据归档记录，完成业务发起高管及各必要治理审批方的正式签核即可。</p>
+<p>不过，这个阶段依然有两类常见的翻车情形：</p>
+<ul><li><strong>缺少唯一的拍板人。</strong> 好几个利益相关方各自攥着一部分审批权，结果谁也没法一锤定音，上线放行决策就此卡在半空。</li><li><strong>运维与业务承接还没准备好。</strong> 既没定下明确的日常负责人，也没写清回滚触发条件，一线团队也还没接受培训；在强监管行业里，相关治理合规文件可能还没同步更新成新流程。</li></ul>
+<p>也正是在这一刻，前期拉齐关键干系人提前敲定验收标准的投入才真正显出回报：审批人要确认的，不过是他们亲手划下的门槛，以及他们亲口要看的证据。</p>
+<h2 id="阶段五-持续运营-sustain">阶段五：持续运营（Sustain）</h2>
+<p>签字放行之后，最后一个阶段就是正式推向业务并确保它长期稳健运转。与阶段一至阶段四不同，这一阶段不会轻易收尾，而会一直延续到智能体正式退役。</p>
+<h3 id="12-规划上线放量">12 规划上线放量</h3>
+<p>团队需要先定好上线策略：是一步到位全量切换、先挑特定案件类型试点，还是开展限时试运行。采用分阶段放量时，团队通常会先从智能体在生产影子模式里表现最稳的那几类案例切入，跑顺后再逐步扩大适用范围。</p>
+<p>人工复核的退出也是同样的节奏。在受监管的业务场景里，大多数智能体刚上线时都会配有人力抽查或全量把关，同时与业务和风控团队提前约定好：积累到什么程度的实证数据后，才能逐步调低抽检比例。</p>
+<p>我们还建议在正式上线前就把业务切换（Cutover，<strong>把日常业务正式从旧流程迁移到新系统的切换动作</strong>）方案规划妥当，包括如何衔接当时正流转到一半的在途业务；同时把回滚触发条件写得足够具体，让值班人员一旦撞线就能当机立断，不必再临时拉会讨论。</p>
+<p>团队还要对将来与智能体协同作业的一线人员做好培训。大家必须清楚它能做什么、不能做什么、遇到异常怎么升级上报，以及如何手动接管覆盖它的决定——更要明确一点：人工覆写智能体的结果本就在预期之内，并不意味着系统出了事故。</p>
+<p>光靠操作培训还远远不够，变革管理同样得跟上。只讲智能体怎么用，往往改变不了大家沿袭多年的工作习惯。团队需要面向每一类用户群把“为什么要用”讲透：哪些烦心事变轻松了，日常工作流程会有什么变化，又有哪些核心职责依然牢牢握在他们手里。</p>
+<h3 id="13-持续维护智能体">13 持续维护智能体</h3>
+<p>我们建议在正式上线前就明确智能体的长期负责人，通常由该业务场景的技术负责人和 SME 负责人共同担纲。负责人要持续维护运维操作手册（Runbook，<strong>供值班和运维人员照章处理日常操作与突发故障的指南</strong>）、评估套件、提示词以及回滚预案，确保哪怕日后换了一批人，不是原班开发团队也能照常运维和迭代这套智能体。</p>
+<p>我们还会协助负责人把智能体纳入企业既有的发布流程，让针对提示词、工具或底层模型的每一次改动，都像其他生产系统一样经过代码评审、评估套件验证和分阶段发布。有些时候，我们甚至会在开发动工前就先审视企业现有的发布规范和治理框架，提出调整建议，让它们更贴合智能体研发的节奏。</p>
+<p>智能体上线运行后，负责人要盯紧两件核心大事：</p>
+<ul><li><strong>持续度量智能体的表现。</strong> 对线上输出开展常态化质量抽检（QA），每次变更（包括底层模型升级）都要跑回归评估，并针对效果漂移和单案成本配置监控告警。复核人员每揪出一例智能体出错的案件，就顺手收入黄金数据集，确保后续每次改动都必须过这一关。有了这套评估套件托底，团队就能把模型升级当成一次常规变更来轻松推进，而不必大动干戈立个专项。</li><li><strong>让智能体与 SOP 始终步调一致。</strong> 业务流程一旦调整，就要同步更新智能体指令，避免它一边按旧规矩办事、一边照新要求执行。反过来也一样：SME 在开发打磨期间拍板的每一条细则，都会反哺回 SOP 文档里——到头来，受益的不只是智能体，企业给员工用的业务规程也会变得更清晰锐利。</li></ul>
+<h2 id="可复制的落地流程-与智能体本身同样宝贵">可复制的落地流程，与智能体本身同样宝贵</h2>
+<p>跑在生产环境里的那个智能体，只是整趟旅程的一项产出。你同时收获的还有：</p>
+<ul><li>业务场景优先级检查点</li><li>MCP 服务器</li><li>智能体运行时</li><li>评估套件</li><li>验收标准框架</li><li>运维操作手册</li><li>一支已经完整走通闭环、深谙智能体构建方法论的实战团队</li></ul>
+<p>常有人问我们，走完这套流程到底需要多久。按我们的经验，真正决定整个项目工期的最长瓶颈，很少出在开发构建本身，反而往往卡在环境搭建、系统权限开通、专家档期协调、需求范围界定以及审批签核这些环节上。</p>
+<p>要想把这段最长工期压缩下来，团队得在启动前先核验技术就绪度，指派真正腾得出工时的 SME，并且一开始就和审批方把验收标准白纸黑字敲定下来。</p>
+<h2 id="延伸阅读">延伸阅读</h2>
+<ul><li><a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noreferrer">《构建高效智能体》</a>：剖析工作流与智能体的差异，以及介于两者之间的常见设计模式。</li><li><a href="https://www.anthropic.com/engineering/managed-agents" target="_blank" rel="noreferrer">《规模化托管智能体：将“大脑”与“双手”解耦》</a></li><li><a href="https://platform.claude.com/docs/en/managed-agents/self-hosted" target="_blank" rel="noreferrer">《自托管 Claude Managed Agents》</a>：如何在自有基础设施上部署并运行 Claude Managed Agents。</li><li><a href="https://docs.claude.com/en/docs/agent-sdk/overview" target="_blank" rel="noreferrer">《Claude Agent SDK 概览》</a></li><li><a href="https://code.claude.com/docs/en/agent-sdk/secure-deployment" target="_blank" rel="noreferrer">《安全部署 AI 智能体》</a>：如何为智能体实施沙箱隔离、管理访问凭证以及管控网络访问权限。</li><li><a href="https://www.anthropic.com/engineering/writing-tools-for-agents" target="_blank" rel="noreferrer">《为智能体编写高效工具》</a>：如何设计让智能体用得顺手的工具接口。</li><li><a href="https://docs.anthropic.com/en/docs/test-and-evaluate/define-success" target="_blank" rel="noreferrer">《定义成功标准与搭建评估体系》</a>：如何把验收标准落地为可量化的评估集。</li><li><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank" rel="noreferrer">《揭秘 AI 智能体的评估方法》</a></li></ul>
+<h2 id="致谢">致谢</h2>
+<p>本文由 Abby Sticha 执笔，Giorgio Demarchi、Alex Paris、Garvan Doyle、Joe Sweeny、Alena Fedorenko 以及 Anthropic FDE 团队其他成员共同参与贡献。</p>
+        </div>
+        <footer class="foot">非官方中文整理 · 原文 Anthropic / Abby Sticha · 本地 HTML 阅读版</footer>
+      </article>
+    </main>
+  </div>
+  <div class="scrim" id="scrim"></div>
+  <div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="搜索章节">
+    <div class="palette-box">
+      <input id="palette-input" type="search" placeholder="搜章节……" autocomplete="off">
+      <div class="palette-list" id="palette-list"></div>
+    </div>
+  </div>
+  <script>
+    const INDEX = [{"label": "阶段一：评估优先级（Prioritize）", "hint": "章节", "href": "#阶段一-评估优先级-prioritize"}, {"label": "01 评估业务场景优先级", "hint": "章节", "href": "#01-评估业务场景优先级"}, {"label": "检查点：该业务场景是否适合用智能体承接？", "hint": "章节", "href": "#检查点-该业务场景是否适合用智能体承接"}, {"label": "先排除其他更合适的方案", "hint": "章节", "href": "#先排除其他更合适的方案"}, {"label": "“这项工作该不该用智能体来做？”检查清单", "hint": "章节", "href": "#这项工作该不该用智能体来做-检查清单"}, {"label": "检查点：该业务场景是否已具备构建条件？", "hint": "章节", "href": "#检查点-该业务场景是否已具备构建条件"}, {"label": "阶段二：调研与设计（Discover and design）", "hint": "章节", "href": "#阶段二-调研与设计-discover-and-design"}, {"label": "02 深度调研业务场景", "hint": "章节", "href": "#02-深度调研业务场景"}, {"label": "03 设计智能体架构", "hint": "章节", "href": "#03-设计智能体架构"}, {"label": "04 设计智能体平台", "hint": "章节", "href": "#04-设计智能体平台"}, {"label": "05 设计验收标准", "hint": "章节", "href": "#05-设计验收标准"}, {"label": "阶段三：构建、评估与生产验证（Build, evaluate, and prove it in production）", "hint": "章节", "href": "#阶段三-构建-评估与生产验证-build-evaluate-and-prove-it-in-production"}, {"label": "06 构建智能体原型", "hint": "章节", "href": "#06-构建智能体原型"}, {"label": "07 搭建评估集", "hint": "章节", "href": "#07-搭建评估集"}, {"label": "08 基于评估集爬坡调优", "hint": "章节", "href": "#08-基于评估集爬坡调优"}, {"label": "09 搭建生产环境", "hint": "章节", "href": "#09-搭建生产环境"}, {"label": "10 进入生产影子模式运行", "hint": "章节", "href": "#10-进入生产影子模式运行"}, {"label": "阶段四：正式上线（Go live）", "hint": "章节", "href": "#阶段四-正式上线-go-live"}, {"label": "11 完成上线签字放行", "hint": "章节", "href": "#11-完成上线签字放行"}, {"label": "阶段五：持续运营（Sustain）", "hint": "章节", "href": "#阶段五-持续运营-sustain"}, {"label": "12 规划上线放量", "hint": "章节", "href": "#12-规划上线放量"}, {"label": "13 持续维护智能体", "hint": "章节", "href": "#13-持续维护智能体"}, {"label": "可复制的落地流程，与智能体本身同样宝贵", "hint": "章节", "href": "#可复制的落地流程-与智能体本身同样宝贵"}, {"label": "延伸阅读", "hint": "章节", "href": "#延伸阅读"}, {"label": "致谢", "hint": "章节", "href": "#致谢"}];
+    const nav = document.getElementById('nav');
+    const scrim = document.getElementById('scrim');
+    const menu = document.getElementById('menu');
+    const palette = document.getElementById('palette');
+    const input = document.getElementById('palette-input');
+    const list = document.getElementById('palette-list');
+    const themeBtn = document.getElementById('theme');
+    const root = document.documentElement;
+    const saved = localStorage.getItem('ideas-agents-theme');
+    if (saved) root.dataset.theme = saved;
+    else if (matchMedia('(prefers-color-scheme: dark)').matches) root.dataset.theme = 'dark';
+    themeBtn.addEventListener('click', () => {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('ideas-agents-theme', root.dataset.theme);
+    });
+    const toggleNav = (on) => {
+      nav.toggleAttribute('data-open', on);
+      scrim.toggleAttribute('data-open', on);
+      menu.setAttribute('aria-expanded', String(on));
+    };
+    menu.addEventListener('click', () => toggleNav(!nav.hasAttribute('data-open')));
+    scrim.addEventListener('click', () => toggleNav(false));
+    nav.addEventListener('click', (e) => { if (e.target.closest('a')) toggleNav(false); });
+    const links = [...document.querySelectorAll('[data-spy-link]')];
+    const spy = () => {
+      let current = links[0];
+      for (const link of links) {
+        const el = document.getElementById(link.getAttribute('href').slice(1));
+        if (el && el.getBoundingClientRect().top <= 90) current = link;
+      }
+      links.forEach((l) => l.classList.toggle('is-active', l === current));
+    };
+    addEventListener('scroll', spy, { passive: true });
+    spy();
+    function renderPalette(q) {
+      const query = q.trim().toLowerCase();
+      const hits = INDEX.filter((item) => !query || item.label.toLowerCase().includes(query));
+      list.innerHTML = hits.length ? hits.map((item, i) => `<a href="${item.href}" class="${i===0?'is-active':''}">${item.label}</a>`).join('') : '<div class="empty">没找到，换个词试试</div>';
+    }
+    function openPalette() {
+      palette.setAttribute('data-open', '');
+      input.value = '';
+      renderPalette('');
+      input.focus();
+    }
+    function closePalette() { palette.removeAttribute('data-open'); }
+    document.getElementById('search').addEventListener('click', openPalette);
+    addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openPalette(); }
+      if (e.key === 'Escape') { closePalette(); toggleNav(false); }
+    });
+    palette.addEventListener('click', (e) => { if (e.target === palette) closePalette(); });
+    input.addEventListener('input', () => renderPalette(input.value));
+    list.addEventListener('click', () => closePalette());
+  </script>
+</body>
+</html>

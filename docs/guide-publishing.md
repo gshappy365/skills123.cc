@@ -16,4 +16,5 @@ checks live in `tests/*-guide.test.mjs` and must stay the source of truth.
 
 - XXD / PolyForm Noncommercial: owner confirmed noncommercial deployment; reassess before commercial use. Tutorial MIT (when present) does not cover the UI Kit.
 - AI Hero handbook: no open license on English source; noncommercial Chinese translation archive; take down if commercial or on rights-holder objection.
+- Anthropic reader snapshots (`ideas-into-ai-agents`, `founders-playbook`): no open license found on the Claude resource pages; noncommercial Chinese translation archives with source links; take down if commercial or on rights-holder objection.
 - Snapshots are committed build output; deploy does not rebuild guides.

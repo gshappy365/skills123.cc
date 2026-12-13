@@ -108,6 +108,22 @@
               "href": "https://lewandiy.com/"
             }
           ]
+        },
+        {
+          "id": "founders-playbook",
+          "name": "AI 原生创业",
+          "detail": "按构想、MVP、发布与规模化，把 AI 当作初创公司的核心基础设施。",
+          "links": [
+            {
+              "href": "https://claude.com/resources/guides/the-founders-playbook-building-an-ai-native-startup"
+            }
+          ],
+          "siteRefs": [
+            {
+              "type": "guide",
+              "id": "founders-playbook"
+            }
+          ]
         }
       ]
     },
@@ -309,6 +325,12 @@
           "links": [
             {
               "href": "https://github.com/anthropics/claude-code"
+            }
+          ],
+          "siteRefs": [
+            {
+              "type": "guide",
+              "id": "ideas-into-ai-agents"
             }
           ]
         },
