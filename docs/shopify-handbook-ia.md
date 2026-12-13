@@ -45,6 +45,38 @@ The first merge cluster is:
 
 hb-3 writes the full merge table.
 
+A later cluster merges only when the pages answer the same reader task. Liquid reference pages stay separate. Topic overviews, category listings, site pages, and full how-tos that answer a different task stay on their hb-2 URLs.
+
+## Merge table
+
+Each merge row names the old source URL, the new URL, and the heading id that receives that old URL. A topic with no merge cluster has one keep row.
+
+| Topic | Source URL | New URL | Heading id |
+| --- | --- | --- | --- |
+| getting-started | `/guides/shopify-handbook/basic/how-to-choose-shopify-theme/` | `/guides/shopify-handbook/docs/themes/choose-a-theme/` | `choose-a-theme` |
+| themes | `/guides/shopify-handbook/basic/how-to-choose-shopify-theme/` | `/guides/shopify-handbook/docs/themes/choose-a-theme/` | `choose-a-theme` |
+| themes | `/guides/shopify-handbook/basic/shopify-free-vs-paid-theme-guide/` | `/guides/shopify-handbook/docs/themes/choose-a-theme/` | `free-vs-paid-theme` |
+| themes | `/guides/shopify-handbook/advanced/shopify-free-theme-vs-custom-theme/` | `/guides/shopify-handbook/docs/themes/choose-a-theme/` | `free-vs-custom-theme` |
+| build-service | `/guides/shopify-handbook/advanced/shopify-free-theme-vs-custom-theme/` | `/guides/shopify-handbook/docs/themes/choose-a-theme/` | `free-vs-custom-theme` |
+| marketing | `/guides/shopify-handbook/advanced/email-marketing/` | `/guides/shopify-handbook/docs/marketing/email-marketing/` | `email-marketing` |
+| marketing | `/guides/shopify-handbook/basic/email-marketing-setup/` | `/guides/shopify-handbook/docs/marketing/email-marketing/` | `email-marketing-setup` |
+| products-orders | `/guides/shopify-handbook/basic/inventory-management-basics/` | `/guides/shopify-handbook/docs/products-orders/inventory/` | `inventory-basics` |
+| products-orders | `/guides/shopify-handbook/advanced/inventory-optimization/` | `/guides/shopify-handbook/docs/products-orders/inventory/` | `inventory-optimization` |
+| performance | `/guides/shopify-handbook/advanced/improving-web-performance/` | `/guides/shopify-handbook/docs/performance/web-performance/` | `improving-web-performance` |
+| performance | `/guides/shopify-handbook/advanced/web-performance/` | `/guides/shopify-handbook/docs/performance/web-performance/` | `web-performance` |
+| themes | `/guides/shopify-handbook/advanced/improving-web-performance/` | `/guides/shopify-handbook/docs/performance/web-performance/` | `improving-web-performance` |
+| apps-api | `/guides/shopify-handbook/advanced/shopify-headless-intro/` | `/guides/shopify-handbook/docs/apps-api/headless/` | `headless-intro` |
+| apps-api | `/guides/shopify-handbook/advanced/headless-commerce-architecture/` | `/guides/shopify-handbook/docs/apps-api/headless/` | `headless-architecture` |
+| theme-dev | keep Liquid reference pages | each hb-2 Liquid URL | first heading on that page |
+| payments | keep current how-tos | each hb-2 URL | first heading on that page |
+| seo | keep current how-tos | each hb-2 URL | first heading on that page |
+| conversion | keep current how-tos | each hb-2 URL | first heading on that page |
+| cross-border | keep current how-tos | each hb-2 URL | first heading on that page |
+| analytics | keep current how-tos | each hb-2 URL | first heading on that page |
+| ai | keep current how-tos | each hb-2 URL | first heading on that page |
+| operations | keep current how-tos | each hb-2 URL | first heading on that page |
+| updates | keep current how-tos | each hb-2 URL | first heading on that page |
+
 ## Redirect rule
 
 Deploy serves a committed static snapshot. Each old path keeps `index.html`. That stub page sends the browser to the new URL. Local verify uses the same files.
