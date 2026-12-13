@@ -198,5 +198,37 @@
       "软件生命周期",
       "Agent"
     ]
+  },
+  {
+    "id": "ideas-into-ai-agents",
+    "name": "构想落地为 AI 智能体",
+    "description": "Anthropic 前线工程师的落地方法：用五个阶段、十三个步骤，把企业里的智能体构想推到上线与持续运营。",
+    "label": "整理与归档",
+    "articleCount": 1,
+    "topicCount": 1,
+    "href": "/guides/ideas-into-ai-agents/",
+    "tags": [
+      "AI 智能体",
+      "Anthropic",
+      "Claude",
+      "企业落地",
+      "评估"
+    ]
+  },
+  {
+    "id": "founders-playbook",
+    "name": "创业者实战手册",
+    "description": "Anthropic《The Founder's Playbook》中文译本：按构想、MVP、发布与规模化四个阶段，把 AI 当作创业基础设施。",
+    "label": "整理与归档",
+    "articleCount": 1,
+    "topicCount": 1,
+    "href": "/guides/founders-playbook/",
+    "tags": [
+      "AI 原生创业",
+      "Anthropic",
+      "Claude",
+      "MVP",
+      "创始人"
+    ]
   }
 ]

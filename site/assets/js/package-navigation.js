@@ -209,7 +209,7 @@ function resolveWorkbench(workbench) {
 }
 
 async function renderWorkbenchStripWhenReady() {
-  const workbench = await fetch("/assets/data/workbench.json?v=8c913cae4fca")
+  const workbench = await fetch("/assets/data/workbench.json?v=84a52e5788ce")
     .then((response) => response.json())
     .catch((error) => {
       console.error(error);
@@ -223,7 +223,7 @@ async function renderWorkbenchStripWhenReady() {
 async function init() {
   [state.catalog, state.guides] = await Promise.all([
     fetch("/assets/data/catalog.json?v=1ef12414be6f").then((response) => response.json()),
-    fetch("/assets/data/guides.json?v=7e060b37c041").then((response) => response.json()),
+    fetch("/assets/data/guides.json?v=a06ccd24b2d6").then((response) => response.json()),
   ]);
   state.packageSkills = await loadPackageSkills(state.catalog, (url) =>
     fetch(url).then((response) => response.json())
