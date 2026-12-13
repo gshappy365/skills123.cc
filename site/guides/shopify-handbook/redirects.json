@@ -17,7 +17,7 @@
   "/guides/shopify-handbook/topics/build-service/": "/guides/shopify-handbook/docs/build-service/",
   "/guides/shopify-handbook/topics/updates/": "/guides/shopify-handbook/docs/updates/",
   "/guides/shopify-handbook/about/": "/guides/shopify-handbook/docs/site/about/",
-  "/guides/shopify-handbook/advanced/": "/guides/shopify-handbook/docs/",
+  "/guides/shopify-handbook/advanced/": "/guides/shopify-handbook/docs/advanced/",
   "/guides/shopify-handbook/advanced/add-section/": "/guides/shopify-handbook/docs/themes/add-section/",
   "/guides/shopify-handbook/advanced/advanced-analytics/": "/guides/shopify-handbook/docs/analytics/advanced-analytics/",
   "/guides/shopify-handbook/advanced/advanced-liquid-techniques/": "/guides/shopify-handbook/docs/theme-dev/advanced-liquid-techniques/",
@@ -111,7 +111,7 @@
   "/guides/shopify-handbook/advanced/wave-animation/": "/guides/shopify-handbook/docs/theme-dev/wave-animation/",
   "/guides/shopify-handbook/advanced/web-performance-dashboard/": "/guides/shopify-handbook/docs/performance/web-performance-dashboard/",
   "/guides/shopify-handbook/advanced/web-performance/": "/guides/shopify-handbook/docs/performance/web-performance/",
-  "/guides/shopify-handbook/basic/": "/guides/shopify-handbook/docs/",
+  "/guides/shopify-handbook/basic/": "/guides/shopify-handbook/docs/basic/",
   "/guides/shopify-handbook/basic/app-recommendations/": "/guides/shopify-handbook/docs/performance/app-recommendations/",
   "/guides/shopify-handbook/basic/beginner-pitfalls/": "/guides/shopify-handbook/docs/getting-started/beginner-pitfalls/",
   "/guides/shopify-handbook/basic/checkout-optimization/": "/guides/shopify-handbook/docs/payments/checkout-optimization/",
@@ -152,7 +152,7 @@
   "/guides/shopify-handbook/basic/zoho/": "/guides/shopify-handbook/docs/getting-started/zoho/",
   "/guides/shopify-handbook/cases/": "/guides/shopify-handbook/docs/site/cases/",
   "/guides/shopify-handbook/contact/": "/guides/shopify-handbook/docs/site/contact/",
-  "/guides/shopify-handbook/liquid/": "/guides/shopify-handbook/docs/",
+  "/guides/shopify-handbook/liquid/": "/guides/shopify-handbook/docs/liquid/",
   "/guides/shopify-handbook/liquid/advanced-liquid/": "/guides/shopify-handbook/docs/theme-dev/advanced-liquid/",
   "/guides/shopify-handbook/liquid/ai-theme-engineering/": "/guides/shopify-handbook/docs/theme-dev/ai-theme-engineering/",
   "/guides/shopify-handbook/liquid/ajax-liquid/": "/guides/shopify-handbook/docs/theme-dev/ajax-liquid/",
@@ -198,8 +198,8 @@
   "/guides/shopify-handbook/privacy-policy/": "/guides/shopify-handbook/docs/site/privacy-policy/",
   "/guides/shopify-handbook/shopify-independent-site/": "/guides/shopify-handbook/docs/site/shopify-independent-site/",
   "/guides/shopify-handbook/terms/": "/guides/shopify-handbook/docs/site/terms/",
-  "/guides/shopify-handbook/tools/": "/guides/shopify-handbook/docs/",
+  "/guides/shopify-handbook/tools/": "/guides/shopify-handbook/docs/tools/",
   "/guides/shopify-handbook/tools/store-search/": "/guides/shopify-handbook/docs/operations/store-search/",
   "/guides/shopify-handbook/tools/whatshop/": "/guides/shopify-handbook/docs/operations/whatshop/",
-  "/guides/shopify-handbook/topics/": "/guides/shopify-handbook/docs/"
+  "/guides/shopify-handbook/topics/": "/guides/shopify-handbook/docs/topics/"
 }

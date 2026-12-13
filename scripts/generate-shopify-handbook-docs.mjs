@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { createHash } from "node:crypto";
-import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -49,6 +49,22 @@ const CATEGORY_HOMES = new Set([
   `${guideBase}tools/`,
   `${guideBase}topics/`,
 ]);
+
+const CATEGORY_DESTINATIONS = {
+  [`${guideBase}basic/`]: `${docsHome}basic/`,
+  [`${guideBase}advanced/`]: `${docsHome}advanced/`,
+  [`${guideBase}liquid/`]: `${docsHome}liquid/`,
+  [`${guideBase}tools/`]: `${docsHome}tools/`,
+  [`${guideBase}topics/`]: `${docsHome}topics/`,
+};
+
+const CATEGORY_SEARCH_LABELS = [
+  ["Shopify 基础教程", CATEGORY_DESTINATIONS[`${guideBase}basic/`]],
+  ["Shopify 建站教程进阶指南", CATEGORY_DESTINATIONS[`${guideBase}advanced/`]],
+  ["Liquid 模板语言指南", CATEGORY_DESTINATIONS[`${guideBase}liquid/`]],
+  ["Shopify与跨境电商工具推荐", CATEGORY_DESTINATIONS[`${guideBase}tools/`]],
+  ["Shopify 教程专题", CATEGORY_DESTINATIONS[`${guideBase}topics/`]],
+];
 
 const BRAND = `<svg class="site-mark" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><rect class="site-mark__bg" width="20" height="20" rx="4"></rect><path class="site-mark__s" d="M7.1 6.1c0-.7.5-1.1 1.4-1.1.7 0 1.3.3 1.9.9l.8-.8C10.5 4.4 9.7 4 8.5 4 6.9 4 6 4.9 6 6.2c0 2.5 3.2 2.1 3.2 3.6 0 .6-.5 1-1.4 1-.9 0-1.6-.4-2.2-1.1l-.9.9c.8.9 1.8 1.4 3.1 1.4 1.7 0 2.6-.8 2.6-2.2 0-2.6-3.3-2.2-3.3-3.7Z"></path><path class="site-mark__bag" d="M12.6 8.2v5.3l1.1-.5c.3-.1.4-.3.4-.6V8.2c0-.3-.2-.5-.5-.5h-.5c-.3 0-.5.2-.5.5Zm1.5-1.4c1 0 1.6.6 1.6 1.5v4.2c0 .7-.4 1.2-1 1.5l-3.9 1.7a1.6 1.6 0 0 1-.7.2c-.9 0-1.5-.6-1.5-1.5v-1.1l-.9.4c-.4.2-.8.1-1-.2-.2-.3-.1-.7.3-.9l1.6-.7V8.3c0-.9.6-1.5 1.5-1.5h4Z"></path></svg>`;
 
@@ -154,14 +170,23 @@ function navLabel(html, url) {
   return pageTitle(html);
 }
 
-function membershipFromMain(html, slugs) {
+function reverseRedirects(redirects) {
+  const reverse = {};
+  for (const [oldUrl, next] of Object.entries(redirects)) reverse[next] = oldUrl;
+  return reverse;
+}
+
+function membershipFromMain(html, reverse = {}) {
   const main = mainHtml(html);
   const found = new Set();
   for (const match of main.matchAll(/href="(\/guides\/shopify-handbook\/[^"#?]+\/?)"/g)) {
     const href = match[1].endsWith("/") ? match[1] : `${match[1]}/`;
-    if (href.startsWith(guideBase) && href !== guideBase) found.add(href);
+    const oldUrl = reverse[href] || href;
+    if (oldUrl.startsWith(guideBase) && oldUrl !== guideBase) found.add(oldUrl);
   }
-  return [...found].filter((href) => !href.startsWith(`${guideBase}topics/`));
+  return [...found].filter(
+    (href) => !href.startsWith(`${guideBase}topics/`) && !href.startsWith(docsHome)
+  );
 }
 
 function rewriteHref(href, redirects) {
@@ -250,7 +275,7 @@ ${chromeTop(aboutUrl)}
 }
 
 function stubPage({ title, url, target, stamps, aboutUrl, model, searchTag, initScript }) {
-  const body = `<article class="sh-doc sh-stub"><h1>这篇教程已搬到新地址</h1><p>旧地址 <code>${escapeHtml(url)}</code> 现在指向新文档树。</p><p><a href="${target}">打开新地址</a></p></article>`;
+  const body = `<article class="sh-doc sh-stub"><h1>这篇教程已搬到新地址</h1><p>旧地址 <code>${escapeHtml(url)}</code> 现在指向新文档树。</p><p>新地址 <code>${escapeHtml(target)}</code></p><p><a href="${target}">打开新地址</a></p></article>`;
   return `${chromeHead({
     title,
     description: "这篇教程已搬到新地址",
@@ -275,12 +300,50 @@ function extractInit(html) {
   return matches.at(-1)[0];
 }
 
+function rewriteSearchHref(item, redirects) {
+  const next = rewriteHref(item.href, redirects);
+  const hashIndex = next.indexOf("#");
+  const pathOnly = hashIndex >= 0 ? next.slice(0, hashIndex) : next;
+  const hash = hashIndex >= 0 ? next.slice(hashIndex) : "";
+  if (pathOnly !== docsHome && pathOnly !== guideBase) return next;
+  for (const [label, dest] of CATEGORY_SEARCH_LABELS) {
+    if (item.label === label || item.label.startsWith(`${label} ›`)) {
+      return `${dest}${hash}`;
+    }
+  }
+  return next;
+}
+
 function rewriteSearchTag(tag, redirects) {
   const start = tag.indexOf(">") + 1;
   const end = tag.lastIndexOf("</script>");
   const json = JSON.parse(tag.slice(start, end));
-  for (const item of json) item.href = rewriteHref(item.href, redirects);
+  for (const item of json) item.href = rewriteSearchHref(item, redirects);
   return `${tag.slice(0, start)}${JSON.stringify(json)}</script>`;
+}
+
+function overviewFor(targetUrl, model) {
+  if (targetUrl === docsHome || targetUrl === guideBase) return docsHome;
+  if (!targetUrl.startsWith(docsHome)) return guideBase;
+  const slug = targetUrl.slice(docsHome.length).replace(/\/$/, "").split("/")[0];
+  if (model.topics[slug]) return `${docsHome}${slug}/`;
+  if (slug === "site") return `${docsHome}topics/`;
+  if (Object.values(CATEGORY_DESTINATIONS).includes(`${docsHome}${slug}/`)) {
+    return `${docsHome}${slug}/`;
+  }
+  return docsHome;
+}
+
+function retargetCrumbs(body, overviewUrl) {
+  return body.replace(/<nav class="sh-crumb"[\s\S]*?<\/nav>/g, (nav) => {
+    const links = [...nav.matchAll(/<a href="[^"]*">([\s\S]*?)<\/a>/g)];
+    if (!links.length) return nav;
+    let next = nav.replace(links[0][0], `<a href="${guideBase}">${links[0][1]}</a>`);
+    if (links[1]) {
+      next = next.replace(links[1][0], `<a href="${overviewUrl}">${links[1][1]}</a>`);
+    }
+    return next;
+  });
 }
 
 async function loadSource(url, redirects) {
@@ -290,6 +353,13 @@ async function loadSource(url, redirects) {
     const target = redirects[url];
     if (!target) throw new Error(`stub without redirect: ${url}`);
     html = await readFile(fileFromUrl(target), "utf8");
+    if (isStub(html)) throw new Error(`stub target is also a stub: ${url} -> ${target}`);
+  }
+  if (CATEGORY_HOMES.has(url)) {
+    const title = pageTitle(html);
+    if (!title || html.includes('class="sh-home"')) {
+      throw new Error(`category listing source missing for ${url}`);
+    }
   }
   return html;
 }
@@ -349,13 +419,14 @@ async function main() {
   }
   labels.set(guideBase, "首页");
 
+  const previousTargets = reverseRedirects(existingRedirects);
   const membership = new Map();
   for (const url of oldUrls) membership.set(url, new Set());
   for (const slug of topicOrder) {
     const topicUrl = `${guideBase}topics/${slug}/`;
     const html = sourcePages.get(topicUrl);
     if (!html) continue;
-    for (const href of membershipFromMain(html, slugs)) {
+    for (const href of membershipFromMain(html, previousTargets)) {
       if (membership.has(href)) membership.get(href).add(slug);
     }
   }
@@ -374,7 +445,12 @@ async function main() {
   for (const url of oldUrls) {
     if (url === guideBase || redirects[url]) continue;
     if (CATEGORY_HOMES.has(url)) {
-      redirects[url] = docsHome;
+      const next = CATEGORY_DESTINATIONS[url];
+      if (!next || usedPaths.has(next)) {
+        throw new Error(`category destination missing or already used: ${url}`);
+      }
+      redirects[url] = next;
+      usedPaths.add(next);
       continue;
     }
     const leaf = LEAF_OVERRIDES[url] || leafOf(url);
@@ -420,10 +496,9 @@ async function main() {
       model.sitePages.push(page);
       continue;
     }
-    const topics = [...(membership.get(url) || [])];
-    if (url.startsWith(`${guideBase}liquid/`) && !topics.includes("theme-dev")) {
-      topics.push("theme-dev");
-    }
+    const topics = url.startsWith(`${guideBase}liquid/`)
+      ? ["theme-dev"]
+      : [...(membership.get(url) || [])];
     if (!topics.length) topics.push("operations");
     for (const slug of topics) {
       if (model.topics[slug]) model.topics[slug].pages.push(page);
@@ -433,12 +508,18 @@ async function main() {
 
   const stamps = await buildStamps();
   const aboutUrl = redirects[`${guideBase}about/`];
-  const searchTag = rewriteSearchTag(searchSource, redirects);
+  const linkMap = { ...redirects };
+  for (const [oldUrl, previous] of Object.entries(existingRedirects)) {
+    if (redirects[oldUrl] && previous !== redirects[oldUrl]) {
+      linkMap[previous] = redirects[oldUrl];
+    }
+  }
+  const searchTag = rewriteSearchTag(searchSource, linkMap);
 
   const sections = JSON.parse(
     await readFile(path.join(guideRoot, "search-sections.json"), "utf8")
   );
-  for (const item of sections) item.href = rewriteHref(item.href, redirects);
+  for (const item of sections) item.href = rewriteSearchHref(item, linkMap);
   await writeFile(
     path.join(guideRoot, "search-sections.json"),
     `${JSON.stringify(sections)}\n`
@@ -448,7 +529,10 @@ async function main() {
     `${JSON.stringify(redirects, null, 2)}\n`
   );
 
-  const docsHomeBody = rewriteHtml(innerMain(homeHtml), redirects);
+  const docsHomeBody = retargetCrumbs(
+    rewriteHtml(innerMain(homeHtml), linkMap),
+    docsHome
+  );
   const homeTitle = pageTitle(homeHtml) || "Shopify 独立站手册";
   const homeDesc = pageDescription(homeHtml);
 
@@ -508,7 +592,10 @@ async function main() {
     }
 
     const source = sourcePages.get(url);
-    const body = rewriteHtml(innerMain(source), redirects);
+    const body = retargetCrumbs(
+      rewriteHtml(innerMain(source), linkMap),
+      overviewFor(target, model)
+    );
     const title = `${titles.get(url)} · Shopify 独立站手册`;
     await writePage(
       target,
@@ -540,8 +627,16 @@ async function main() {
     );
   }
 
+  const keepDocs = new Set([...usedPaths].map((url) => fileFromUrl(url)));
+  for (const file of await walkIndexHtml(path.join(guideRoot, "docs"))) {
+    if (!keepDocs.has(file)) await rm(path.dirname(file), { recursive: true, force: true });
+  }
+
   const notFound = await readFile(path.join(guideRoot, "404.html"), "utf8");
-  const notFoundBody = rewriteHtml(innerMain(notFound), redirects);
+  const notFoundBody = retargetCrumbs(
+    rewriteHtml(innerMain(notFound), linkMap),
+    docsHome
+  );
   await writeFile(
     path.join(guideRoot, "404.html"),
     docsPage({

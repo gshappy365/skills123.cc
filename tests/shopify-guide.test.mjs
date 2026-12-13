@@ -185,6 +185,59 @@ test("全部专题页面只引用可用的本地路由与本地图片", async ()
   }
 });
 
+test("首页栏目入口和旧栏目地址离开手册首页", async () => {
+  const redirects = await loadRedirects();
+  const home = await readFile(fileFromUrl(guideBase), "utf8");
+  const docsHome = "/guides/shopify-handbook/docs/";
+  const categoryHomes = [
+    "/guides/shopify-handbook/basic/",
+    "/guides/shopify-handbook/advanced/",
+    "/guides/shopify-handbook/liquid/",
+    "/guides/shopify-handbook/tools/",
+    "/guides/shopify-handbook/topics/",
+  ];
+
+  const cardHrefs = [...home.matchAll(/<a class="sh-(?:btn|cat)" href="([^"]+)"/g)].map(
+    (match) => match[1]
+  );
+  assert.ok(cardHrefs.length >= 6, "首页应保留从零开始学和五个栏目卡片");
+  for (const href of cardHrefs) {
+    assert.notEqual(href, guideBase, href);
+    assert.notEqual(href, docsHome, href);
+    assert.ok(categoryHomes.some((oldUrl) => redirects[oldUrl] === href), href);
+  }
+
+  for (const oldUrl of categoryHomes) {
+    const target = redirects[oldUrl];
+    assert.notEqual(target, guideBase, oldUrl);
+    assert.notEqual(target, docsHome, oldUrl);
+    const listing = await readFile(fileFromUrl(target), "utf8");
+    assert.doesNotMatch(listing, /data-handbook-redirect=/, target);
+    assert.match(listing, /<h1\b/, target);
+
+    const stub = await readFile(fileFromUrl(oldUrl), "utf8");
+    assert.match(stub, /data-handbook-redirect=/, oldUrl);
+    assert.match(stub, new RegExp(target.replaceAll("/", "\\/")), oldUrl);
+  }
+});
+
+test("Liquid 快速入门只出现在主题开发与 Liquid 分组", async () => {
+  const html = await readFile(
+    fileFromUrl("/guides/shopify-handbook/docs/theme-dev/getting-started/"),
+    "utf8"
+  );
+  const nav = html.match(/<nav class="xxd-sidebar[\s\S]*?<\/nav>/)?.[0] || "";
+  const liquidUrl = "/guides/shopify-handbook/docs/theme-dev/getting-started/";
+  const themes = nav.match(/id="site-nav-themes"[\s\S]*?<\/details>/)?.[0] || "";
+  const themeDev = nav.match(/id="site-nav-theme-dev"[\s\S]*?<\/details>/)?.[0] || "";
+
+  assert.equal(nav.split(liquidUrl).length - 1, 1);
+  assert.match(themeDev, new RegExp(liquidUrl.replaceAll("/", "\\/")));
+  assert.doesNotMatch(themes, new RegExp(liquidUrl.replaceAll("/", "\\/")));
+  assert.match(nav, /id="site-nav-theme-dev"[^>]*\sopen/);
+  assert.doesNotMatch(nav, /id="site-nav-themes"[^>]*\sopen/);
+});
+
 test("专题内搜索索引指向带前缀的本地路由", async () => {
   const index = JSON.parse(
     await readFile(path.join(guideRoot, "search-sections.json"), "utf8")
