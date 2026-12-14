@@ -36,8 +36,51 @@ function localTarget(reference) {
 }
 
 function fileFromUrl(url) {
-  if (url === guideBase) return path.join(guideRoot, "index.html");
-  return path.join(guideRoot, url.slice(guideBase.length), "index.html");
+  const clean = url.split("#")[0];
+  if (clean === guideBase) return path.join(guideRoot, "index.html");
+  return path.join(guideRoot, clean.slice(guideBase.length), "index.html");
+}
+
+function pathOnly(url) {
+  return url.split("#")[0];
+}
+
+const RETIRED_HB2_URLS = [
+  "/guides/shopify-handbook/docs/getting-started/how-to-choose-shopify-theme/",
+  "/guides/shopify-handbook/docs/themes/shopify-free-vs-paid-theme-guide/",
+  "/guides/shopify-handbook/docs/themes/shopify-free-theme-vs-custom-theme/",
+  "/guides/shopify-handbook/docs/marketing/email-marketing-setup/",
+  "/guides/shopify-handbook/docs/products-orders/inventory-management-basics/",
+  "/guides/shopify-handbook/docs/products-orders/inventory-optimization/",
+  "/guides/shopify-handbook/docs/themes/improving-web-performance/",
+  "/guides/shopify-handbook/docs/apps-api/shopify-headless-intro/",
+  "/guides/shopify-handbook/docs/apps-api/headless-commerce-architecture/",
+];
+
+const MERGED_PAGE_URLS = [
+  "/guides/shopify-handbook/docs/themes/choose-a-theme/",
+  "/guides/shopify-handbook/docs/marketing/email-marketing/",
+  "/guides/shopify-handbook/docs/products-orders/inventory/",
+  "/guides/shopify-handbook/docs/performance/web-performance/",
+  "/guides/shopify-handbook/docs/apps-api/headless/",
+];
+
+function mergeRows(markdown) {
+  return markdown
+    .split("\n")
+    .filter((line) => line.startsWith("| ") && line.includes("/guides/shopify-handbook/"))
+    .map((line) =>
+      line
+        .split("|")
+        .map((cell) => cell.trim().replaceAll("`", ""))
+        .filter(Boolean)
+    )
+    .filter((cells) => cells.length >= 4 && cells[1].startsWith("/guides/"))
+    .map((cells) => ({
+      source: cells[1],
+      target: cells[2],
+      heading: cells[3],
+    }));
 }
 
 function decodeLabel(text) {
@@ -282,6 +325,129 @@ test("Liquid 快速入门只出现在主题开发与 Liquid 分组", async () =>
   assert.doesNotMatch(themes, new RegExp(liquidUrl.replaceAll("/", "\\/")));
   assert.match(nav, /id="site-nav-theme-dev"[^>]*\sopen/);
   assert.doesNotMatch(nav, /id="site-nav-themes"[^>]*\sopen/);
+});
+
+test("合并表里的旧 URL 指向合并页上的标题", async () => {
+  const redirects = await loadRedirects();
+  const ia = await readFile(
+    path.join(fileURLToPath(new URL("..", import.meta.url)), "docs/shopify-handbook-ia.md"),
+    "utf8"
+  );
+  const rows = mergeRows(ia);
+  assert.ok(rows.length >= 3, "合并表应列出主题选择簇");
+
+  for (const row of rows) {
+    const target = redirects[row.source];
+    const stub = await readFile(fileFromUrl(row.source), "utf8");
+    assert.match(stub, /data-handbook-redirect=/, row.source);
+    const page = await readFile(fileFromUrl(row.target), "utf8");
+    assert.match(page, new RegExp(`id="${row.heading}"`), row.heading);
+    assert.doesNotMatch(page, /data-handbook-redirect=/, row.target);
+    if (target?.includes("#")) {
+      assert.equal(target, `${row.target}#${row.heading}`, row.source);
+      assert.match(stub, new RegExp(target.replaceAll("/", "\\/")), row.source);
+    } else {
+      assert.equal(target, row.target, row.source);
+      assert.match(stub, new RegExp(row.target.replaceAll("/", "\\/")), row.source);
+    }
+  }
+
+  const merged = await readFile(
+    fileFromUrl("/guides/shopify-handbook/docs/themes/choose-a-theme/"),
+    "utf8"
+  );
+  const toc = merged.match(/<ul class="xxd-toc"[\s\S]*?<\/ul>/)?.[0] || "";
+  assert.match(toc, /href="#choose-a-theme"/);
+  assert.match(toc, /data-depth="3"/);
+  assert.match(merged, /<h2\b/);
+  assert.match(merged, /<h3\b/);
+
+  const themes = merged.match(/id="site-nav-themes"[\s\S]*?<\/details>/)?.[0] || "";
+  const choose = "/guides/shopify-handbook/docs/themes/choose-a-theme/";
+  assert.equal(themes.split(choose).length - 1, 1);
+  assert.match(themes, /选主题/);
+  assert.doesNotMatch(themes, /how-to-choose-shopify-theme/);
+  assert.doesNotMatch(themes, /shopify-free-vs-paid-theme-guide/);
+  assert.doesNotMatch(themes, /shopify-free-theme-vs-custom-theme/);
+
+  const liquid = await readFile(
+    fileFromUrl("/guides/shopify-handbook/docs/theme-dev/getting-started/"),
+    "utf8"
+  );
+  assert.doesNotMatch(liquid, /data-handbook-redirect=/);
+  assert.match(liquid, /Liquid 快速入门/);
+});
+
+test("退休的 hb-2 文章地址保留 stub，并写明合并页和标题", async () => {
+  const redirects = await loadRedirects();
+  assert.equal(RETIRED_HB2_URLS.length, 9);
+
+  for (const url of RETIRED_HB2_URLS) {
+    await assert.doesNotReject(access(fileFromUrl(url)), `退休 hb-2 URL 缺少 stub：${url}`);
+    const target = redirects[url];
+    assert.ok(typeof target === "string" && target.includes("#"), `${url} 应在 redirects.json 写明合并页和标题`);
+    const stub = await readFile(fileFromUrl(url), "utf8");
+    assert.match(stub, /data-handbook-redirect=/, url);
+    assert.match(stub, new RegExp(pathOnly(target).replaceAll("/", "\\/")), url);
+    assert.match(stub, new RegExp(target.split("#")[1]), url);
+    const page = await readFile(fileFromUrl(target), "utf8");
+    assert.match(page, new RegExp(`id="${target.split("#")[1]}"`), target);
+    assert.doesNotMatch(page, /data-handbook-redirect=/, pathOnly(target));
+  }
+});
+
+test("合并页的上一篇和下一篇打开不同文章", async () => {
+  for (const url of MERGED_PAGE_URLS) {
+    const html = await readFile(fileFromUrl(url), "utf8");
+    const prev = html.match(/<a href="([^"]+)" data-dir="prev">/)?.[1];
+    const next = html.match(/<a href="([^"]+)" data-dir="next">/)?.[1];
+    assert.ok(prev, `${url} 缺少上一篇`);
+    assert.ok(next, `${url} 缺少下一篇`);
+    assert.notEqual(pathOnly(prev), url, `${url} 上一篇指向当前页`);
+    assert.notEqual(pathOnly(next), url, `${url} 下一篇指向当前页`);
+    await assert.doesNotReject(access(fileFromUrl(prev)), prev);
+    await assert.doesNotReject(access(fileFromUrl(next)), next);
+  }
+});
+
+test("主题概览把选主题列成一个入口", async () => {
+  const html = await readFile(
+    fileFromUrl("/guides/shopify-handbook/docs/themes/"),
+    "utf8"
+  );
+  const main = html.match(/<main id="main"[\s\S]*?<\/main>/)?.[0] || "";
+  const choose = "/guides/shopify-handbook/docs/themes/choose-a-theme/";
+  const listHrefs = [...main.matchAll(/<li><a href="([^"]+)"/g)].map((match) => match[1]);
+  const chooseList = listHrefs.filter((href) => pathOnly(href) === choose);
+  assert.equal(chooseList.length, 1, `主题概览列表应只列一次选主题：${chooseList.join(", ")}`);
+  assert.equal(chooseList[0], choose);
+  assert.doesNotMatch(main, /choose-a-theme\/#free-vs-paid-theme/);
+  assert.doesNotMatch(main, /choose-a-theme\/#free-vs-custom-theme/);
+});
+
+test("侧栏只在主题与店铺设计列出一次选主题", async () => {
+  const html = await readFile(
+    fileFromUrl("/guides/shopify-handbook/docs/themes/choose-a-theme/"),
+    "utf8"
+  );
+  const nav = html.match(/<nav class="xxd-sidebar[\s\S]*?<\/nav>/)?.[0] || "";
+  const labels = [...nav.matchAll(/<span>([^<]*)<\/span>/g)].map((match) => match[1]);
+  assert.equal(
+    labels.filter((label) => label === "选主题").length,
+    1,
+    "侧栏应只列出一次选主题"
+  );
+  const themes = nav.match(/id="site-nav-themes"[\s\S]*?<\/details>/)?.[0] || "";
+  const gettingStarted = nav.match(/id="site-nav-getting-started"[\s\S]*?<\/details>/)?.[0] || "";
+  const operations = nav.match(/id="site-nav-operations"[\s\S]*?<\/details>/)?.[0] || "";
+  const buildService = nav.match(/id="site-nav-build-service"[\s\S]*?<\/details>/)?.[0] || "";
+  assert.match(themes, /选主题/);
+  assert.doesNotMatch(gettingStarted, /选主题/);
+  assert.doesNotMatch(operations, /选主题/);
+  assert.doesNotMatch(buildService, /选主题/);
+  assert.doesNotMatch(operations, /docs\/marketing\/email-marketing\//);
+  assert.doesNotMatch(operations, /docs\/performance\/web-performance\//);
+  assert.doesNotMatch(operations, /docs\/apps-api\/headless\//);
 });
 
 test("专题内搜索索引指向带前缀的本地路由", async () => {

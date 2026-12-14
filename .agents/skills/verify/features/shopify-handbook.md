@@ -6,11 +6,11 @@ The Shopify handbook is the committed snapshot under `site/guides/shopify-handbo
 
 - **Handbook home (`/guides/shopify-handbook/`)**: renders the docs home. `/guides/shopify-handbook/docs/` is the same home. Cards and `从零开始学` open category listings, not the home.
 - **Category listings**: `/guides/shopify-handbook/docs/basic/`, `/docs/advanced/`, `/docs/liquid/`, `/docs/tools/`, and `/docs/topics/` are the live listings. Old `/basic/`, `/advanced/`, `/liquid/`, `/tools/`, and `/topics/` URLs are stubs.
-- **Topic overview (`/guides/shopify-handbook/docs/themes/`)**: lists theme articles, including `how-to-choose-shopify-theme`. The old `/topics/themes/` URL is a stub.
+- **Topic overview (`/guides/shopify-handbook/docs/themes/`)**: lists theme articles, including `choose-a-theme` once. The old `/topics/themes/` URL is a stub. Old theme-choice URLs and retired hb-2 article URLs such as `/guides/shopify-handbook/docs/getting-started/how-to-choose-shopify-theme/` stub to `/guides/shopify-handbook/docs/themes/choose-a-theme/` and a heading id. The sidebar lists `选主题` once, under 主题与店铺设计.
 - **Article chrome**: `/guides/shopify-handbook/docs/getting-started/register-your-store/` shows `#site-nav` on the left and `nav.site-toc` on the right. The middle breadcrumb opens `/guides/shopify-handbook/docs/getting-started/`.
 - **Liquid article (`/guides/shopify-handbook/docs/theme-dev/getting-started/`)**: live Liquid intro. The sidebar lists it once, under 主题开发与 Liquid. The old `/liquid/getting-started/` URL is a stub.
 - **About article (`/guides/shopify-handbook/docs/site/about/`)**: live about page. The old `/about/` URL is a stub.
-- **Old URL stubs**: a stub such as `/guides/shopify-handbook/basic/` returns HTTP 200, prints the old URL and the new URL, and links to the new URL. Local verify saves the stub, then opens the target named by the stub.
+- **Old URL stubs**: a stub such as `/guides/shopify-handbook/basic/` returns HTTP 200, prints the old URL and the new URL, and links to the new URL. Local verify saves the stub, then opens the target named by the stub. Retired hb-2 article URLs keep the same stub shape and name the merged page plus heading.
 - **Skills123 home entry**: `/` still links `/guides/shopify-handbook/`.
 
 ## How to get to it (user POV)

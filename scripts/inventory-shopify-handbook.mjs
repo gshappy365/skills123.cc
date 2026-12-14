@@ -69,6 +69,15 @@ urls.sort();
 articles.sort();
 headingLines.sort();
 
+const sidebarSource = path.join(guideRoot, "docs/themes/index.html");
+const sidebarHtml = await readFile(sidebarSource, "utf8");
+const sidebar = [
+  ...sidebarHtml.matchAll(
+    /<a class="xxd-sidebar__item" href="(\/guides\/shopify-handbook\/docs\/[^"]+)"/g
+  ),
+].map((match) => match[1]);
+const sidebarLines = [...new Set(sidebar)].sort().map((href) => `sidebar\t${href}`);
+
 const lines = [
   `topicCount\t${topics.length}`,
   `indexHtmlCount\t${urls.length}`,
@@ -77,6 +86,7 @@ const lines = [
   ...articles.map((href) => `article\t${href}`),
   ...urls.map((href) => `url\t${href}`),
   ...headingLines,
+  ...sidebarLines,
 ];
 
 process.stdout.write(`${lines.join("\n")}\n`);
