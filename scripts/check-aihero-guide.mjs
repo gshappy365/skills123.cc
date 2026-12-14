@@ -73,20 +73,30 @@ for (const [oldUrl, target] of Object.entries(redirects)) {
   }
 }
 
-const sections = JSON.parse(await readFile(path.join(root, "search-sections.json"), "utf8"));
-for (const item of sections) {
-  if (item.href.includes("/sandcastle/")) {
-    throw new Error(`搜索索引仍指向 Sandcastle：${item.href}`);
+async function assertLiveSearchHref(href, kind) {
+  if (href.includes("/sandcastle/")) {
+    throw new Error(`搜索索引仍指向 Sandcastle：${href}`);
   }
-  const [pathname, heading] = item.href.split("#");
+  const [pathname, heading] = href.split("#");
+  if (pathname !== "/guides/aihero-handbook/" && !pathname.startsWith("/guides/aihero-handbook/docs/")) {
+    throw new Error(`${kind}未指向文档地址：${href}`);
+  }
   const rel = pathname.slice("/guides/aihero-handbook/".length);
   const html = await readFile(path.join(root, rel, "index.html"), "utf8").catch(() => "");
   if (!html || html.includes("data-handbook-redirect=") || html.includes("data-handbook-removed=")) {
-    throw new Error(`搜索索引指向无效页面：${item.href}`);
+    throw new Error(`搜索索引指向无效页面：${href}`);
   }
   if (heading && !html.includes(`id="${heading}"`)) {
-    throw new Error(`搜索索引指向缺失标题：${item.href}`);
+    throw new Error(`搜索索引指向缺失标题：${href}`);
   }
 }
+
+const sections = JSON.parse(await readFile(path.join(root, "search-sections.json"), "utf8"));
+for (const item of sections) await assertLiveSearchHref(item.href, "细索引");
+
+const pageIndex = JSON.parse(
+  home.match(/<script type="application\/json" id="site-search-index"[^>]*>(.*?)<\/script>/s)[1]
+);
+for (const item of pageIndex) await assertLiveSearchHref(item.href, "页面索引");
 
 console.log(`AI Hero 专题快照校验通过：${pages} 个页面，${oldCount} 条旧 URL 映射`);

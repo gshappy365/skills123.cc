@@ -1,8 +1,12 @@
 #!/usr/bin/env node
 import { createHash } from "node:crypto";
+import { execFile } from "node:child_process";
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { promisify } from "node:util";
+
+const execFileAsync = promisify(execFile);
 
 const repoRoot = fileURLToPath(new URL("..", import.meta.url));
 const guideRoot = path.join(repoRoot, "site/guides/aihero-handbook");
@@ -10,6 +14,7 @@ const guideBase = "/guides/aihero-handbook/";
 const docsHome = `${guideBase}docs/`;
 const aboutUrl = `${docsHome}map/about/`;
 const SITE = "https://skills123.cc";
+let handbookCounts = { articleCount: 210, topicCount: 6 };
 
 const TOPICS = [
   { slug: "map", label: "学习地图" },
@@ -353,7 +358,7 @@ function setMeta(head, url, title) {
 }
 
 function footerHtml() {
-  return `<footer class="site-foot"><p>AI Hero 中文翻译版 · 原文来自 <a href="https://www.aihero.dev" target="_blank" rel="noreferrer">aihero.dev</a>，版权归原作者 · 共 210 篇 · <a href="${aboutUrl}">版权说明</a> · 本站为非商业学习存档</p></footer>`;
+  return `<footer class="site-foot"><p>AI Hero 中文翻译版 · 原文来自 <a href="https://www.aihero.dev" target="_blank" rel="noreferrer">aihero.dev</a>，版权归原作者 · 共 ${handbookCounts.articleCount} 篇 · <a href="${aboutUrl}">版权说明</a> · 本站为非商业学习存档</p></footer>`;
 }
 
 function linkItem(url, label, currentUrl) {
@@ -427,6 +432,119 @@ function rewriteSearchTag(tag, redirects) {
   }
   const attrs = tag.slice(0, start);
   return `${attrs}${JSON.stringify(next)}</script>`;
+}
+
+function jsonForHtml(value) {
+  return JSON.stringify(value).replaceAll("<", "\\u003c");
+}
+
+function proseText(html) {
+  return decode(mainInner(html).replace(/<script[\s\S]*?<\/script>/gi, " "));
+}
+
+function topicHint(url) {
+  if (url === guideBase || url === docsHome) return "AI Hero 学习手册";
+  const slug = url.slice(docsHome.length).replace(/\/$/, "").split("/")[0];
+  return TOPICS.find((topic) => topic.slug === slug)?.label || "AI Hero 学习手册";
+}
+
+async function loadInventory() {
+  const { stdout } = await execFileAsync(
+    process.execPath,
+    ["scripts/inventory-aihero-handbook.mjs"],
+    { cwd: repoRoot, encoding: "utf8", maxBuffer: 10 * 1024 * 1024 }
+  );
+  const topicCount = Number(stdout.split("\n").find((line) => line.startsWith("topicCount\t"))?.split("\t")[1]);
+  const articleCount = Number(stdout.split("\n").find((line) => line.startsWith("articleHrefCount\t"))?.split("\t")[1]);
+  return { articleCount, topicCount };
+}
+
+async function buildSearchIndexes() {
+  const pages = [];
+  const sections = [];
+  const files = (await walkIndexHtml(guideRoot)).sort();
+  for (const file of files) {
+    const html = await readFile(file, "utf8");
+    if (isStub(html) || isRemoval(html)) continue;
+    const url = urlFromFile(file);
+    if (url !== guideBase && !url.startsWith(docsHome)) continue;
+    const label = pageTitle(html);
+    const hint = topicHint(url);
+    const description = pageDescription(html);
+    const prose = proseText(html);
+    pages.push({
+      label,
+      hint,
+      keywords: [label, description].filter(Boolean).join(" ").slice(0, 120),
+      href: url,
+    });
+    sections.push({
+      label,
+      hint: `${hint} · 全文`,
+      keywords: [label, description, prose].filter(Boolean).join(" ").slice(0, 700),
+      href: url,
+    });
+  }
+  return { pages, sections };
+}
+
+function stampHandbookCounts(html, counts) {
+  return html
+    .replaceAll(/搜索 \d+ 篇/g, `搜索 ${counts.articleCount} 篇`)
+    .replaceAll(/共 \d+ 篇/g, `共 ${counts.articleCount} 篇`)
+    .replaceAll(/aihero\.dev · \d+ 篇/g, `aihero.dev · ${counts.articleCount} 篇`);
+}
+
+async function writeSiteCounts(counts) {
+  const guidesPath = path.join(repoRoot, "site/assets/data/guides.json");
+  const guides = JSON.parse(await readFile(guidesPath, "utf8"));
+  const guide = guides.find((item) => item.id === "aihero-handbook");
+  if (!guide) throw new Error("guides.json is missing aihero-handbook");
+  guide.articleCount = counts.articleCount;
+  guide.topicCount = counts.topicCount;
+  await writeFile(guidesPath, `${JSON.stringify(guides, null, 2)}\n`);
+
+  const homePath = path.join(repoRoot, "site/index.html");
+  const home = await readFile(homePath, "utf8");
+  const next = home.replace(
+    /(<a class="topic-guide-row" href="\/guides\/aihero-handbook\/">[\s\S]*?<span class="package-metrics">)[^<]+<br>[^<]+(<\/span>)/,
+    `$1${counts.articleCount} 篇文章<br>${counts.topicCount} 个主题$2`
+  );
+  if (next === home && !home.includes(`${counts.articleCount} 篇文章`)) {
+    throw new Error("Skills123 home topic row was not updated");
+  }
+  await writeFile(homePath, next);
+}
+
+async function rebuildSearchAndCounts() {
+  handbookCounts = await loadInventory();
+  const { pages, sections } = await buildSearchIndexes();
+  await writeFile(path.join(guideRoot, "search-sections.json"), `${JSON.stringify(sections)}\n`);
+  const sectionStamp = stamp(await readFile(path.join(guideRoot, "search-sections.json")), 16);
+  const files = [];
+  async function walk(dir) {
+    for (const entry of await readdir(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) await walk(full);
+      else if (entry.name.endsWith(".html")) files.push(full);
+    }
+  }
+  await walk(guideRoot);
+  for (const file of files) {
+    let html = await readFile(file, "utf8");
+    const tag = html.includes('id="site-search-index"') ? extractSearchTag(html) : "";
+    if (tag) {
+      const start = tag.indexOf(">") + 1;
+      const nextTag = `${tag.slice(0, start)}${jsonForHtml(pages)}</script>`
+        .replace(/search-sections\.json\?v=[A-Za-z0-9]+/, `search-sections.json?v=${sectionStamp}`);
+      html = html.replace(tag, nextTag);
+    }
+    html = stampHandbookCounts(html, handbookCounts);
+    await writeFile(file, html);
+  }
+  await writeSiteCounts(handbookCounts);
+  await stampAssets(files);
+  console.log(`rebuilt search for ${pages.length} pages and ${sections.length} sections; articleCount ${handbookCounts.articleCount}; topicCount ${handbookCounts.topicCount}`);
 }
 
 async function loadSources() {
@@ -508,6 +626,13 @@ async function rebuildSearch(redirects) {
   }
   await writeFile(path.join(guideRoot, "search-sections.json"), `${JSON.stringify(next)}\n`);
 }
+
+if (process.argv.includes("--rebuild-search")) {
+  await rebuildSearchAndCounts();
+  process.exit(0);
+}
+
+handbookCounts = await loadInventory();
 
 const sources = await loadSources();
 const merges = mergeIndex();
@@ -633,22 +758,6 @@ let missing = await readFile(notFound, "utf8");
 missing = rewriteHtml(missing, rewriteMap);
 await writeFile(notFound, missing);
 
-const htmlFiles = [];
-async function walkHtml(dir) {
-  for (const entry of await readdir(dir, { withFileTypes: true })) {
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) await walkHtml(full);
-    else if (entry.name.endsWith(".html")) htmlFiles.push(full);
-  }
-}
-await walkHtml(guideRoot);
-const sectionStamp = stamp(await readFile(path.join(guideRoot, "search-sections.json")), 16);
-for (const file of htmlFiles) {
-  let html = await readFile(file, "utf8");
-  const tag = extractSearchTag(html);
-  if (tag) html = html.replace(tag, rewriteSearchTag(tag, rewriteMap).replace(/search-sections\.json\?v=[A-Za-z0-9]+/, `search-sections.json?v=${sectionStamp}`));
-  await writeFile(file, html);
-}
-await stampAssets(htmlFiles);
+await rebuildSearchAndCounts();
 
 console.log(`generated ${Object.keys(redirects).length} redirects, ${sandcastleUrls.length} sandcastle removals`);

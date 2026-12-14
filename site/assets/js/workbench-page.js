@@ -21,7 +21,7 @@ async function loadModel() {
   const [workbench, catalog, guides] = await Promise.all([
     fetchJson("/assets/data/workbench.json?v=84a52e5788ce"),
     fetchJson("/assets/data/catalog.json?v=1ef12414be6f"),
-    fetchJson("/assets/data/guides.json?v=c2e416f66605"),
+    fetchJson("/assets/data/guides.json?v=61a09b2e52a9"),
   ]);
   return buildWorkbenchModel(workbench, createWorkbenchLookup({ catalog, guides }));
 }

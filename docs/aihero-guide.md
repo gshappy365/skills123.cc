@@ -14,5 +14,15 @@ tree. The archived Astro tree has no `content/` directory. The published docs
 tree is generated from the committed snapshot with
 `node scripts/generate-aihero-handbook-docs.mjs`, then checked with
 `node scripts/check-aihero-guide.mjs`. That generator also merges the same-task
-pages named in `docs/aihero-handbook-ia.md`. Tests: `tests/aihero-guide.test.mjs`.
+pages named in `docs/aihero-handbook-ia.md`. Rebuild search and counts with
+`node scripts/generate-aihero-handbook-docs.mjs --rebuild-search`. A full
+generate already runs that rebuild. The rebuild writes a short page index into
+`#site-search-index` and one full-text row per live docs page into
+`search-sections.json`. Stub and removal pages stay out of both indexes.
+Tests: `tests/aihero-guide.test.mjs`.
 The rewrite contract is `docs/aihero-handbook-ia.md`.
+
+Count rule: run `node scripts/inventory-aihero-handbook.mjs`. `topicCount` is
+the printed `topicCount`. `articleCount` is the printed `articleHrefCount`. The
+script has no `articleCount` line. `guides.json`, the handbook home, the
+Skills123 topic row, and the tests use those two printed numbers.
