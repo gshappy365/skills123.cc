@@ -45,6 +45,8 @@
   /* details 收起时，子项必须真的隐藏（骨架的侧栏样式会把它显示出来） */
   .site-nav__fold:not([open]) > .xxd-sidebar__sub { display: none; }
   .site-nav__fold .xxd-sidebar__sub .xxd-sidebar__item { font-size: var(--text-xs, 12px); }
+  .site-nav__subgroup { margin-block: 2px; }
+  .site-nav__subgroup > .xxd-sidebar__sub { padding-inline-start: var(--space-3); }
 
   /* ---------- 正文页头 ---------- */
   .tu-doc { padding-top: var(--space-6); }
