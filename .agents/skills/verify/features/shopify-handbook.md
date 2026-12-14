@@ -11,7 +11,9 @@ The Shopify handbook is the committed snapshot under `site/guides/shopify-handbo
 - **Liquid article (`/guides/shopify-handbook/docs/theme-dev/getting-started/`)**: live Liquid intro. The sidebar lists it once, under 主题开发与 Liquid. The old `/liquid/getting-started/` URL is a stub.
 - **About article (`/guides/shopify-handbook/docs/site/about/`)**: live about page. The old `/about/` URL is a stub.
 - **Old URL stubs**: a stub such as `/guides/shopify-handbook/basic/` returns HTTP 200, prints the old URL and the new URL, and links to the new URL. Local verify saves the stub, then opens the target named by the stub. Retired hb-2 article URLs keep the same stub shape and name the merged page plus heading.
-- **Skills123 home entry**: `/` still links `/guides/shopify-handbook/`.
+- **Skills123 home entry**: `/` still links `/guides/shopify-handbook/`. The topic row shows the handbook `articleCount` from `guides.json`.
+- **Handbook search (`--scenario handbook-search`)**: open `/guides/shopify-handbook/`, click `#site-search`, type `注册`, and save the result list.
+- **Merged theme search (`--scenario handbook-search-theme`)**: type `选主题` and open the hit. The merged page `/guides/shopify-handbook/docs/themes/choose-a-theme/` shows its `h1`.
 
 ## How to get to it (user POV)
 
@@ -37,6 +39,12 @@ node scripts/verify-site.mjs --route /guides/shopify-handbook/docs/theme-dev/get
 
 # Old category stub, then open the printed new URL
 node scripts/verify-site.mjs --route /guides/shopify-handbook/basic/ --viewport 1440x900 --name handbook-basic-stub --out /tmp/verify-handbook
+
+# Handbook search for 注册
+node scripts/verify-site.mjs --scenario handbook-search --out /tmp/verify-handbook
+
+# Handbook search for 选主题 opens the merged theme page
+node scripts/verify-site.mjs --scenario handbook-search-theme --out /tmp/verify-handbook
 ```
 
 Key stable selectors:
@@ -56,11 +64,13 @@ Observable end states:
 - `/guides/shopify-handbook/docs/getting-started/register-your-store/` at `1440x900` shows `#site-nav` and `nav.site-toc`. Sidebar article links show the article title, not `Shopify 独立站手册`.
 - `/guides/shopify-handbook/docs/theme-dev/getting-started/` opens 主题开发与 Liquid and lists Liquid 快速入门 once.
 - `/guides/shopify-handbook/basic/` prints `/guides/shopify-handbook/docs/basic/` and links there.
-- `/` still contains `href="/guides/shopify-handbook/"`.
+- `/` still contains `href="/guides/shopify-handbook/"`. The Shopify topic row shows the inventory article count.
+- `--scenario handbook-search` opens the handbook search palette and lists a `注册` hit.
+- `--scenario handbook-search-theme` opens `/guides/shopify-handbook/docs/themes/choose-a-theme/` and the merged `h1` is visible.
 
 ## Gotchas
 
-- `scripts/verify-site.mjs` has no handbook search scenario until hb-4 adds `--scenario handbook-search`.
+- Drive handbook search with `--scenario handbook-search` and `--scenario handbook-search-theme`.
 - The local static server returns HTTP 200 for every current `index.html`, including stubs. A live check saves the stub page, then opens the target URL that the stub names.
-- The handbook home currently says `17 个专题`. The inventory script currently prints 16 topic slugs. Keep the homepage copy until hb-4 rewrites the counts.
+- Handbook counts come from `node scripts/inventory-shopify-handbook.mjs` and the count rule in `docs/shopify-handbook-guide.md`.
 - Other guides under `site/guides/**` stay out of this feature map.

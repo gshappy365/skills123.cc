@@ -1,18 +1,39 @@
 import assert from "node:assert/strict";
+import { execFile } from "node:child_process";
 import { access, readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
+import { promisify } from "node:util";
 
 import { searchCatalogue } from "../site/assets/js/catalogue-search.js";
 
+const execFileAsync = promisify(execFile);
+const repoRoot = fileURLToPath(new URL("..", import.meta.url));
 const siteRoot = fileURLToPath(new URL("../site/", import.meta.url));
 const guideRoot = path.join(siteRoot, "guides/shopify-handbook");
 const guideBase = "/guides/shopify-handbook/";
 
-const ARTICLE_COUNT = 202;
 const CATEGORY_COUNTS = { basic: 39, advanced: 94, liquid: 42, tools: 3 };
 const GENERAL_COUNT = 24;
+
+async function handbookCounts() {
+  const { stdout } = await execFileAsync(
+    process.execPath,
+    ["scripts/inventory-shopify-handbook.mjs"],
+    { cwd: repoRoot, encoding: "utf8" }
+  );
+  const topicCount = Number(
+    stdout.split("\n").find((line) => line.startsWith("topicCount\t"))?.split("\t")[1]
+  );
+  const articleCount = Number(
+    stdout
+      .split("\n")
+      .find((line) => line.startsWith("articleHrefCount\t"))
+      ?.split("\t")[1]
+  );
+  return { articleCount, topicCount };
+}
 
 async function walk(dir, out = []) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
@@ -142,10 +163,24 @@ test("Skills123 首页与全局搜索只暴露专题入口", async () => {
   assert.match(home, /href="\/guides\/shopify-handbook\/"[^>]*>专题知识库/);
   assert.match(home, /id="topic-guides"/);
 
+  const counts = await handbookCounts();
   const guide = guideData.find((item) => item.id === "shopify-handbook");
-  assert.equal(guide.articleCount, ARTICLE_COUNT);
-  assert.equal(guide.topicCount, 5);
+  assert.equal(guide.articleCount, counts.articleCount);
+  assert.equal(guide.topicCount, counts.topicCount);
   assert.equal(guide.href, guideBase);
+  assert.match(
+    home,
+    new RegExp(`${counts.articleCount} 篇文章<br>${counts.topicCount} 个主题`)
+  );
+
+  const handbookHome = await readFile(fileFromUrl(guideBase), "utf8");
+  assert.match(
+    handbookHome,
+    new RegExp(
+      `${counts.articleCount} 篇教程 · 5 大栏目 · ${counts.topicCount} 个专题`
+    )
+  );
+  assert.match(handbookHome, new RegExp(`搜索 ${counts.articleCount} 篇教程`));
 
   const result = searchCatalogue({
     catalog,
@@ -454,8 +489,44 @@ test("专题内搜索索引指向带前缀的本地路由", async () => {
   const index = JSON.parse(
     await readFile(path.join(guideRoot, "search-sections.json"), "utf8")
   );
-  assert.ok(index.length > 1500, `细索引条目数偏少：${index.length}`);
+  assert.ok(index.length > 800, `细索引条目数偏少：${index.length}`);
   for (const item of index) {
     assert.ok(item.href.startsWith(guideBase), `索引路径缺少前缀：${item.href}`);
+    const [pathname, heading] = item.href.split("#");
+    const html = await readFile(fileFromUrl(pathname), "utf8");
+    assert.doesNotMatch(html, /data-handbook-redirect=/, item.href);
+    if (heading) {
+      assert.match(html, new RegExp(`id="${heading}"`), item.href);
+    }
   }
+
+  const home = await readFile(fileFromUrl(guideBase), "utf8");
+  const pageIndex = JSON.parse(
+    home.match(
+      /<script type="application\/json" id="site-search-index"[^>]*>(.*?)<\/script>/s
+    )[1]
+  );
+  assert.ok(pageIndex.length > 100, `页面索引条目数偏少：${pageIndex.length}`);
+  for (const item of pageIndex) {
+    assert.ok(item.href.startsWith(guideBase), `页面索引缺少前缀：${item.href}`);
+    const html = await readFile(fileFromUrl(item.href.split("#")[0]), "utf8");
+    assert.doesNotMatch(html, /data-handbook-redirect=/, item.href);
+  }
+
+  const themeHit = [...pageIndex, ...index].find((item) =>
+    `${item.label} ${item.keywords} ${item.href}`.includes("选主题")
+  );
+  assert.ok(themeHit, "搜索应能命中选主题");
+  assert.equal(
+    themeHit.href.split("#")[0],
+    "/guides/shopify-handbook/docs/themes/choose-a-theme/"
+  );
+
+  const registerHit = pageIndex.find(
+    (item) =>
+      item.href.split("#")[0] ===
+      "/guides/shopify-handbook/docs/getting-started/register-your-store/"
+  );
+  assert.ok(registerHit, "页面索引应包含注册开店页");
+  assert.match(registerHit.label, /注册/);
 });

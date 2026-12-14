@@ -223,7 +223,7 @@ async function renderWorkbenchStripWhenReady() {
 async function init() {
   [state.catalog, state.guides] = await Promise.all([
     fetch("/assets/data/catalog.json?v=1ef12414be6f").then((response) => response.json()),
-    fetch("/assets/data/guides.json?v=a06ccd24b2d6").then((response) => response.json()),
+    fetch("/assets/data/guides.json?v=c2e416f66605").then((response) => response.json()),
   ]);
   state.packageSkills = await loadPackageSkills(state.catalog, (url) =>
     fetch(url).then((response) => response.json())

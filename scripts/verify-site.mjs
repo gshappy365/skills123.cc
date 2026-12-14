@@ -496,6 +496,61 @@ const SCENARIOS = {
     route: "/",
     viewports: [{ width: 1440, height: 900, suffix: "doctor" }],
   },
+  "handbook-search": {
+    route: "/guides/shopify-handbook/",
+    viewports: [{ width: 1440, height: 900, suffix: "desktop" }],
+    interact: async (page) => {
+      await page.locator("#site-search").click();
+      const input = page.locator(".xxd-palette__search input, .xxd-palette input").first();
+      await input.waitFor({ state: "visible" });
+      await input.fill("注册");
+      await page.waitForFunction(() => {
+        const list = document.querySelector(".xxd-palette__list");
+        return Boolean(list && list.innerText.includes("注册"));
+      });
+      const hits = await page.locator(".xxd-palette__list").innerText();
+      const opened = hits.includes("注册");
+      return [
+        {
+          name: "handbook search 注册 shows a hit",
+          expected: true,
+          actual: opened,
+          passed: opened,
+        },
+      ];
+    },
+  },
+  "handbook-search-theme": {
+    route: "/guides/shopify-handbook/",
+    viewports: [{ width: 1440, height: 900, suffix: "desktop" }],
+    interact: async (page) => {
+      await page.locator("#site-search").click();
+      const input = page.locator(".xxd-palette__search input, .xxd-palette input").first();
+      await input.waitFor({ state: "visible" });
+      await input.fill("选主题");
+      await page.waitForFunction(() => {
+        const list = document.querySelector(".xxd-palette__list");
+        return Boolean(list && /选主题|怎么选/.test(list.innerText));
+      });
+      const hit = page
+        .locator(".xxd-palette__list [role='option'], .xxd-palette__list button, .xxd-palette__list a, .xxd-palette__list li")
+        .filter({ hasText: /选主题|怎么选/ })
+        .first();
+      await hit.click();
+      await page.waitForURL(/\/guides\/shopify-handbook\/docs\/themes\/choose-a-theme\//);
+      const h1 = page.locator("main#main h1");
+      const visible = await h1.isVisible();
+      const text = (await h1.innerText()).trim();
+      return [
+        {
+          name: "merged theme page h1 visible",
+          expected: true,
+          actual: visible,
+          passed: visible && text.length > 0,
+        },
+      ];
+    },
+  },
 };
 
 function printHelp() {
