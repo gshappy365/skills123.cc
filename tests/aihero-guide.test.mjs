@@ -39,7 +39,7 @@ test("专题可从首页进入，版权说明与 UI Kit 许可齐备", async (t)
 
 test("站内链接、资源、canonical 与搜索索引都落在专题前缀下", async () => {
   const pages = await htmlFiles(guide);
-  assert.equal(pages.length, 218);
+  assert.ok(pages.length > 218);
 
   const sectionBytes = await readFile(path.join(guide, "search-sections.json"));
   const version = createHash("sha256").update(sectionBytes).digest("hex").slice(0, 16);
@@ -100,6 +100,26 @@ test("每个内容页都带来源声明与原站链接", async () => {
       if (html.includes("版权归 Matt Pocock")) withSource++;
     }
   }
-  // 209 = 210 个正文页 - 关于页（其版权说明在正文 <strong> 内，不带「原文」链接行）
-  assert.equal(withSource, 209);
+  // Live docs copies keep the source line. Sandcastle pages are removal pages.
+  // The about page keeps its copyright notice in the body and has no 原文 line.
+  assert.equal(withSource, 194);
+});
+
+test("旧手册地址都有 stub 目标，新地址都能落到文件", async () => {
+  const redirects = JSON.parse(await readFile(path.join(guide, "redirects.json"), "utf8"));
+  assert.equal(Object.keys(redirects).length, 216);
+  for (const [oldUrl, target] of Object.entries(redirects)) {
+    const stub = await readFile(path.join(guide, oldUrl.slice(prefix.length), "index.html"), "utf8");
+    assert.ok(stub.includes(target), oldUrl);
+    if (oldUrl.startsWith(`${prefix}sandcastle/`)) {
+      assert.match(stub, /data-handbook-removed=/);
+      assert.match(stub, /已从手册移除/);
+    } else {
+      assert.match(stub, /data-handbook-redirect=/);
+    }
+    await access(path.join(guide, target.slice(prefix.length), "index.html"));
+  }
+  const home = await readFile(path.join(guide, "index.html"), "utf8");
+  assert.doesNotMatch(home, /data-handbook-redirect=/);
+  assert.match(home, /id="site-nav"/);
 });

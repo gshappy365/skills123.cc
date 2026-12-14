@@ -10,6 +10,8 @@ on rights-holder objection. See guide `SOURCE-README.md` and `docs/guide-publish
 
 **Rebuild:** archived in `docs/aihero-handbook-source/` (+ `source-sha256.txt`,
 lockfile). Content crawl inputs live outside the repo under the WorkBuddy craft
-tree. Build with `SITE_BASE=/guides/aihero-handbook SITE_URL=https://skills123.cc
-SITE_TITLE_SUFFIX=" · Skills123" SITE_HOME=/ SITE_HOME_LABEL=Skills123 npm run build`,
-then `SITE_BASE=… npm run check`. Tests: `tests/aihero-guide.test.mjs`.
+tree. The archived Astro tree has no `content/` directory. The published docs
+tree is generated from the committed snapshot with
+`node scripts/generate-aihero-handbook-docs.mjs`, then checked with
+`node scripts/check-aihero-guide.mjs`. Tests: `tests/aihero-guide.test.mjs`.
+The rewrite contract is `docs/aihero-handbook-ia.md`.

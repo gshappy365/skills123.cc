@@ -240,6 +240,16 @@ The local static server returns HTTP 200 for a stub page. A live check opens the
 
 The right table of contents lists `h2` and `h3` headings already present in the source. Pages with no source `h2` or `h3` keep an empty table of contents. Every TOC entry comes from a source heading.
 
+## Rebuild lever
+
+ah-2 generates the docs tree from the committed snapshot with `node scripts/generate-aihero-handbook-docs.mjs`. The archived generator under `docs/aihero-handbook-source/source/` has no `content/` directory, so this pull request does not rebuild HTML from that Astro tree.
+
+Live pages move to the matching `/guides/aihero-handbook/docs/` path. The handbook home stays at `/guides/aihero-handbook/`. `/guides/aihero-handbook/docs/` is the same home. Each old article URL keeps a stub that names the new URL. Each old Sandcastle URL keeps a removal page that names the handbook home.
+
+`/guides/aihero-handbook/articles/grill-with-docs/` stays a separate page in ah-2. The sidebar lists it under `技能相关文章` so the title stays reachable. The two duplicate changelog URLs stay separate pages and sit under `近期更新`. ah-3 still decides the merges.
+
+A stub keeps the old URL in `og:url` and canonical, names the new URL, links there, and includes a refresh tag. The stub has no robots noindex tag. Local verify records HTTP 200 for the stub.
+
 ## Verify feature map
 
 `.agents/skills/verify/features/README.md` now lists the AI Hero handbook. Other guides under `site/guides/**` stay out of that map, except the Shopify handbook and this handbook. Drive handbook routes with `node scripts/verify-site.mjs`.

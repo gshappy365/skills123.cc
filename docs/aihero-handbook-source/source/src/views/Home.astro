@@ -12,20 +12,20 @@ const headings = [
 
 // 原站 /learn 的「四个问题」入口，换成对应的本站路径
 const PATHS = [
-  { k: "刚接触", q: "AI 编码到底是怎么回事？", href: "/map/llm-fundamentals", d: "从 LLM、token、工具调用讲起的底层概念路线，零基础可读。" },
-  { k: "想上手", q: "怎么把 AI 编码真正用起来？", href: "/map/ai-engineer-roadmap", d: "AI 工程师路线图：能力项、顺序、每一步用什么资源练。" },
-  { k: "要效率", q: "有哪些能直接装的技能？", href: "/skills", d: "31 个技能：/grill-me 拷问方案、/tdd 测试驱动、/code-review 评审……" },
-  { k: "查概念", q: "这个词到底是什么意思？", href: "/dictionary", d: "70+ 词条一句话讲清：harness、compaction、progressive disclosure……" },
+  { k: "刚接触", q: "AI 编码到底是怎么回事？", href: "/docs/map/llm-fundamentals", d: "从 LLM、token、工具调用讲起的底层概念路线，零基础可读。" },
+  { k: "想上手", q: "怎么把 AI 编码真正用起来？", href: "/docs/map/ai-engineer-roadmap", d: "AI 工程师路线图：能力项、顺序、每一步用什么资源练。" },
+  { k: "要效率", q: "有哪些能直接装的技能？", href: "/docs/skills", d: "31 个技能：/grill-me 拷问方案、/tdd 测试驱动、/code-review 评审……" },
+  { k: "查概念", q: "这个词到底是什么意思？", href: "/docs/dictionary", d: "70+ 词条一句话讲清：harness、compaction、progressive disclosure……" },
 ];
 
 const ROUTES = [
-  { t: "LLM Fundamentals", href: "/map/llm-fundamentals", d: "模型、token、采样、工具调用的底层逻辑。", n: 6 },
-  { t: "AI Engineer Roadmap", href: "/map/ai-engineer-roadmap", d: "从使用者到 AI 工程师的能力地图。", n: 8 },
-  { t: "MCP 教程", href: "/map/model-context-protocol-tutorial", d: "把外部工具接进 Agent 的标准协议。", n: 9 },
-  { t: "Vercel AI SDK 教程", href: "/map/vercel-ai-sdk-tutorial", d: "TypeScript 应用接模型的完整教程。", n: 18 },
+  { t: "LLM Fundamentals", href: "/docs/map/llm-fundamentals", d: "模型、token、采样、工具调用的底层逻辑。", n: 6 },
+  { t: "AI Engineer Roadmap", href: "/docs/map/ai-engineer-roadmap", d: "从使用者到 AI 工程师的能力地图。", n: 8 },
+  { t: "MCP 教程", href: "/docs/map/model-context-protocol-tutorial", d: "把外部工具接进 Agent 的标准协议。", n: 9 },
+  { t: "Vercel AI SDK 教程", href: "/docs/map/vercel-ai-sdk-tutorial", d: "TypeScript 应用接模型的完整教程。", n: 18 },
 ].map((r) => ({ ...r, n: (navGroups.find((g) => g.id === "map")?.items || []).length ? r.n : r.n }));
 
-const CAT_ORDER = ["map", "articles", "skills", "dictionary", "sandcastle", "workshops"];
+const CAT_ORDER = ["map", "articles", "skills", "dictionary", "workshops"];
 const inside = CAT_ORDER.map((id) => navGroups.find((g) => g.id === id)).filter(Boolean);
 ---
 
@@ -39,8 +39,8 @@ const inside = CAT_ORDER.map((id) => navGroups.find((g) => g.id === id)).filter(
         一套可安装的编码技能、一部 AI 编码词典。全部内容已翻译为简体中文，栏目结构与站内链接保持原样——检索、跳转都在这里完成。
       </p>
       <div class="tu-hero__cta">
-        <a class="tu-btn" href={href("/map/learn")}>从学习地图开始 <i data-xxd-icon="ArrowRight" data-size="16"></i></a>
-        <a class="tu-btn tu-btn--ghost" href={href("/dictionary")}>直接查词典</a>
+        <a class="tu-btn" href={href("/docs/map/learn")}>从学习地图开始 <i data-xxd-icon="ArrowRight" data-size="16"></i></a>
+        <a class="tu-btn tu-btn--ghost" href={href("/docs/dictionary")}>直接查词典</a>
         <a class="tu-btn tu-btn--plain" href={REPO} target="_blank" rel="noreferrer">去原站订阅支持作者</a>
       </div>
       <p class="tu-hero__note">本站为非商业学习存档，内容版权归原作者；快照生成于 2026-11-14，最新内容以 <a href={REPO} target="_blank" rel="noreferrer">原站</a> 为准。</p>
@@ -88,13 +88,13 @@ const inside = CAT_ORDER.map((id) => navGroups.find((g) => g.id === id)).filter(
 
     <div class="tu-note tu-note--amber tu-home__warn">
       <strong>版权与用途</strong>
-      <p>本站是 <strong>非商业的中文翻译存档</strong>：原文版权归 <a href={REPO} target="_blank" rel="noreferrer">Matt Pocock / AI Hero</a> 所有，翻译仅供学习参考，中文译文如有出入以英文原文为准。觉得有用请去原站订阅。详见 <a href={href("/map/about")}>关于与版权说明</a>。</p>
+      <p>本站是 <strong>非商业的中文翻译存档</strong>：原文版权归 <a href={REPO} target="_blank" rel="noreferrer">Matt Pocock / AI Hero</a> 所有，翻译仅供学习参考，中文译文如有出入以英文原文为准。觉得有用请去原站订阅。详见 <a href={href("/docs/map/about")}>关于与版权说明</a>。</p>
     </div>
 
     <footer class="tu-home__foot">
       <p>
         非官方中文翻译版。内容抓取自 <a href={REPO} target="_blank" rel="noreferrer">aihero.dev</a>（2026-11-14 快照），
-        信息架构参考自公开的 xxd-pstack 教程方法。详见 <a href={href("/map/about")}>关于与版权说明</a>。
+        信息架构参考自公开的 xxd-pstack 教程方法。详见 <a href={href("/docs/map/about")}>关于与版权说明</a>。
       </p>
     </footer>
   </div>

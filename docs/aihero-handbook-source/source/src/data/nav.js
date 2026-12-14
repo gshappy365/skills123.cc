@@ -16,19 +16,24 @@ export const CATEGORY_META = {
   articles: { icon: "FileText", short: "深度文章", sum: "提示词、评估、Agent 模式、Claude Code 实战" },
   skills: { icon: "Puzzle", short: "技能库", sum: "31 个可安装技能：/grill-me、/tdd、/code-review……" },
   dictionary: { icon: "BookOpen", short: "AI 编码词典", sum: "70+ 个术语：一句话定义 + 展开 + 用法示例" },
-  sandcastle: { icon: "Boxes", short: "Sandcastle 文档", sum: "云端沙箱跑 Agent：概念、提供方、分支、会话" },
   workshops: { icon: "Presentation", short: "工作坊", sum: "AI Coding 与 AI SDK v6 两套 Crash Course" },
 };
 
-/** 左栏：每个栏目一个分组；地图栏目按「路线」分组。 */
-export const navGroups = categories.map((c) => ({
+function docsHref(path) {
+  const live = href(path);
+  if (path === "/" || path === "") return live;
+  return live.replace(/\/guides\/aihero-handbook\//, "/guides/aihero-handbook/docs/");
+}
+
+/** 左栏：每个栏目一个分组。Sandcastle 不进侧栏。深度文章和技能库的子组由快照生成器写入。 */
+export const navGroups = categories.filter((c) => c.id !== "sandcastle").map((c) => ({
   id: c.id,
   label: c.label,
   count: c.count,
   short: CATEGORY_META[c.id]?.short ?? c.label,
   icon: CATEGORY_META[c.id]?.icon ?? "Files",
   sum: CATEGORY_META[c.id]?.sum ?? "",
-  href: href("/" + c.id),
+  href: docsHref("/" + c.id),
   items: groupItems(c.id).filter((p) => p.href !== "/" + c.id && p.href !== "/map/about"),
   subGroups: null,
 }));
