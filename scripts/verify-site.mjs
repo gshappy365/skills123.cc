@@ -520,6 +520,63 @@ const SCENARIOS = {
       ];
     },
   },
+  "handbook-search-aihero": {
+    route: "/guides/aihero-handbook/",
+    viewports: [{ width: 1440, height: 900, suffix: "desktop" }],
+    interact: async (page) => {
+      await page.locator("#site-search").click();
+      const input = page.locator(".xxd-palette__search input, .xxd-palette input").first();
+      await input.waitFor({ state: "visible" });
+      await input.fill("Agent");
+      await page.waitForFunction(() => {
+        const list = document.querySelector(".xxd-palette__list");
+        return Boolean(list && /Agent|智能体/.test(list.innerText));
+      });
+      const hits = await page.locator(".xxd-palette__list").innerText();
+      const opened = /Agent|智能体/.test(hits);
+      return [
+        {
+          name: "handbook search Agent shows a live docs hit",
+          expected: true,
+          actual: opened,
+          passed: opened,
+        },
+      ];
+    },
+  },
+  "handbook-search-aihero-hit": {
+    route: "/guides/aihero-handbook/",
+    viewports: [{ width: 1440, height: 900, suffix: "desktop" }],
+    interact: async (page) => {
+      await page.locator("#site-search").click();
+      const input = page.locator(".xxd-palette__search input, .xxd-palette input").first();
+      await input.waitFor({ state: "visible" });
+      await input.fill("Agent");
+      await page.waitForFunction(() => {
+        const list = document.querySelector(".xxd-palette__list");
+        return Boolean(list && /Agent|智能体/.test(list.innerText));
+      });
+      const hit = page
+        .locator(".xxd-palette__list [role='option'], .xxd-palette__list button, .xxd-palette__list a, .xxd-palette__list li")
+        .filter({ hasText: /Agent|智能体/ })
+        .first();
+      await hit.click();
+      await page.waitForURL(/\/guides\/aihero-handbook\/docs\//);
+      const url = page.url();
+      const h1 = page.locator("main h1");
+      const visible = await h1.isVisible();
+      const text = (await h1.innerText()).trim();
+      const stub = await page.locator("[data-handbook-redirect], [data-handbook-removed]").count();
+      return [
+        {
+          name: "handbook search Agent opens a live docs page",
+          expected: "/guides/aihero-handbook/docs/",
+          actual: url,
+          passed: url.includes("/guides/aihero-handbook/docs/") && visible && text.length > 0 && stub === 0,
+        },
+      ];
+    },
+  },
   "handbook-search-theme": {
     route: "/guides/shopify-handbook/",
     viewports: [{ width: 1440, height: 900, suffix: "desktop" }],
