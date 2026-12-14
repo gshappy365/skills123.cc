@@ -1,14 +1,20 @@
 #!/usr/bin/env node
 import { createHash } from "node:crypto";
+import { execFile } from "node:child_process";
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { promisify } from "node:util";
+
+const execFileAsync = promisify(execFile);
 
 const repoRoot = fileURLToPath(new URL("..", import.meta.url));
 const guideRoot = path.join(repoRoot, "site/guides/shopify-handbook");
 const guideBase = "/guides/shopify-handbook/";
 const docsHome = `${guideBase}docs/`;
 const SITE_NAME = "Shopify 独立站手册";
+
+let handbookCounts = { articleCount: 0, topicCount: 0 };
 
 const TOPIC_ORDER = [
   "getting-started",
@@ -457,14 +463,14 @@ function chromeHead({ title, description, url, stamps, extraHead = "" }) {
 }
 
 function chromeTop(aboutUrl) {
-  return `<body class="xxd-page"><a class="xxd-sr-only-focusable" href="#main">跳到正文</a><header class="xxd-topbar site-top"><button class="xxd-btn site-menu" data-variant="ghost" data-icon-only aria-label="打开目录" id="site-menu" aria-controls="site-nav" aria-expanded="false"><i data-xxd-icon="Menu" data-size="18"></i></button><a class="xxd-logo site-brand" href="${guideBase}">${BRAND}<span class="site-brand__name">Shopify 独立站手册</span></a><span class="site-top__spacer"></span><div class="site-top__end"><button class="site-search" id="site-search" type="button" aria-label="搜索教程"><i data-xxd-icon="Search" data-size="16"></i><span>搜索 203 篇教程</span><kbd class="xxd-kbd">⌘K</kbd></button><div class="site-tools"><a class="site-up" href="/" aria-label="返回Skills123">← Skills123</a><button class="xxd-btn site-look" data-size="sm" data-variant="ghost" data-icon-only type="button" data-xxd-popover="site-look-pop" aria-label="外观设置" data-tooltip="外观设置" data-tooltip-placement="bottom"><i data-xxd-icon="Palette" data-size="16"></i></button><div class="xxd-popover site-look-pop" id="site-look-pop" popover data-placement="bottom-end" data-opts="{&quot;locale&quot;:&quot;zh-CN&quot;,&quot;labels&quot;:{&quot;cornersDesc&quot;:&quot;关掉就是直角&quot;}}"></div><a class="xxd-btn" data-size="sm" data-variant="ghost" href="${aboutUrl}" aria-label="关于本站" data-tooltip="关于本站" data-tooltip-placement="bottom-end"><i data-xxd-icon="Info" data-size="16"></i></a></div></div></header>`;
+  return `<body class="xxd-page"><a class="xxd-sr-only-focusable" href="#main">跳到正文</a><header class="xxd-topbar site-top"><button class="xxd-btn site-menu" data-variant="ghost" data-icon-only aria-label="打开目录" id="site-menu" aria-controls="site-nav" aria-expanded="false"><i data-xxd-icon="Menu" data-size="18"></i></button><a class="xxd-logo site-brand" href="${guideBase}">${BRAND}<span class="site-brand__name">Shopify 独立站手册</span></a><span class="site-top__spacer"></span><div class="site-top__end"><button class="site-search" id="site-search" type="button" aria-label="搜索教程"><i data-xxd-icon="Search" data-size="16"></i><span>搜索 ${handbookCounts.articleCount} 篇教程</span><kbd class="xxd-kbd">⌘K</kbd></button><div class="site-tools"><a class="site-up" href="/" aria-label="返回Skills123">← Skills123</a><button class="xxd-btn site-look" data-size="sm" data-variant="ghost" data-icon-only type="button" data-xxd-popover="site-look-pop" aria-label="外观设置" data-tooltip="外观设置" data-tooltip-placement="bottom"><i data-xxd-icon="Palette" data-size="16"></i></button><div class="xxd-popover site-look-pop" id="site-look-pop" popover data-placement="bottom-end" data-opts="{&quot;locale&quot;:&quot;zh-CN&quot;,&quot;labels&quot;:{&quot;cornersDesc&quot;:&quot;关掉就是直角&quot;}}"></div><a class="xxd-btn" data-size="sm" data-variant="ghost" href="${aboutUrl}" aria-label="关于本站" data-tooltip="关于本站" data-tooltip-placement="bottom-end"><i data-xxd-icon="Info" data-size="16"></i></a></div></div></header>`;
 }
 
 function docsPage({ title, description, url, currentUrl, body, searchTag, initScript, model, stamps, aboutUrl }) {
   const toc = tocHtml(body);
   return `${chromeHead({ title, description, url, stamps })}
 ${chromeTop(aboutUrl)}
-<div class="site-body">${sidebarHtml(model, currentUrl)}<main id="main" class="site-main">${body}<footer class="site-foot"><p>本站是 Shopify 中文教程的非官方知识库，共 203 篇内容；界面骨架沿用 xxd-ui-kit。</p></footer></main>${toc}</div><div class="site-nav-scrim" id="site-nav-scrim"></div>${searchTag}${initScript}</body></html>`;
+<div class="site-body">${sidebarHtml(model, currentUrl)}<main id="main" class="site-main">${body}<footer class="site-foot"><p>本站是 Shopify 中文教程的非官方知识库，共 ${handbookCounts.articleCount} 篇内容；界面骨架沿用 xxd-ui-kit。</p></footer></main>${toc}</div><div class="site-nav-scrim" id="site-nav-scrim"></div>${searchTag}${initScript}</body></html>`;
 }
 
 function stubPage({ title, url, target, stamps, aboutUrl, model, searchTag, initScript }) {
@@ -476,15 +482,18 @@ function stubPage({ title, url, target, stamps, aboutUrl, model, searchTag, init
     stamps,
     extraHead: `<meta http-equiv="refresh" content="8;url=${target}">`,
   })}${chromeTop(aboutUrl).replace('<body class="xxd-page">', `<body class="xxd-page" data-handbook-redirect="${target}">`)}
-<div class="site-body">${sidebarHtml(model, target)}<main id="main" class="site-main">${body}<footer class="site-foot"><p>本站是 Shopify 中文教程的非官方知识库，共 203 篇内容；界面骨架沿用 xxd-ui-kit。</p></footer></main></div><div class="site-nav-scrim" id="site-nav-scrim"></div>${searchTag}${initScript}</body></html>`;
+<div class="site-body">${sidebarHtml(model, target)}<main id="main" class="site-main">${body}<footer class="site-foot"><p>本站是 Shopify 中文教程的非官方知识库，共 ${handbookCounts.articleCount} 篇内容；界面骨架沿用 xxd-ui-kit。</p></footer></main></div><div class="site-nav-scrim" id="site-nav-scrim"></div>${searchTag}${initScript}</body></html>`;
 }
 
 function extractSearchTag(html) {
-  const match = html.match(
-    /<script type="application\/json" id="site-search-index"[\s\S]*?<\/script>/
+  const start = html.search(
+    /<script type="application\/json" id="site-search-index"/
   );
-  if (!match) throw new Error("missing site-search-index");
-  return match[0];
+  if (start < 0) throw new Error("missing site-search-index");
+  const init = html.indexOf("(() => {", start);
+  const end = html.lastIndexOf("</script>", init > start ? init : html.length);
+  if (end < start) throw new Error("missing site-search-index close");
+  return html.slice(start, end + "</script>".length);
 }
 
 function extractInit(html) {
@@ -513,6 +522,146 @@ function rewriteSearchTag(tag, redirects) {
   const json = JSON.parse(tag.slice(start, end));
   for (const item of json) item.href = rewriteSearchHref(item, redirects);
   return `${tag.slice(0, start)}${JSON.stringify(json)}</script>`;
+}
+
+function jsonForHtml(value) {
+  return JSON.stringify(value).replaceAll("<", "\\u003c");
+}
+
+function searchTagFromPages(template, pages) {
+  const start = template.indexOf(">") + 1;
+  return `${template.slice(0, start)}${jsonForHtml(pages)}</script>`;
+}
+
+function proseText(html) {
+  return decode(mainHtml(html).replace(/<script[\s\S]*?<\/script>/gi, " "));
+}
+
+function headingEntries(html) {
+  const entries = [];
+  for (const match of mainHtml(html).matchAll(
+    /<h([23])\b([^>]*)>([\s\S]*?)<\/h\1>/gi
+  )) {
+    const id = match[2].match(/\bid="([^"]+)"/)?.[1];
+    const text = decode(match[3]);
+    if (!id || !text) continue;
+    entries.push({ id, text, depth: Number(match[1]) });
+  }
+  return entries;
+}
+
+async function walkHtml(dir, out = []) {
+  for (const entry of await readdir(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      if (entry.name === "assets" || entry.name === "xxd") continue;
+      await walkHtml(full, out);
+    } else if (entry.name.endsWith(".html")) out.push(full);
+  }
+  return out;
+}
+
+async function loadInventory() {
+  const { stdout } = await execFileAsync(
+    process.execPath,
+    ["scripts/inventory-shopify-handbook.mjs"],
+    { cwd: repoRoot, encoding: "utf8" }
+  );
+  const topicCount = Number(
+    stdout.split("\n").find((line) => line.startsWith("topicCount\t"))?.split("\t")[1]
+  );
+  const articleCount = Number(
+    stdout
+      .split("\n")
+      .find((line) => line.startsWith("articleHrefCount\t"))
+      ?.split("\t")[1]
+  );
+  return { articleCount, topicCount };
+}
+
+async function buildSearchIndexes() {
+  const pages = [];
+  const sections = [];
+  const files = (await walkIndexHtml(guideRoot)).sort();
+  for (const file of files) {
+    const html = await readFile(file, "utf8");
+    if (isStub(html)) continue;
+    const url = urlFromFile(file);
+    const label = pageTitle(html) || SITE_NAME;
+    const hint = url === guideBase || url === docsHome ? SITE_NAME : label;
+    const keywords = [label, pageDescription(html), proseText(html)]
+      .filter(Boolean)
+      .join(" ")
+      .slice(0, 1200);
+    pages.push({ label, hint, keywords, href: url });
+    for (const heading of headingEntries(html)) {
+      sections.push({
+        label: `${label} › ${heading.text}`,
+        hint: label,
+        keywords: `${heading.text} ${label}`,
+        href: `${url}#${heading.id}`,
+      });
+    }
+  }
+  return { pages, sections };
+}
+
+function stampHandbookCounts(html, counts) {
+  return html
+    .replaceAll(/搜索 \d+ 篇教程/g, `搜索 ${counts.articleCount} 篇教程`)
+    .replaceAll(/共 \d+ 篇内容/g, `共 ${counts.articleCount} 篇内容`)
+    .replaceAll(/\d+ 篇教程 · 5 大栏目 · \d+ 个专题/g, `${counts.articleCount} 篇教程 · 5 大栏目 · ${counts.topicCount} 个专题`)
+    .replaceAll(/\d+ 篇中文实战教程/g, `${counts.articleCount} 篇中文实战教程`);
+}
+
+async function writeSiteCounts(counts) {
+  const guidesPath = path.join(repoRoot, "site/assets/data/guides.json");
+  const guides = JSON.parse(await readFile(guidesPath, "utf8"));
+  const guide = guides.find((item) => item.id === "shopify-handbook");
+  if (!guide) throw new Error("guides.json is missing shopify-handbook");
+  guide.articleCount = counts.articleCount;
+  guide.topicCount = counts.topicCount;
+  guide.description = `从注册开店、商品收款到 Liquid 主题开发的 ${counts.articleCount} 篇中文实战教程。`;
+  await writeFile(guidesPath, `${JSON.stringify(guides, null, 2)}\n`);
+
+  const homePath = path.join(repoRoot, "site/index.html");
+  const home = await readFile(homePath, "utf8");
+  const next = home.replace(
+    /(<a class="topic-guide-row" href="\/guides\/shopify-handbook\/">[\s\S]*?<span class="package-metrics">)[^<]+<br>[^<]+(<\/span>)/,
+    `$1${counts.articleCount} 篇文章<br>${counts.topicCount} 个主题$2`
+  );
+  if (next === home && !home.includes(`${counts.articleCount} 篇文章`)) {
+    throw new Error("Skills123 home topic row was not updated");
+  }
+  await writeFile(homePath, next);
+}
+
+async function rebuildSearchAndCounts() {
+  handbookCounts = await loadInventory();
+  const { pages, sections } = await buildSearchIndexes();
+  await writeFile(
+    path.join(guideRoot, "search-sections.json"),
+    `${JSON.stringify(sections)}\n`
+  );
+
+  const files = await walkHtml(guideRoot);
+  for (const file of files) {
+    const html = await readFile(file, "utf8");
+    if (!html.includes('id="site-search-index"')) continue;
+    const start = html.search(
+      /<script type="application\/json" id="site-search-index"/
+    );
+    const initAt = html.indexOf("(() => {", start);
+    const initScript = html.lastIndexOf("<script", initAt);
+    const tag = extractSearchTag(html);
+    const nextTag = searchTagFromPages(tag, pages);
+    const repaired = `${html.slice(0, start)}${nextTag}${html.slice(initScript)}`;
+    await writeFile(file, stampHandbookCounts(repaired, handbookCounts));
+  }
+  await writeSiteCounts(handbookCounts);
+  console.log(
+    `rebuilt search for ${pages.length} pages and ${sections.length} sections; articleCount ${handbookCounts.articleCount}; topicCount ${handbookCounts.topicCount}`
+  );
 }
 
 function overviewFor(targetUrl, model) {
@@ -710,6 +859,11 @@ async function buildStamps() {
 }
 
 async function main() {
+  if (process.argv.includes("--rebuild-search")) {
+    await rebuildSearchAndCounts();
+    return;
+  }
+  handbookCounts = await loadInventory();
   const slugs = await topicSlugs();
   const topicOrder = TOPIC_ORDER.filter((slug) => slugs.includes(slug));
   for (const slug of slugs) {
@@ -1092,6 +1246,7 @@ async function main() {
     })
   );
 
+  await rebuildSearchAndCounts();
   console.log(
     `generated ${Object.keys(redirects).length} redirects and ${usedPaths.size} docs URLs`
   );
