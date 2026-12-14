@@ -13,5 +13,6 @@ lockfile). Content crawl inputs live outside the repo under the WorkBuddy craft
 tree. The archived Astro tree has no `content/` directory. The published docs
 tree is generated from the committed snapshot with
 `node scripts/generate-aihero-handbook-docs.mjs`, then checked with
-`node scripts/check-aihero-guide.mjs`. Tests: `tests/aihero-guide.test.mjs`.
+`node scripts/check-aihero-guide.mjs`. That generator also merges the same-task
+pages named in `docs/aihero-handbook-ia.md`. Tests: `tests/aihero-guide.test.mjs`.
 The rewrite contract is `docs/aihero-handbook-ia.md`.

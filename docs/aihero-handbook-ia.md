@@ -228,7 +228,22 @@ The local preview showed the skill page and the article as one page. Both curren
 | skill page | `/guides/aihero-handbook/skills/grill-with-docs/` | `https://www.aihero.dev/skills-grill-with-docs` | `none` |
 | article | `/guides/aihero-handbook/articles/grill-with-docs/` | `https://www.aihero.dev/grill-with-docs` | `none` |
 
-ah-3 puts these two URLs in the same-task cluster only after it records heading overlap and these source URLs. A merged page keeps an empty right table of contents, because neither source page has an `h2` or `h3`.
+ah-3 records heading overlap as none. Both live pages still answer how to run `/grill-with-docs`: each page tells the reader to type `/grill-with-docs`, interview until shared understanding, and write glossary terms and decisions into the repository. ah-3 merges the article onto the skill page. A merged page keeps an empty right table of contents, because neither source page has an `h2` or `h3`. `/guides/aihero-handbook/articles/my-grill-me-skill-has-gone-viral/` stays its own page. `/guides/aihero-handbook/dictionary/agent/` stays separate from `/guides/aihero-handbook/articles/what-is-an-agent/`.
+
+## Merge table
+
+Each row names the old source URL, the new live URL, and the heading id that receives that old URL. The kept changelog and skill pages also feed the merged page, so their source URLs stay on that page.
+
+| Old source URL | New URL | Heading id |
+| --- | --- | --- |
+| `https://www.aihero.dev/skills/skills-changelog-v13-implement-spec-pr-retro-and-glossary-md` | `/guides/aihero-handbook/docs/skills/changelog-v13-implement-spec-pr-retro-and-glossary-md/` | `sec-1` |
+| `https://www.aihero.dev/skills-changelog-v13-implement-spec-pr-retro-and-glossary-md` | `/guides/aihero-handbook/docs/skills/changelog-v13-implement-spec-pr-retro-and-glossary-md/` | `sec-1` |
+| `https://www.aihero.dev/skills/skills-changelog-ubiquitous-language-grill-with-docs` | `/guides/aihero-handbook/docs/skills/changelog-ubiquitous-language-grill-with-docs/` | `sec-1` |
+| `https://www.aihero.dev/skills-changelog-ubiquitous-language-grill-with-docs` | `/guides/aihero-handbook/docs/skills/changelog-ubiquitous-language-grill-with-docs/` | `sec-1` |
+| `https://www.aihero.dev/skills-grill-with-docs` | `/guides/aihero-handbook/docs/skills/grill-with-docs/` | `none` |
+| `https://www.aihero.dev/grill-with-docs` | `/guides/aihero-handbook/docs/skills/grill-with-docs/` | `none` |
+
+The retired old URLs are `/guides/aihero-handbook/skills/changelog-changelog-v13-implement-spec-pr-retro-and-glossary-md/`, `/guides/aihero-handbook/skills/changelog-changelog-ubiquitous-language-grill-with-docs/`, and `/guides/aihero-handbook/articles/grill-with-docs/`. Each retired old URL stubs to the new URL and names the heading id. The matching `/docs/` URLs of those retired pages also stub to the merged page. The sidebar lists each merged title once.
 
 ## Redirect rule
 
@@ -246,7 +261,7 @@ ah-2 generates the docs tree from the committed snapshot with `node scripts/gene
 
 Live pages move to the matching `/guides/aihero-handbook/docs/` path. The handbook home stays at `/guides/aihero-handbook/`. `/guides/aihero-handbook/docs/` is the same home. Each old article URL keeps a stub that names the new URL. Each old Sandcastle URL keeps a removal page that names the handbook home.
 
-`/guides/aihero-handbook/articles/grill-with-docs/` stays a separate page in ah-2. The sidebar lists it under `技能相关文章` so the title stays reachable. The two duplicate changelog URLs stay separate pages and sit under `近期更新`. ah-3 still decides the merges.
+ah-3 merges the duplicate changelog pairs and the grill-with-docs skill page with its article, using the merge table above. The same generator writes the merged docs pages, the retired stubs, and `redirects.json`.
 
 A stub keeps the old URL in `og:url` and canonical, names the new URL, links there, and includes a refresh tag. The stub has no robots noindex tag. Local verify records HTTP 200 for the stub.
 

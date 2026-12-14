@@ -77,7 +77,6 @@ const ARTICLE_GROUPS = [
     "articles/my-grill-me-skill-has-gone-viral",
     "articles/skill-test-driven-development-claude-code",
     "articles/things-people-get-wrong-with-grill-me-and-grill-with-docs",
-    "articles/grill-with-docs",
   ]],
   ["notes", "观点与随笔", [
     "articles/2025-the-year-building-with-gen-ais-gets-boring~d53hd",
@@ -108,16 +107,32 @@ const SKILL_GROUPS = [
   ]],
   ["log", "近期更新", [
     "skills/changelog-v13-implement-spec-pr-retro-and-glossary-md",
-    "skills/changelog-changelog-v13-implement-spec-pr-retro-and-glossary-md",
     "skills/changelog-v12-wait-what-writing-for-agents-claude-code-plugin-and-more",
     "skills/changelog-v1-1-wayfinder-to-spec-to-tickets-grilling-improvements",
     "skills/changelog-v1-announcement",
     "skills/changelog-handoff-prototype-review-and-writing",
     "skills/changelog-ubiquitous-language-grill-with-docs",
-    "skills/changelog-changelog-ubiquitous-language-grill-with-docs",
   ]],
   ["archived", "已归档", ["skills/resolving-merge-conflicts"]],
   ["about", "技能总览", ["skills/catalog"]],
+];
+
+const MERGES = [
+  {
+    keep: "skills/changelog-v13-implement-spec-pr-retro-and-glossary-md",
+    retire: ["skills/changelog-changelog-v13-implement-spec-pr-retro-and-glossary-md"],
+    heading: "sec-1",
+  },
+  {
+    keep: "skills/changelog-ubiquitous-language-grill-with-docs",
+    retire: ["skills/changelog-changelog-ubiquitous-language-grill-with-docs"],
+    heading: "sec-1",
+  },
+  {
+    keep: "skills/grill-with-docs",
+    retire: ["articles/grill-with-docs"],
+    heading: "none",
+  },
 ];
 
 function stamp(bytes, length) {
@@ -202,6 +217,33 @@ function mainInner(html) {
   return inner.trim();
 }
 
+function pathOnly(url) {
+  return url.split("#")[0].split("?")[0];
+}
+
+function namedTarget(path, heading) {
+  return heading && heading !== "none" ? `${path}#${heading}` : path;
+}
+
+function mergeIndex() {
+  const byOld = new Map();
+  const retiredOld = new Set();
+  const retiredDocs = new Map();
+  for (const merge of MERGES) {
+    const keepOld = `${guideBase}${merge.keep}/`;
+    const keepDocs = docsUrl(keepOld);
+    byOld.set(keepOld, { ...merge, keepOld, keepDocs, retired: false });
+    for (const rel of merge.retire) {
+      const oldUrl = `${guideBase}${rel}/`;
+      const docs = docsUrl(oldUrl);
+      byOld.set(oldUrl, { ...merge, keepOld, keepDocs, retired: true });
+      retiredOld.add(oldUrl);
+      retiredDocs.set(docs, { keepDocs, heading: merge.heading });
+    }
+  }
+  return { byOld, retiredOld, retiredDocs };
+}
+
 function rewriteHref(href, redirects) {
   if (!href.startsWith(guideBase)) return href;
   const hashIndex = href.indexOf("#");
@@ -213,7 +255,29 @@ function rewriteHref(href, redirects) {
   const normalized = clean.endsWith("/") || clean === guideBase ? clean : `${clean}/`;
   const next = redirects[normalized] || redirects[clean];
   if (!next) return href;
-  return `${next}${query}${hash}`;
+  const nextPath = pathOnly(next);
+  const nextHash = next.includes("#") ? next.slice(next.indexOf("#")) : hash;
+  return `${nextPath}${query}${nextHash}`;
+}
+
+function sourceLines(html) {
+  return [...html.matchAll(/<p class="tu-src">[\s\S]*?<\/p>/g)].map((match) => match[0]);
+}
+
+function mergeSourceLines(body, extras) {
+  let next = body;
+  for (const extra of extras) {
+    for (const line of sourceLines(extra)) {
+      const href = line.match(/href="([^"]+)"/)?.[1];
+      if (!href || next.includes(href)) continue;
+      if (/<p class="tu-src">/.test(next)) {
+        next = next.replace(/<p class="tu-src">[\s\S]*?<\/p>/, (first) => `${first}\n${line}`);
+      } else {
+        next = `${line}\n${next}`;
+      }
+    }
+  }
+  return next;
 }
 
 function rewriteHtml(html, redirects) {
@@ -337,13 +401,19 @@ function docsPage({ head, chromeStart, body, currentUrl, model, searchTag, initS
   return `${head}<body class="xxd-page">${chromeStart}${sidebarHtml(model, currentUrl)}<main id="main" class="site-main">${body}${footerHtml()}</main>${toc}</div><div class="site-nav-scrim" id="site-nav-scrim"></div>${searchTag}${initScript}</body></html>`;
 }
 
-function stubPage({ head, chromeStart, url, target, model, searchTag, initScript, removed }) {
+function stubPage({ head, chromeStart, url, target, model, searchTag, initScript, removed, heading }) {
+  const named = namedTarget(pathOnly(target), heading);
   const title = removed ? "这个模块已从手册移除" : "这篇内容已搬到新地址";
+  const headingLine = heading && heading !== "none"
+    ? `<p>标题 <code>${escapeHtml(heading)}</code></p>`
+    : heading === "none"
+      ? `<p>标题 <code>none</code></p>`
+      : "";
   const body = removed
-    ? `<article class="tu-doc ah-stub"><h1>${title}</h1><p>旧地址 <code>${escapeHtml(url)}</code> 属于 Sandcastle 文档。</p><p>这个模块已从手册移除。</p><p>新地址 <code>${escapeHtml(target)}</code></p><p><a href="${target}">回到手册首页</a> · <a href="/">返回 Skills123</a></p></article>`
-    : `<article class="tu-doc ah-stub"><h1>${title}</h1><p>旧地址 <code>${escapeHtml(url)}</code> 现在指向新文档树。</p><p>新地址 <code>${escapeHtml(target)}</code></p><p><a href="${target}">打开新地址</a> · <a href="/">返回 Skills123</a></p></article>`;
-  const flag = removed ? ` data-handbook-removed="${target}"` : ` data-handbook-redirect="${target}"`;
-  return `${head}<body class="xxd-page"${flag}>${chromeStart}${sidebarHtml(model, target)}<main id="main" class="site-main">${body}${footerHtml()}</main></div><div class="site-nav-scrim" id="site-nav-scrim"></div>${searchTag}${initScript}</body></html>`;
+    ? `<article class="tu-doc ah-stub"><h1>${title}</h1><p>旧地址 <code>${escapeHtml(url)}</code> 属于 Sandcastle 文档。</p><p>这个模块已从手册移除。</p><p>新地址 <code>${escapeHtml(named)}</code></p><p><a href="${named}">回到手册首页</a> · <a href="/">返回 Skills123</a></p></article>`
+    : `<article class="tu-doc ah-stub"><h1>${title}</h1><p>旧地址 <code>${escapeHtml(url)}</code> 现在指向新文档树。</p><p>新地址 <code>${escapeHtml(named)}</code></p>${headingLine}<p><a href="${named}">打开新地址</a> · <a href="/">返回 Skills123</a></p></article>`;
+  const flag = removed ? ` data-handbook-removed="${named}"` : ` data-handbook-redirect="${named}"`;
+  return `${head}<body class="xxd-page"${flag}>${chromeStart}${sidebarHtml(model, pathOnly(named))}<main id="main" class="site-main">${body}${footerHtml()}</main></div><div class="site-nav-scrim" id="site-nav-scrim"></div>${searchTag}${initScript}</body></html>`;
 }
 
 function rewriteSearchTag(tag, redirects) {
@@ -369,7 +439,7 @@ async function loadSources() {
     if (isRemoval(html) || isSandcastle(url)) continue;
     if (isStub(html)) {
       const target = html.match(/data-handbook-redirect="([^"]+)"/)?.[1];
-      if (!target || target === guideBase) continue;
+      if (!target || pathOnly(target) === guideBase) continue;
       sources.set(url, await readFile(fileFromUrl(target), "utf8"));
       continue;
     }
@@ -440,29 +510,49 @@ async function rebuildSearch(redirects) {
 }
 
 const sources = await loadSources();
+const merges = mergeIndex();
 const redirects = {};
+const rewriteMap = {};
 for (const url of sources.keys()) {
   if (url === guideBase) continue;
-  redirects[url] = docsUrl(url);
+  const merge = merges.byOld.get(url);
+  redirects[url] = merge ? merge.keepDocs : docsUrl(url);
+  rewriteMap[url] = redirects[url];
+}
+for (const [docs, target] of merges.retiredDocs) {
+  rewriteMap[docs] = target.keepDocs;
+}
+const mergeExtras = new Map();
+for (const merge of MERGES) {
+  const extras = [];
+  for (const rel of merge.retire) {
+    const docs = `${docsHome}${rel}/`;
+    const html = await readFile(fileFromUrl(docs), "utf8").catch(() => "");
+    if (html && !isStub(html) && !isRemoval(html)) extras.push(html);
+  }
+  mergeExtras.set(`${guideBase}${merge.keep}/`, extras);
 }
 const sandcastleUrls = [];
 for (const file of await walkIndexHtml(guideRoot)) {
   const url = urlFromFile(file);
   if (isSandcastle(url)) {
     redirects[url] = guideBase;
+    rewriteMap[url] = guideBase;
     sandcastleUrls.push(url);
   }
 }
 
 const model = buildModel(sources, redirects);
 const template = sources.get(guideBase) || sources.values().next().value;
-const searchTag = rewriteSearchTag(extractSearchTag(template), redirects);
+const searchTag = rewriteSearchTag(extractSearchTag(template), rewriteMap);
 const initScript = extractInit(template);
 const chromeStart = extractChromeStart(template);
 
 for (const [oldUrl, html] of sources) {
+  if (merges.retiredOld.has(oldUrl)) continue;
   const target = oldUrl === guideBase ? docsHome : redirects[oldUrl];
-  let body = rewriteHtml(dropSandcastleCards(mainInner(html)), redirects);
+  let body = rewriteHtml(dropSandcastleCards(mainInner(html)), rewriteMap);
+  body = mergeSourceLines(body, mergeExtras.get(oldUrl) || []);
   body = ensureHeadingIds(body);
   const head = setMeta(extractHead(html), target);
   const page = docsPage({
@@ -492,11 +582,13 @@ for (const [oldUrl, html] of sources) {
 for (const [oldUrl, target] of Object.entries(redirects)) {
   if (oldUrl === guideBase) continue;
   const sourceHtml = sources.get(oldUrl) || template;
+  const merge = merges.byOld.get(oldUrl);
+  const named = namedTarget(pathOnly(target), merge?.heading);
   let head = setMeta(extractHead(sourceHtml), oldUrl, isSandcastle(oldUrl) ? "这个模块已从手册移除 · AI Hero 学习手册 · Skills123" : "页面已移动 · AI Hero 学习手册 · Skills123");
   if (!head.includes("http-equiv=\"refresh\"")) {
-    head = head.replace("</head>", `<meta http-equiv="refresh" content="8;url=${target}"></head>`);
+    head = head.replace("</head>", `<meta http-equiv="refresh" content="8;url=${named}"></head>`);
   } else {
-    head = head.replace(/<meta http-equiv="refresh" content="[^"]*"/, `<meta http-equiv="refresh" content="8;url=${target}"`);
+    head = head.replace(/<meta http-equiv="refresh" content="[^"]*"/, `<meta http-equiv="refresh" content="8;url=${named}"`);
   }
   await writePage(oldUrl, stubPage({
     head,
@@ -507,15 +599,38 @@ for (const [oldUrl, target] of Object.entries(redirects)) {
     searchTag,
     initScript,
     removed: isSandcastle(oldUrl),
+    heading: merge?.heading,
+  }));
+}
+
+for (const [docs, target] of merges.retiredDocs) {
+  const sourceHtml = await readFile(fileFromUrl(docs), "utf8").catch(() => template);
+  const named = namedTarget(target.keepDocs, target.heading);
+  let head = setMeta(extractHead(sourceHtml || template), docs, "页面已移动 · AI Hero 学习手册 · Skills123");
+  if (!head.includes("http-equiv=\"refresh\"")) {
+    head = head.replace("</head>", `<meta http-equiv="refresh" content="8;url=${named}"></head>`);
+  } else {
+    head = head.replace(/<meta http-equiv="refresh" content="[^"]*"/, `<meta http-equiv="refresh" content="8;url=${named}"`);
+  }
+  await writePage(docs, stubPage({
+    head,
+    chromeStart,
+    url: docs,
+    target: target.keepDocs,
+    model,
+    searchTag,
+    initScript,
+    removed: false,
+    heading: target.heading,
   }));
 }
 
 await writeFile(path.join(guideRoot, "redirects.json"), `${JSON.stringify(redirects, null, 2)}\n`);
-await rebuildSearch(redirects);
+await rebuildSearch(rewriteMap);
 
 const notFound = path.join(guideRoot, "404.html");
 let missing = await readFile(notFound, "utf8");
-missing = rewriteHtml(missing, redirects);
+missing = rewriteHtml(missing, rewriteMap);
 await writeFile(notFound, missing);
 
 const htmlFiles = [];
@@ -531,7 +646,7 @@ const sectionStamp = stamp(await readFile(path.join(guideRoot, "search-sections.
 for (const file of htmlFiles) {
   let html = await readFile(file, "utf8");
   const tag = extractSearchTag(html);
-  if (tag) html = html.replace(tag, rewriteSearchTag(tag, redirects).replace(/search-sections\.json\?v=[A-Za-z0-9]+/, `search-sections.json?v=${sectionStamp}`));
+  if (tag) html = html.replace(tag, rewriteSearchTag(tag, rewriteMap).replace(/search-sections\.json\?v=[A-Za-z0-9]+/, `search-sections.json?v=${sectionStamp}`));
   await writeFile(file, html);
 }
 await stampAssets(htmlFiles);
