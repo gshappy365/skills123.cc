@@ -61,10 +61,15 @@ for (const [oldUrl, target] of Object.entries(redirects)) {
   } else if (!stub.includes("data-handbook-redirect=") || !stub.includes(target)) {
     throw new Error(`旧 URL 缺少 stub：${oldUrl}`);
   }
-  const liveRel = target.slice("/guides/aihero-handbook/".length);
+  const livePath = target.split("#")[0];
+  const liveRel = livePath.slice("/guides/aihero-handbook/".length);
   const live = await readFile(path.join(root, liveRel, "index.html"), "utf8").catch(() => "");
   if (!live || live.includes("data-handbook-redirect=") || live.includes("data-handbook-removed=")) {
     throw new Error(`新地址没有落到正文页：${target}`);
+  }
+  const heading = target.split("#")[1];
+  if (heading && !live.includes(`id="${heading}"`)) {
+    throw new Error(`新地址缺少标题：${target}`);
   }
 }
 

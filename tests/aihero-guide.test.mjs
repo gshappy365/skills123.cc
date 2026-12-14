@@ -101,8 +101,9 @@ test("每个内容页都带来源声明与原站链接", async () => {
     }
   }
   // Live docs copies keep the source line. Sandcastle pages are removal pages.
-  // The about page keeps its copyright notice in the body and has no 原文 line.
-  assert.equal(withSource, 194);
+  // Retired merge docs URLs are stubs. The about page keeps its copyright notice
+  // in the body and has no 原文 line.
+  assert.equal(withSource, 191);
 });
 
 test("旧手册地址都有 stub 目标，新地址都能落到文件", async () => {
@@ -117,9 +118,72 @@ test("旧手册地址都有 stub 目标，新地址都能落到文件", async ()
     } else {
       assert.match(stub, /data-handbook-redirect=/);
     }
-    await access(path.join(guide, target.slice(prefix.length), "index.html"));
+    await access(path.join(guide, target.split("#")[0].slice(prefix.length), "index.html"));
   }
   const home = await readFile(path.join(guide, "index.html"), "utf8");
   assert.doesNotMatch(home, /data-handbook-redirect=/);
   assert.match(home, /id="site-nav"/);
+});
+
+test("同任务合并后，旧源地址 stub 指向合并页和标题", async () => {
+  const merges = [
+    {
+      source: "https://www.aihero.dev/skills/skills-changelog-v13-implement-spec-pr-retro-and-glossary-md",
+      oldUrl: `${prefix}skills/changelog-v13-implement-spec-pr-retro-and-glossary-md/`,
+      target: `${prefix}docs/skills/changelog-v13-implement-spec-pr-retro-and-glossary-md/`,
+      heading: "sec-1",
+    },
+    {
+      source: "https://www.aihero.dev/skills-changelog-v13-implement-spec-pr-retro-and-glossary-md",
+      oldUrl: `${prefix}skills/changelog-changelog-v13-implement-spec-pr-retro-and-glossary-md/`,
+      target: `${prefix}docs/skills/changelog-v13-implement-spec-pr-retro-and-glossary-md/`,
+      heading: "sec-1",
+    },
+    {
+      source: "https://www.aihero.dev/skills/skills-changelog-ubiquitous-language-grill-with-docs",
+      oldUrl: `${prefix}skills/changelog-ubiquitous-language-grill-with-docs/`,
+      target: `${prefix}docs/skills/changelog-ubiquitous-language-grill-with-docs/`,
+      heading: "sec-1",
+    },
+    {
+      source: "https://www.aihero.dev/skills-changelog-ubiquitous-language-grill-with-docs",
+      oldUrl: `${prefix}skills/changelog-changelog-ubiquitous-language-grill-with-docs/`,
+      target: `${prefix}docs/skills/changelog-ubiquitous-language-grill-with-docs/`,
+      heading: "sec-1",
+    },
+    {
+      source: "https://www.aihero.dev/skills-grill-with-docs",
+      oldUrl: `${prefix}skills/grill-with-docs/`,
+      target: `${prefix}docs/skills/grill-with-docs/`,
+      heading: "none",
+    },
+    {
+      source: "https://www.aihero.dev/grill-with-docs",
+      oldUrl: `${prefix}articles/grill-with-docs/`,
+      target: `${prefix}docs/skills/grill-with-docs/`,
+      heading: "none",
+    },
+  ];
+  for (const row of merges) {
+    const stub = await readFile(path.join(guide, row.oldUrl.slice(prefix.length), "index.html"), "utf8");
+    const named = row.heading === "none" ? row.target : `${row.target}#${row.heading}`;
+    assert.ok(stub.includes(named), row.source);
+    assert.match(stub, /data-handbook-redirect=/);
+    if (row.heading !== "none") assert.ok(stub.includes(row.heading), row.source);
+    const live = await readFile(path.join(guide, row.target.slice(prefix.length), "index.html"), "utf8");
+    assert.ok(live.includes(row.source), row.source);
+    if (row.heading !== "none") assert.ok(live.includes(`id="${row.heading}"`), row.target);
+  }
+  const home = await readFile(path.join(guide, "index.html"), "utf8");
+  const nav = home.match(/<nav class="xxd-sidebar[\s\S]*?<\/nav>/)[0];
+  assert.equal(nav.split(`${prefix}docs/skills/changelog-v13-implement-spec-pr-retro-and-glossary-md/`).length - 1, 1);
+  assert.equal(nav.split(`${prefix}docs/skills/grill-with-docs/`).length - 1, 1);
+  assert.equal(nav.includes(`${prefix}docs/articles/grill-with-docs/`), false);
+  const dict = await readFile(path.join(guide, "docs/dictionary/agent/index.html"), "utf8");
+  const article = await readFile(path.join(guide, "docs/articles/what-is-an-agent/index.html"), "utf8");
+  assert.match(dict, /<h1[^>]*>智能体（Agent）<\/h1>/);
+  assert.match(article, /<h1[^>]*>什么是智能体（Agent）？<\/h1>/);
+  const viral = await readFile(path.join(guide, "docs/articles/my-grill-me-skill-has-gone-viral/index.html"), "utf8");
+  assert.doesNotMatch(viral, /data-handbook-redirect=/);
+  assert.match(viral, /我的/);
 });
