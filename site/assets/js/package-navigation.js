@@ -209,7 +209,7 @@ function resolveWorkbench(workbench) {
 }
 
 async function renderWorkbenchStripWhenReady() {
-  const workbench = await fetch("/assets/data/workbench.json?v=84a52e5788ce")
+  const workbench = await fetch("/assets/data/workbench.json?v=ebf701641352")
     .then((response) => response.json())
     .catch((error) => {
       console.error(error);

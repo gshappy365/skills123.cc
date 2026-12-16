@@ -4,7 +4,7 @@
 
 - **Grouped skill package directory**: renders active packages grouped under `开发` and `研究` (`.package-index-group`, `.package-index-row`), excluding archived packages (`status: archived`).
 - **Global search (`#catalogue-query`)**: searches across packages, owned skills (with `归属 · <package>`), topic guide entrypoints (`.guide-result`), and workbench architecture nodes (`.workbench-result`), syncing `?q=` in browser history.
-- **Workbench architecture strip (`#workbench-strip`)**: renders 7 clickable layer summaries (`.workbench-strip > li`) linking directly to `/workbench/#<layer-id>`.
+- **Workbench architecture strip (`#workbench-strip`)**: renders 5 clickable layer summaries (`.workbench-strip > li`) linking directly to `/workbench/#<layer-id>`.
 - **Topic guides index (`#topic-guides`)**: lists the 13 topic guide entry rows (`.topic-guide-row`) with `<small>13 个专题</small>`.
 
 ## How to get to it (user POV)

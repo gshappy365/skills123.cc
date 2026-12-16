@@ -19,7 +19,7 @@ async function fetchJson(url) {
 
 async function loadModel() {
   const [workbench, catalog, guides] = await Promise.all([
-    fetchJson("/assets/data/workbench.json?v=84a52e5788ce"),
+    fetchJson("/assets/data/workbench.json?v=ebf701641352"),
     fetchJson("/assets/data/catalog.json?v=1ef12414be6f"),
     fetchJson("/assets/data/guides.json?v=61a09b2e52a9"),
   ]);
