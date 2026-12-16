@@ -6,7 +6,7 @@ This directory maps the user-facing surfaces of `skills123.cc` that `scripts/ver
 | --- | --- | --- |
 | Home directory & global search | `/` | [home-directory.md](./home-directory.md) |
 | Package workspace & relation graph | `/packages/pstack/`, `/packages/development/`, `/packages/waza/`, `/packages/investment-research/` | [package-workspace.md](./package-workspace.md) |
-| AI workbench 7-layer architecture | `/workbench/`, `/workbench/asset-research/` | [workbench-architecture.md](./workbench-architecture.md) |
+| AI workbench 5-layer architecture | `/workbench/`, `/workbench/asset-research/` | [workbench-architecture.md](./workbench-architecture.md) |
 | Shopify handbook | `/guides/shopify-handbook/` | [shopify-handbook.md](./shopify-handbook.md) |
 | AI Hero handbook | `/guides/aihero-handbook/` | [aihero-handbook.md](./aihero-handbook.md) |
 

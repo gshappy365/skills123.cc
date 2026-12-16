@@ -477,7 +477,7 @@ const SCENARIOS = {
       const layers = await page.locator(".workbench-layer").count();
       return [
         { name: ".workbench-stack.is-site-only active", expected: 1, actual: siteOnly, passed: siteOnly === 1 },
-        { name: ".workbench-layer count", expected: 7, actual: layers, passed: layers === 7 },
+        { name: ".workbench-layer count", expected: 5, actual: layers, passed: layers === 5 },
       ];
     },
   },
