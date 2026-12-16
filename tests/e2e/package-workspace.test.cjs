@@ -505,25 +505,24 @@ test("relationship graph maps the whole package and opens skill details", async 
 test("workbench architecture renders on home and its own page", async () => {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   await page.goto(`${baseUrl}/`, { waitUntil: "networkidle" });
-  assert.equal(await page.locator(".workbench-strip > li").count(), 7);
+  assert.equal(await page.locator(".workbench-strip > li").count(), 5);
   assert.match(await page.locator(".workbench-strip > li").first().innerText(), /业务层/);
-  assert.match(await page.locator(".workbench-strip > li").nth(1).innerText(), /IM 沟通层/);
-  assert.match(await page.locator(".workbench-strip > li").nth(2).innerText(), /Personal Agent 层/);
-  await page.locator(".workbench-strip a").nth(5).click();
+  assert.match(await page.locator(".workbench-strip > li").nth(1).innerText(), /Harness 编排层/);
+  assert.doesNotMatch(await page.locator(".workbench-strip").innerText(), /IM 沟通层|Personal Agent 层/);
+  await page.locator(".workbench-strip a").nth(3).click();
   await page.waitForSelector(".workbench-layer");
   assert.equal(new URL(page.url()).pathname, "/workbench/");
   assert.equal(new URL(page.url()).hash, "#composition");
-  assert.equal(await page.locator(".workbench-layer").count(), 7);
-  assert.equal(await page.locator(".workbench-connector").count(), 6);
+  assert.equal(await page.locator(".workbench-layer").count(), 5);
+  assert.equal(await page.locator(".workbench-connector").count(), 4);
   assert.equal(await page.locator(".is-target").getAttribute("id"), "composition");
   const nodeCount = await page.locator(".workbench-node").count();
   const siteNodeCount = await page.locator(".workbench-node.has-site").count();
   assert.ok(siteNodeCount > 0 && siteNodeCount < nodeCount);
-  // 来自图片的三条流向（业务↔IM 两条、编排→Harness 一条）不标「推断」，其余六条标。
-  assert.equal(await page.locator(".workbench-stack .workbench-inferred").count(), 6);
-  // Personal Agent 层在第 3 位，Muse 在其中；CAD 两个官网都带标签。
-  assert.match(await page.locator(".workbench-layer").nth(2).getAttribute("id"), /personal-agent/);
-  assert.equal(await page.locator("#personal-agent #node-muse a").getAttribute("href"), "https://muse.ai");
+  // 只有编排→Harness 一条流向来自图片，不标「推断」，其余四条标。
+  assert.equal(await page.locator(".workbench-stack .workbench-inferred").count(), 4);
+  // 业务层下一层就是 Harness 编排层；CAD 两个官网都带标签。
+  assert.match(await page.locator(".workbench-layer").nth(1).getAttribute("id"), /orchestration/);
   assert.deepEqual(
     await page.locator("#node-cad .workbench-node-site a").evaluateAll((as) => as.map((a) => [a.innerText, a.href])),
     [["嘉立创FA", "https://xc.jlcfa.com/"], ["乐玩 DIY", "https://lewandiy.com/"]]
@@ -540,7 +539,7 @@ test("workbench architecture renders on home and its own page", async () => {
   );
   assert.equal(horizontalOverflow, false);
 
-  // 业务层的「资产调研」是站内节点：点名称进入列表页，列出它引用的技能包。
+  // 业务层的「行研分析」是站内节点：点名称进入列表页，列出它引用的技能包。
   await page.goto(`${baseUrl}/workbench/#node-asset-research`, { waitUntil: "networkidle" });
   await page.waitForSelector(".workbench-layer");
   assert.equal(await page.locator(".is-target").getAttribute("id"), "node-asset-research");
@@ -576,7 +575,7 @@ test("workbench architecture renders on home and its own page", async () => {
   assert.equal(await slow.locator(".workbench-strip > li").count(), 0);
   releaseWorkbench();
   await slow.waitForSelector(".workbench-strip > li");
-  assert.equal(await slow.locator(".workbench-strip > li").count(), 7);
+  assert.equal(await slow.locator(".workbench-strip > li").count(), 5);
   await slow.close();
 
   const mobile = await browser.newPage({ viewport: { width: 390, height: 844 } });
@@ -598,7 +597,7 @@ test("workbench architecture renders on home and its own page", async () => {
   // 无法解析的锚点不高亮任何内容，也不能让整页变成报错。
   await mobile.goto(`${baseUrl}/workbench/#%`, { waitUntil: "networkidle" });
   await mobile.waitForSelector(".workbench-layer");
-  assert.equal(await mobile.locator(".workbench-layer").count(), 7);
+  assert.equal(await mobile.locator(".workbench-layer").count(), 5);
   assert.equal(await mobile.locator(".is-target").count(), 0);
   assert.equal(await mobile.locator(".workbench-load-error").count(), 0);
   await mobile.close();

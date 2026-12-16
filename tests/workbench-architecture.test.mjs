@@ -26,19 +26,17 @@ async function loadFixtures() {
   return { workbench, catalog, guides, lookup, model: buildWorkbenchModel(workbench, lookup) };
 }
 
-test("architecture keeps seven ordered layers with unique nodes and adjacent flows", async () => {
+test("architecture keeps five ordered layers with unique nodes and adjacent flows", async () => {
   const { workbench, model } = await loadFixtures();
-  assert.deepEqual(workbench.layers.map((layer) => layer.order), [1, 2, 3, 4, 5, 6, 7]);
+  assert.deepEqual(workbench.layers.map((layer) => layer.order), [1, 2, 3, 4, 5]);
   assert.deepEqual(
     model.layers.map((layer) => [layer.order, layer.id]),
     [
       [1, "business"],
-      [2, "im"],
-      [3, "personal-agent"],
-      [4, "orchestration"],
-      [5, "harness"],
-      [6, "composition"],
-      [7, "model"],
+      [2, "orchestration"],
+      [3, "harness"],
+      [4, "composition"],
+      [5, "model"],
     ]
   );
 
@@ -78,7 +76,7 @@ test("a node with a list page leads to a page that lists its site content", asyn
   assert.equal(node.listPath, "/workbench/asset-research/");
 
   const html = renderWorkbenchLayers(model);
-  assert.ok(html.includes('<a class="workbench-node-name" href="/workbench/asset-research/">资产调研</a>'));
+  assert.ok(html.includes('<a class="workbench-node-name" href="/workbench/asset-research/">行研分析</a>'));
   assert.ok(html.includes('href="/workbench/asset-research/">5 项站内内容 · 查看列表 →</a>'));
 
   const list = renderWorkbenchList(model, "asset-research");
@@ -110,13 +108,26 @@ test("a node with a list page leads to a page that lists its site content", asyn
   assert.ok(html.includes('href="https://www.shopify.com/" target="_blank" rel="noopener"'));
 });
 
-test("the personal agent layer sits between IM and orchestration, and multi-link nodes label every link", async () => {
+test("the business layer is split by business area, IM and Personal Agent layers are gone, and multi-link nodes label every link", async () => {
   const { workbench, lookup, model } = await loadFixtures();
-  const layer = model.layers.find((item) => item.id === "personal-agent");
-  assert.equal(layer.order, 3);
-  assert.equal(layer.name, "Personal Agent 层");
-  assert.deepEqual(layer.nodes.map((node) => node.id), ["muse", "grok-bot", "chatgpt-gpts"]);
-  assert.equal(findWorkbenchNode(model, "chatgpt-gpts").name, "ChatGPT dots");
+  const business = model.layers.find((item) => item.id === "business");
+  assert.deepEqual(
+    business.nodes.map((node) => node.name),
+    ["电商", "AI 营销", "AIGC", "行研分析", "反编译", "CAD", "新创业方法论", "新软件工程"]
+  );
+  assert.equal(model.layers.find((item) => item.id === "im"), undefined);
+  assert.equal(model.layers.find((item) => item.id === "personal-agent"), undefined);
+  for (const id of ["slack", "wechat", "feishu", "muse", "grok-bot", "chatgpt-gpts"]) {
+    assert.equal(findWorkbenchNode(model, id), null, id);
+  }
+  assert.deepEqual(
+    findWorkbenchNode(model, "founders-playbook").siteLinks.map((link) => link.href),
+    ["/guides/founders-playbook/", "/guides/ideas-into-ai-agents/"]
+  );
+  assert.deepEqual(
+    findWorkbenchNode(model, "software-engineering").siteLinks.map((link) => link.href),
+    ["/guides/ai-native-sdlc-playbook/", "/guides/aihero-handbook/", "/guides/gfi-handbook/"]
+  );
 
   // Harness 层收录 Claude Code 与 Grok Build，不再列出 Zcode、Workbuddy 与 Ego Lite。
   const harness = model.layers.find((item) => item.id === "harness");
@@ -146,8 +157,6 @@ test("the personal agent layer sits between IM and orchestration, and multi-link
   );
   assert.equal(findWorkbenchNode(model, "zcode"), null);
   assert.equal(findWorkbenchNode(model, "workbuddy"), null);
-  // Personal Agent 不再是 IM 沟通层里的节点。
-  assert.ok(!model.layers.find((item) => item.id === "im").nodes.some((node) => node.id === "personal-agent"));
 
   const html = renderWorkbenchLayers(model);
   // CAD 两个官网都带标签，名称本身不再链接到某一个官网。
@@ -163,7 +172,6 @@ test("the personal agent layer sits between IM and orchestration, and multi-link
 
   // 单链接节点沿用「名称即官网」的写法。
   assert.ok(html.includes('<a class="workbench-node-name" href="https://baocut.com/" target="_blank" rel="noopener">AIGC</a>'));
-  assert.ok(html.includes('<a class="workbench-node-name" href="https://muse.ai" target="_blank" rel="noopener">Muse</a>'));
 
   // 反编译：官网 + 两个站内教程。
   const decompile = findWorkbenchNode(model, "decompile");
@@ -216,15 +224,18 @@ test("the model refuses dangling or archived site references and non-adjacent fl
     /archived site content package:waza/
   );
 
-  const skippingFlow = { ...workbench, flows: [{ from: "im", to: "model", direction: "down", label: "x" }] };
+  const skippingFlow = { ...workbench, flows: [{ from: "business", to: "model", direction: "down", label: "x" }] };
   assert.throws(() => buildWorkbenchModel(skippingFlow, lookup), /must connect adjacent layers/);
 
   const reversedFlow = { ...workbench, flows: [{ from: "model", to: "composition", direction: "down", label: "x" }] };
   assert.throws(() => buildWorkbenchModel(reversedFlow, lookup), /must connect adjacent layers/);
 
-  // 业务层紧挨着 IM 沟通层：这是第三轮调整后的第 1 → 2 层，必须被接受。
-  const businessToIm = { ...workbench, flows: [{ from: "business", to: "im", direction: "down", label: "x", source: "image" }] };
-  assert.doesNotThrow(() => buildWorkbenchModel(businessToIm, lookup));
+  // 移除 IM 与 Personal Agent 层后，业务层紧挨着 Harness 编排层（第 1 → 2 层），必须被接受。
+  const businessToOrchestration = {
+    ...workbench,
+    flows: [{ from: "business", to: "orchestration", direction: "down", label: "x", source: "inferred" }],
+  };
+  assert.doesNotThrow(() => buildWorkbenchModel(businessToOrchestration, lookup));
 
   const duplicatedNode = {
     ...workbench,

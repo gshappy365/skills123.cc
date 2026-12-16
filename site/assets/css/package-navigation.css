@@ -172,14 +172,11 @@ a.package-index-row:hover {
 /* ---------- 专题知识库：两列细线分隔 ---------- */
 
 .topic-guide-index {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
   margin-top: 56px;
   border-top: 2px solid var(--ink);
 }
 
 .topic-guide-index > header {
-  grid-column: 1 / -1;
   display: grid;
   grid-template-columns: minmax(220px, 0.8fr) 1.4fr auto;
   gap: 28px;
@@ -219,7 +216,7 @@ a.package-index-row:hover {
   background: var(--bg);
 }
 
-.topic-guide-index > .topic-guide-row:nth-child(2n + 1) {
+.topic-guide-group > .topic-guide-row:nth-child(2n + 1) {
   border-left: 1px solid var(--line);
   padding-right: 0;
   padding-left: 20px;
@@ -243,7 +240,7 @@ a.package-index-row:hover {
   font-weight: 500;
 }
 
-.topic-guide-row h3 {
+.topic-guide-row h4 {
   margin: 0;
   color: var(--ink);
   font-size: 20px;
@@ -269,6 +266,98 @@ a.package-index-row:hover {
   font-size: 13px;
   font-weight: 700;
   white-space: nowrap;
+}
+
+/* 专题按业务方向分组：跳转条 + 每组两列 */
+
+.topic-guide-tabs {
+  position: sticky;
+  top: 64px;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  background: var(--header-bg);
+  backdrop-filter: blur(6px);
+}
+
+.topic-guide-tabs a {
+  display: inline-flex;
+  gap: 6px;
+  align-items: baseline;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color var(--dur) var(--ease-out), color var(--dur) var(--ease-out);
+}
+
+.topic-guide-tabs a:hover,
+.topic-guide-tabs a:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.topic-guide-tabs a span {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.topic-guide-group {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  scroll-margin-top: 128px;
+}
+
+.topic-guide-group > header {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  align-items: baseline;
+  padding: 28px 0 10px;
+  border-bottom: 1px solid var(--ink);
+}
+
+.topic-guide-group > header h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.topic-guide-group > header p {
+  flex: 1;
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.topic-guide-group > header small {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+/* 只有一个专题的组占满整行，避免右侧空格 */
+.topic-guide-group > .topic-guide-row:only-of-type {
+  grid-column: 1 / -1;
+}
+
+.topic-guide-pending {
+  margin: 0;
+  padding: 18px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.topic-guide-pending a {
+  color: var(--accent);
 }
 
 /* ---------- 搜索结果 ---------- */
@@ -422,12 +511,21 @@ a.package-index-row:hover {
   }
 
   .package-index-group,
-  .topic-guide-index {
+  .topic-guide-group {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .topic-guide-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+
+  .topic-guide-tabs a {
+    flex: none;
+  }
+
   .package-index-group > .package-index-row:nth-child(2n + 1),
-  .topic-guide-index > .topic-guide-row:nth-child(2n + 1) {
+  .topic-guide-group > .topic-guide-row:nth-child(2n + 1) {
     padding-left: 0;
     border-left: 0;
   }
