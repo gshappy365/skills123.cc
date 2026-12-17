@@ -8,20 +8,22 @@
   <style>
     :root {
       color-scheme: light;
-      --bg: #fdfcfb; --paper: #ffffff; --wash: #f6f4f1; --ink: #111111; --muted: #6d6b67;
-      --line: #e9e7e4; --line-strong: #ccc9c5; --brand: #1a7f37; --brand-soft: color-mix(in srgb, var(--brand) 9%, var(--bg));
+      /* Kami parchment reading surface (free stack; no commercial Kai) */
+      --bg: #f5f4ed; --paper: #faf9f5; --wash: #ebe9e0; --ink: #111111; --muted: #6d6b67;
+      --line: #e8e6dc; --line-strong: #d4d1c4; --brand: #1a7f37; --brand-soft: color-mix(in srgb, var(--brand) 9%, var(--bg));
       --brand-line: color-mix(in srgb, var(--brand) 26%, var(--line));
       --nav-w: 248px; --read: 760px; --pad: 40px; --top-h: 56px;
+      --read-serif: "Source Han Serif SC", "Source Han Serif CN", "Noto Serif CJK SC", "Noto Serif SC", "Songti SC", "STSong", "SimSun", "Iowan Old Style", Georgia, serif;
     }
     html[data-theme="dark"] {
       color-scheme: dark;
-      --bg: #141311; --paper: #1b1a18; --wash: #242220; --ink: #f4f1ea; --muted: #b0aaa0;
-      --line: #2e2c29; --line-strong: #4a4742; --brand: #3fb950; --brand-soft: color-mix(in srgb, var(--brand) 16%, var(--bg));
+      --bg: #18170f; --paper: #221f18; --wash: #2a271f; --ink: #f4f1ea; --muted: #b0aaa0;
+      --line: #3a372e; --line-strong: #524e42; --brand: #3fb950; --brand-soft: color-mix(in srgb, var(--brand) 16%, var(--bg));
       --brand-line: color-mix(in srgb, var(--brand) 34%, var(--line));
     }
     * { box-sizing: border-box; }
     html { scroll-padding-top: calc(var(--top-h) + 16px); }
-    body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink); font: 15px/1.75 "Iowan Old Style", "Source Han Serif SC", "Noto Serif SC", "Songti SC", Georgia, serif; }
+    body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink); font: 15px/1.75 var(--read-serif); }
     a { color: var(--brand); }
     .skip { position: absolute; left: -999px; }
     .skip:focus { left: 12px; top: 12px; background: var(--paper); padding: 6px 10px; z-index: 40; }
@@ -64,6 +66,7 @@
     .head h1 { margin: 0 0 10px; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.28; letter-spacing: -.02em; }
     .desc { max-width: 60ch; margin: 0; color: var(--muted); font-size: 15px; line-height: 1.8; }
     .prose {
+      font-family: var(--read-serif);
       font-size: 16px;
       line-height: 1.85;
       font-weight: 400;

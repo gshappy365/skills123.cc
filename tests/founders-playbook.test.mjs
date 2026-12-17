@@ -46,11 +46,14 @@ test("专题可从首页进入，并保留非商业译本声明", async () => {
 
 test("阅读区标题与正文用字号和字体栈分开", async () => {
   const html = await readFile(path.join(guide, "index.html"), "utf8");
+  assert.match(html, /--bg:\s*#f5f4ed/);
+  assert.match(html, /--read-serif:\s*"Source Han Serif SC"/);
+  assert.doesNotMatch(html, /TsangerJinKai02/);
   assert.match(html, /\.prose :is\(h2, h3, h4\) \{[\s\S]*?ui-sans-serif/);
   assert.match(html, /\.prose h2 \{[\s\S]*?font-size: 24px;[\s\S]*?font-weight: 700;/);
   assert.match(html, /\.prose h3 \{[\s\S]*?font-size: 20px;[\s\S]*?font-weight: 700;/);
   assert.match(html, /\.prose h4 \{[\s\S]*?font-size: 18px;[\s\S]*?font-weight: 600;/);
-  assert.match(html, /\.prose \{\s*font-size: 16px;/);
+  assert.match(html, /\.prose \{[\s\S]*?font-family:\s*var\(--read-serif\);[\s\S]*?font-size: 16px;/);
   assert.doesNotMatch(html, /\.prose h4 \{[^}]*font-size: 16px;/);
 });
 
