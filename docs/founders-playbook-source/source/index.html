@@ -63,10 +63,40 @@
     .badge { display: inline-flex; padding: 2px 8px; border: 1px solid var(--brand-line); border-radius: 999px; background: var(--brand-soft); color: var(--brand); font-weight: 600; }
     .head h1 { margin: 0 0 10px; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.28; letter-spacing: -.02em; }
     .desc { max-width: 60ch; margin: 0; color: var(--muted); font-size: 15px; line-height: 1.8; }
-    .prose { font-size: 16px; line-height: 1.85; }
-    .prose h2 { margin: 2.1em 0 .7em; font-size: 24px; line-height: 1.35; letter-spacing: -.02em; }
-    .prose h3 { margin: 1.7em 0 .55em; font-size: 19px; line-height: 1.4; }
-    .prose h4 { margin: 1.4em 0 .45em; font-size: 16px; }
+    .prose {
+      font-size: 16px;
+      line-height: 1.85;
+      font-weight: 400;
+    }
+    .prose :is(h2, h3, h4) {
+      font-family: ui-sans-serif, system-ui, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      letter-spacing: 0;
+      text-wrap: balance;
+    }
+    .prose h2 {
+      margin: 2.2em 0 .7em;
+      padding-bottom: .28em;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.35;
+      background-image: linear-gradient(var(--brand), var(--brand));
+      background-repeat: no-repeat;
+      background-position: left bottom;
+      background-size: 1.6em 2px;
+    }
+    .prose h3 {
+      margin: 1.7em 0 .5em;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    .prose h4 {
+      margin: 1.35em 0 .4em;
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.45;
+    }
     .prose p { margin: 0 0 1em; }
     .prose ul, .prose ol { margin: 0 0 1em; padding-left: 1.3em; }
     .prose li { margin: .25em 0; }
