@@ -1,10 +1,3 @@
-/**
- * Declarative 35-band visual deck for `/guides/founders-playbook/`.
- * Pure structured data adhering to the closed 7-archetype VisualSpec union;
- * heights and S/M/L tiers are derived at build time by `scripts/margin-bands.mjs`.
- */
-
-/** @type {import("./margin-bands.mjs").MarginDeck} */
 export const foundersPlaybookDeck = {
   id: "founders-playbook",
   lightOnly: true,
@@ -971,6 +964,7 @@ export const foundersPlaybookDeck = {
             ],
           },
         ],
+        programsTitle: "生态扶持与开发者网络",
         programs: [
           "Anthropic 创业扶持计划：合作 VC 关联初创享免费 API 额度、最高速率上限与闭门工作坊",
           "Claude 开发者社区 & 实时学习峰会 / 线上研讨会",

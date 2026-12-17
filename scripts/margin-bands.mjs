@@ -1,9 +1,3 @@
-/**
- * Section-paired right-margin infographic engine for static guide HTML.
- * Public surface is intentionally narrow (4 exports); all HTML parsing,
- * tier derivation, card rendering, CSS generation, and theme stripping stay private.
- */
-
 const VOID_TAGS = new Set([
   "area",
   "base",
@@ -170,6 +164,9 @@ function validateVisualSpec(visual, bandId) {
       }
       if (visual.programs !== undefined) {
         assertStringArray(visual.programs, `${bandId}.visual.programs`);
+        if (visual.programsTitle !== undefined) {
+          assertNonEmptyString(visual.programsTitle, `${bandId}.visual.programsTitle`);
+        }
       }
       break;
   }
@@ -212,9 +209,6 @@ function validateDeck(deck) {
   }
 }
 
-/**
- * Scan past the closing `>` of a tag while ignoring `>` inside quoted attributes.
- */
 function findTagClose(html, startPos) {
   let quote = null;
   for (let i = startPos; i < html.length; i += 1) {
@@ -230,9 +224,6 @@ function findTagClose(html, startPos) {
   throw new Error(`Unclosed HTML tag starting at offset ${startPos}`);
 }
 
-/**
- * Extract the balanced `<tagName ...>...</tagName>` region starting at `openPos`.
- */
 function findBalancedElementEnd(html, openPos, tagName) {
   const lowerTag = tagName.toLowerCase();
   const openClose = findTagClose(html, openPos);
@@ -432,7 +423,7 @@ function partitionIntoBands(blocks, bandsSpec) {
     const to = i + 1 < startIndices.length ? startIndices[i + 1] : blocks.length;
     const bandBlocks = blocks.slice(from, to);
     const startBlock = bandBlocks[0];
-    const leadKind = /** @type {"h2" | "h3" | "h4"} */ (`h${startBlock.headingLevel}`);
+    const leadKind = startBlock.tagName;
     const headingIds = bandBlocks.filter((b) => b.headingId).map((b) => b.headingId);
     return {
       spec,
@@ -447,7 +438,6 @@ function partitionIntoBands(blocks, bandsSpec) {
 
 function estimateBlockHeightPx(block, isLast) {
   const len = block.plainText.length;
-  const bottom = isLast ? 0 : 1;
 
   if (block.headingLevel === 2) {
     return 52.8 + Math.max(1, Math.ceil(len / 28)) * 32.4 + 6.7 + (isLast ? 0 : 16.8);
@@ -474,7 +464,7 @@ function estimateBlockHeightPx(block, isLast) {
     }
     return (height || Math.max(1, Math.ceil(len / 43)) * 29.6) + (isLast ? 0 : 16);
   }
-  return Math.max(1, Math.ceil(len / 46)) * 29.6 + bottom * 16;
+  return Math.max(1, Math.ceil(len / 46)) * 29.6 + (isLast ? 0 : 16);
 }
 
 function measureProseAndDeriveTier(bandBlocks, spec) {
@@ -671,7 +661,11 @@ function renderVisualBody(visual) {
         })
         .join("");
       const programs = visual.programs?.length
-        ? `<div class="mg-programs"><div class="mg-cluster-head">生态扶持与开发者网络</div>${visual.programs
+        ? `<div class="mg-programs">${
+            visual.programsTitle
+              ? `<div class="mg-cluster-head">${escapeHtml(visual.programsTitle)}</div>`
+              : ""
+          }${visual.programs
             .map((p) => `<div class="mg-program-row">${escapeHtml(p)}</div>`)
             .join("")}</div>`
         : "";
@@ -1153,7 +1147,8 @@ export function evaluateMarginGeometryInBrowser(spec) {
       if (prevCardRect && prevCardRect.bottom > cardRect.top + 1) {
         overlaps.push(`${id}: card top (${Math.round(cardRect.top)}) overlaps previous card bottom (${Math.round(prevCardRect.bottom)})`);
       }
-      if (cardPx > Math.max(prosePx * 1.15, prosePx + 60)) {
+      const maxRatio = spec.tierPolicy[tier]?.maxOverhangRatio ?? 1.15;
+      if (cardPx > Math.max(prosePx * maxRatio, prosePx + 60)) {
         heightViolations.push(`${id} (${tier}): cardPx ${cardPx} overhangs prosePx ${prosePx}`);
       }
       prevCardRect = cardRect;

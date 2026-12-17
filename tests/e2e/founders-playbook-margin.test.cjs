@@ -91,9 +91,6 @@ for (const vp of VIEWPORTS) {
     await page.evaluate(() => document.fonts?.ready).catch(() => {});
 
     const geo = await page.evaluate(evaluateMarginGeometryInBrowser, MARGIN_LAYOUT_SPEC);
-    console.log(
-      `[geo ${vp.width}x${vp.height}] mode=${geo.layoutMode} overflow=${geo.overflow} medians=${JSON.stringify(geo.tierMedianCardPx)} maxRatio=${Math.max(...geo.bands.map((b) => b.ratio))}`
-    );
 
     assert.equal(geo.layoutMode, vp.expectedMode);
     assert.equal(geo.overflow, false);
@@ -119,7 +116,13 @@ test("founders-playbook preserves left TOC scroll-spy and Cmd/Ctrl+K search pale
   await page.goto(`${baseUrl}/guides/founders-playbook/`, { waitUntil: "networkidle" });
 
   await page.locator('[data-spy-link][href="#ch-mvp"]').click();
-  await page.waitForTimeout(150);
+  await page.waitForFunction(() => {
+    const el = document.getElementById("ch-mvp");
+    const active = [...document.querySelectorAll("[data-spy-link].is-active")].at(-1);
+    if (!el || !active) return false;
+    const top = el.getBoundingClientRect().top;
+    return top >= 0 && top <= 140 && active.getAttribute("href") === "#ch-mvp";
+  });
   const mvpTop = await page.locator("#ch-mvp").evaluate((el) => el.getBoundingClientRect().top);
   assert.ok(mvpTop >= 0 && mvpTop <= 140, `Expected #ch-mvp near top, got ${mvpTop}`);
   const activeHref = await page
@@ -134,7 +137,13 @@ test("founders-playbook preserves left TOC scroll-spy and Cmd/Ctrl+K search pale
   const hits = page.locator("#palette-list a");
   assert.ok((await hits.count()) >= 1);
   await hits.first().click();
-  await page.waitForTimeout(150);
+  await page.locator("#palette[data-open]").waitFor({ state: "hidden" });
+  await page.waitForFunction(() => {
+    const el = document.getElementById("用户上手前-先过安全审查关");
+    if (!el) return false;
+    const top = el.getBoundingClientRect().top;
+    return top >= 0 && top <= 140;
+  });
   assert.equal(await page.locator("#palette").getAttribute("data-open"), null);
   const secTop = await page
     .locator("#用户上手前-先过安全审查关")
