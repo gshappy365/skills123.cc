@@ -56,7 +56,7 @@ Drive mapped user journeys through `scripts/verify-site.mjs` (never by mutating 
   - `--scenario pstack-filter` — `/packages/pstack/` at `1440x900`, clicks `"质量与验证"`, asserts `8` `.skill-row` items
   - `--scenario pstack-graph` — `/packages/pstack/?view=graph` at `1440x900`, asserts visible `svg.skill-graph-svg` with `51` `.skill-graph-chip` nodes
   - `--scenario dev-drawer` — `/packages/development/` at `390x844`, clicks `[data-skill-id="implement"]`, asserts `.workspace-detail.is-open` is visible and `overflow` is `false`
-  - `--scenario workbench` — `/workbench/` at `1440x900`, clicks `#workbench-site-toggle`, asserts `.workbench-stack.is-site-only` and `7` `.workbench-layer` items
+  - `--scenario workbench` — `/workbench/` at `1440x900`, clicks `#workbench-site-toggle`, asserts `.workbench-stack.is-site-only` and `5` `.workbench-layer` items
   - `--scenario asset-research` — `/workbench/asset-research/` at `1440x900`, asserts `5` `#workbench-list .package-index-row` items
 - **Full repository test suites**:
   ```bash

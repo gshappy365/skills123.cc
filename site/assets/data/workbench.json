@@ -5,12 +5,12 @@
       "order": 1,
       "name": "业务层",
       "nameEn": "Business Layer",
-      "role": "承载实际业务场景，把人的意图变成任务。",
+      "role": "按业务方向划分 AI 工作场景，把人的意图变成任务。",
       "nodes": [
         {
           "id": "shopify",
-          "name": "Shopify",
-          "detail": "电商独立站的建站与运营。",
+          "name": "电商",
+          "detail": "电商独立站的建站与运营，以 Shopify 为代表。",
           "links": [
             {
               "href": "https://www.shopify.com/"
@@ -25,13 +25,13 @@
         },
         {
           "id": "ai-marketing",
-          "name": "AI Marketing",
-          "detail": "AI 营销。"
+          "name": "AI 营销",
+          "detail": "用 AI 做投放素材、文案、增长与私域运营。"
         },
         {
           "id": "aigc",
           "name": "AIGC",
-          "detail": "生成式内容。BaoCut 是围绕可编辑视频的 AI 视频 Agent，负责转写、字幕、翻译、配音、剪辑和动画。",
+          "detail": "生成式内容：图像、视频与音频。BaoCut 是围绕可编辑视频的 AI 视频 Agent，负责转写、字幕、翻译、配音、剪辑和动画。",
           "links": [
             {
               "label": "BaoCut",
@@ -47,8 +47,8 @@
         },
         {
           "id": "asset-research",
-          "name": "资产调研",
-          "detail": "围绕资产做多源调研：网页情报、近况趋势、联网/浏览器取证和供应链瓶颈投研。",
+          "name": "行研分析",
+          "detail": "行业与资产研究：网页情报、近况趋势、联网/浏览器取证和供应链瓶颈投研。",
           "listPage": true,
           "siteRefs": [
             {
@@ -111,8 +111,8 @@
         },
         {
           "id": "founders-playbook",
-          "name": "AI 原生创业",
-          "detail": "按构想、MVP、发布与规模化，把 AI 当作初创公司的核心基础设施。",
+          "name": "新创业方法论",
+          "detail": "AI 原生创业：按构想、MVP、发布与规模化，把 AI 当作初创公司的核心基础设施；并把智能体构想落地上线。",
           "links": [
             {
               "href": "https://claude.com/resources/guides/the-founders-playbook-building-an-ai-native-startup"
@@ -122,86 +122,29 @@
             {
               "type": "guide",
               "id": "founders-playbook"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "im",
-      "order": 2,
-      "name": "IM 沟通层",
-      "nameEn": "Human IM Interaction Layer",
-      "role": "人在聊天工具里下达意图、接收通知。",
-      "nodes": [
-        {
-          "id": "slack",
-          "name": "Slack",
-          "detail": "海外团队常用的 IM，机器人与工作流的入口。",
-          "links": [
+            },
             {
-              "href": "https://slack.com/"
+              "type": "guide",
+              "id": "ideas-into-ai-agents"
             }
           ]
         },
         {
-          "id": "wechat",
-          "name": "微信",
-          "detail": "国内日常沟通的主要 IM。",
-          "links": [
+          "id": "software-engineering",
+          "name": "新软件工程",
+          "detail": "AI 原生软件工程：从规划、TDD、审查到维护的生命周期打法，以及第一次开源贡献。",
+          "siteRefs": [
             {
-              "href": "https://weixin.qq.com/"
-            }
-          ]
-        },
-        {
-          "id": "feishu",
-          "name": "飞书 (Lark)",
-          "detail": "字节跳动的协作平台，提供机器人与应用生态。",
-          "links": [
+              "type": "guide",
+              "id": "ai-native-sdlc-playbook"
+            },
             {
-              "href": "https://www.feishu.cn/"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "personal-agent",
-      "order": 3,
-      "name": "Personal Agent 层",
-      "nameEn": "Personal Agent",
-      "role": "在聊天入口里被人直接唤起、替个人把一件事办完的智能体。",
-      "nodes": [
-        {
-          "id": "muse",
-          "name": "Muse",
-          "vendor": "Meta",
-          "detail": "手机只是入口，任务在云端电脑里跑完，再把结果交回来。",
-          "links": [
+              "type": "guide",
+              "id": "aihero-handbook"
+            },
             {
-              "href": "https://muse.ai"
-            }
-          ]
-        },
-        {
-          "id": "grok-bot",
-          "name": "Grok Bot",
-          "detail": "在持续的云端电脑上，把实际工作交给 AI 队友。",
-          "links": [
-            {
-              "href": "https://grok.com/"
-            }
-          ]
-        },
-        {
-          "id": "chatgpt-gpts",
-          "name": "ChatGPT dots",
-          "vendor": "OpenAI",
-          "detail": "OpenAI 让用户自建并分享的定制版 ChatGPT。",
-          "links": [
-            {
-              "href": "https://chatgpt.com/gpts"
+              "type": "guide",
+              "id": "gfi-handbook"
             }
           ]
         }
@@ -209,7 +152,7 @@
     },
     {
       "id": "orchestration",
-      "order": 4,
+      "order": 2,
       "name": "Harness 编排层",
       "nameEn": "Harness Orchestration Layer",
       "role": "在多个 Harness 与 Agent 之间派活、同步和协作。",
@@ -301,7 +244,7 @@
     },
     {
       "id": "harness",
-      "order": 5,
+      "order": 3,
       "name": "Harness 层",
       "nameEn": "Harness",
       "role": "单个 Agent 会话的运行环境，管理上下文、工具和执行。",
@@ -360,7 +303,7 @@
     },
     {
       "id": "composition",
-      "order": 6,
+      "order": 4,
       "name": "Skill 组合层",
       "nameEn": "Skill Composition Layer",
       "role": "把可复用的能力组织成技能包，供 Harness 调用。",
@@ -415,7 +358,7 @@
     },
     {
       "id": "model",
-      "order": 7,
+      "order": 5,
       "name": "模型层",
       "nameEn": "Model Layer",
       "role": "提供底层推理能力的模型。",
@@ -470,44 +413,16 @@
   "flows": [
     {
       "from": "business",
-      "to": "im",
+      "to": "orchestration",
       "direction": "down",
-      "label": "场景调用",
-      "source": "image"
+      "label": "业务场景下发任务",
+      "source": "inferred"
     },
     {
       "from": "business",
-      "to": "im",
-      "direction": "up",
-      "label": "用户输入/通知",
-      "source": "image"
-    },
-    {
-      "from": "im",
-      "to": "personal-agent",
-      "direction": "both",
-      "label": "在聊天里唤起个人智能体，个人智能体回到会话里答复",
-      "source": "inferred"
-    },
-    {
-      "from": "personal-agent",
-      "to": "orchestration",
-      "direction": "down",
-      "label": "任务与协作编排",
-      "source": "inferred"
-    },
-    {
-      "from": "personal-agent",
       "to": "orchestration",
       "direction": "up",
-      "label": "编排与同步",
-      "source": "inferred"
-    },
-    {
-      "from": "personal-agent",
-      "to": "orchestration",
-      "direction": "both",
-      "label": "交互/通知",
+      "label": "交付结果与进度回报",
       "source": "inferred"
     },
     {

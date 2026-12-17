@@ -37,7 +37,11 @@ test("专题可从首页进入，并保留非商业译本声明", async () => {
   const node = workbench.layers
     .find((layer) => layer.id === "business")
     .nodes.find((item) => item.id === "founders-playbook");
-  assert.deepEqual(node.siteRefs, [{ type: "guide", id: "founders-playbook" }]);
+  assert.equal(node.name, "新创业方法论");
+  assert.deepEqual(node.siteRefs, [
+    { type: "guide", id: "founders-playbook" },
+    { type: "guide", id: "ideas-into-ai-agents" },
+  ]);
   assert.equal(node.links[0].href, "https://claude.com/resources/guides/the-founders-playbook-building-an-ai-native-startup");
   assert.deepEqual(workbench.unmapped, []);
   assert.match(readme, /非商业中文译本/);

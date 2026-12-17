@@ -17,5 +17,6 @@ Skills123 按技能包 / 专题知识库组织内容，但读者看不出它们�
 ## Amendments kept as history
 
 - 2026-11-29：层序改为七层（业务 → IM → Personal Agent → …）；节点改为 `links[]`，多链接必须带 `label`。
+- 2026-12-16：移除 IM 沟通层与 Personal Agent 层，层序改为五层（业务 → Harness 编排 → Harness → Skill 组合 → 模型）；业务层按电商 / AI 营销 / AIGC / 行研分析 / 反编译 / CAD / 新创业方法论 / 新软件工程划分，首页专题知识库按同一组业务方向分组。
 
 层序、覆盖、引用、列表页与搜索行为由 `tests/workbench-architecture.test.mjs` 与 e2e 强制；本 ADR 不再复述可执行细节。

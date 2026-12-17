@@ -2,10 +2,10 @@
   {
     "id": "shopify-handbook",
     "name": "Shopify 独立站手册",
-    "description": "从注册开店、商品收款到 Liquid 主题开发的 203 篇中文实战教程。",
+    "description": "从注册开店、商品收款到 Liquid 主题开发的 408 篇中文实战教程。",
     "label": "整理与归档",
-    "articleCount": 202,
-    "topicCount": 5,
+    "articleCount": 408,
+    "topicCount": 16,
     "href": "/guides/shopify-handbook/",
     "tags": [
       "Shopify",
@@ -121,8 +121,8 @@
     "name": "AI Hero 学习手册（中文版）",
     "description": "aihero.dev（Matt Pocock）全站中文翻译版：学习地图、75 篇深度文章、38 个技能页、72 条 AI 编码词典，站内链接全部打通。",
     "label": "整理与归档",
-    "articleCount": 210,
-    "topicCount": 6,
+    "articleCount": 417,
+    "topicCount": 7,
     "href": "/guides/aihero-handbook/",
     "tags": [
       "AI Hero",

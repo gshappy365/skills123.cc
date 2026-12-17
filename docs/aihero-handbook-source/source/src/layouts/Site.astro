@@ -79,7 +79,7 @@ const pageTitle = title === BRAND ? `${title}${SUFFIX}` : `${title} · ${BRAND}$
           </button>
           <div class="xxd-popover site-look-pop" id="site-look-pop" popover data-placement="bottom-end" data-opts={JSON.stringify({ locale: "zh-CN", labels: { cornersDesc: "关掉就是直角" } })}></div>
           <a class="xxd-btn" data-size="sm" data-variant="ghost" href={REPO} target="_blank" rel="noreferrer" aria-label="官方仓库" data-tooltip="官方仓库" data-tooltip-placement="bottom-end"><i data-xxd-icon="ArrowUpRight" data-size="16"></i></a>
-          <a class="xxd-btn" data-size="sm" data-variant="ghost" href={href("/map/about")} aria-label="关于本站" data-tooltip="关于本站" data-tooltip-placement="bottom-end"><i data-xxd-icon="Info" data-size="16"></i></a>
+          <a class="xxd-btn" data-size="sm" data-variant="ghost" href={href("/docs/map/about")} aria-label="关于本站" data-tooltip="关于本站" data-tooltip-placement="bottom-end"><i data-xxd-icon="Info" data-size="16"></i></a>
         </div>
       </div>
     </header>
@@ -90,8 +90,8 @@ const pageTitle = title === BRAND ? `${title}${SUFFIX}` : `${title} · ${BRAND}$
           <section class="xxd-sidebar__group">
             <h2 class="xxd-sidebar__label">开始</h2>
             <a class="xxd-sidebar__item" href={href("/")} aria-current={cur(href("/")) ? "page" : undefined}><span>首页</span></a>
-            <a class="xxd-sidebar__item" href={href("/map/learn")} aria-current={cur(href("/map/learn")) ? "page" : undefined}><span>学习地图（原文）</span></a>
-            <a class="xxd-sidebar__item" href={href("/map/about")} aria-current={cur(href("/map/about")) ? "page" : undefined}><span>关于与版权说明</span></a>
+            <a class="xxd-sidebar__item" href={href("/docs/map/learn")} aria-current={cur(href("/docs/map/learn")) ? "page" : undefined}><span>学习地图（原文）</span></a>
+            <a class="xxd-sidebar__item" href={href("/docs/map/about")} aria-current={cur(href("/docs/map/about")) ? "page" : undefined}><span>关于与版权说明</span></a>
           </section>
           {navGroups.map((g, i) => {
             const open = activeGroup?.id === g.id;
@@ -136,7 +136,7 @@ const pageTitle = title === BRAND ? `${title}${SUFFIX}` : `${title} · ${BRAND}$
       <main id="main" class="site-main">
         <slot />
         <footer class="site-foot">
-          <p>AI Hero 中文翻译版 · 原文来自 <a href={REPO} target="_blank" rel="noreferrer">aihero.dev</a>，版权归原作者 · 共 {articleCount} 篇 · <a href={href("/map/about")}>版权说明</a></p>
+          <p>AI Hero 中文翻译版 · 原文来自 <a href={REPO} target="_blank" rel="noreferrer">aihero.dev</a>，版权归原作者 · 共 {articleCount} 篇 · <a href={href("/docs/map/about")}>版权说明</a></p>
         </footer>
       </main>
 
