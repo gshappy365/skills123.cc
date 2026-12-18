@@ -4,7 +4,8 @@ import { access, readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
-import { auditPublishedMarginBands } from "../scripts/margin-bands.mjs";
+import { applyMarginBands, auditPublishedMarginBands } from "../scripts/margin-bands.mjs";
+import { foundersPlaybookDeck } from "../scripts/founders-playbook-visuals.mjs";
 
 const site = fileURLToPath(new URL("../site/", import.meta.url));
 const guide = path.join(site, "guides/founders-playbook");
@@ -143,4 +144,8 @@ test("右侧边栏信息图谱保持 79 标题、正文逐字节一致与单一�
   assert.equal(audit.proseCssIntact, true);
   assert.ok(audit.tiers.S > 0 && audit.tiers.M > 0 && audit.tiers.L > 0);
   assert.equal(audit.tiers.S + audit.tiers.M + audit.tiers.L, 35);
+
+  assert.equal(foundersPlaybookDeck.requireProseHash, true);
+  const { report } = applyMarginBands(sourceHtml, foundersPlaybookDeck);
+  assert.equal(report.bandCount, 35);
 });

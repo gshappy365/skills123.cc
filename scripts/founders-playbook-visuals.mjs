@@ -1,9 +1,11 @@
 export const foundersPlaybookDeck = {
   id: "founders-playbook",
   lightOnly: true,
+  requireProseHash: true,
   bands: [
     {
       id: "cover-overview",
+      proseHash: "5cd0a1158fba",
       startId: "cover",
       kicker: "GUIDE MAP",
       title: "AI 原生创业四阶段总览",
@@ -19,6 +21,7 @@ export const foundersPlaybookDeck = {
     },
     {
       id: "lifecycle-shift",
+      proseHash: "182699d70340",
       startId: "ch-lifecycle",
       kicker: "PARADIGM SHIFT",
       title: "2026 创业剧本范式转移",
@@ -50,6 +53,7 @@ export const foundersPlaybookDeck = {
     },
     {
       id: "founder-orchestrator",
+      proseHash: "0988b9491155",
       startId: "ch-founder",
       kicker: "FOUNDER ROLE",
       title: "创业者角色跃迁：执行者 → 编排者",
@@ -79,6 +83,7 @@ export const foundersPlaybookDeck = {
     },
     {
       id: "lean-ai-pillars",
+      proseHash: "db6c161cfe75",
       startId: "赋能精干初创团队的-ai-工具能力",
       kicker: "CORE CAPABILITIES",
       title: "赋能精干团队的三大 AI 支柱与编排舵手",
@@ -117,6 +122,7 @@ export const foundersPlaybookDeck = {
     },
     {
       id: "idea-charter",
+      proseHash: "2c8f7587c541",
       startId: "ch-idea",
       kicker: "PHASE 01 · IDEA",
       title: "构想阶段：克制动手冲动，先答四问",
@@ -136,6 +142,7 @@ export const foundersPlaybookDeck = {
     },
     {
       id: "idea-exit-gate",
+      proseHash: "94e65a466dc4",
       startId: "构想阶段的通关标准",
       kicker: "EXIT GATE · 01",
       title: "构想通关：问题—方案匹配三问",
@@ -152,6 +159,7 @@ export const foundersPlaybookDeck = {
     },
     {
       id: "idea-challenges",
+      proseHash: "ece1d153ae39",
       startId: "构想阶段的核心挑战",
       kicker: "IDEA TRAPS",
       title: "构想期三大认知陷阱与解药",
@@ -182,6 +190,7 @@ export const foundersPlaybookDeck = {
     },
     {
       id: "idea-claude-surfaces",
+      proseHash: "26900cae8403",
       startId: "claude-如何助力构想阶段的创业者",
       kicker: "SURFACE ROUTING",
       title: "Claude 三大产品界面分工矩阵",
@@ -214,6 +223,7 @@ export const foundersPlaybookDeck = {
     },
     {
       id: "idea-stress-test",
+      proseHash: "85c53b59893a",
       startId: "明确并压力测试问题假设",
       kicker: "HYPOTHESIS LAB",
       title: "假设具象化与反面证伪闭环",
@@ -243,6 +253,7 @@ export const foundersPlaybookDeck = {
     },
     {
       id: "idea-market-mapping",
+      proseHash: "13f5b3edf72f",
       startId: "市场调研与竞争格局测绘",
       kicker: "MARKET INTEL",
       title: "四梯队竞品审视与三维市场测绘",
@@ -277,6 +288,7 @@ export const foundersPlaybookDeck = {
     },
     {
       id: "idea-interview-prep",
+      proseHash: "c8ae4c78a71b",
       startId: "规划与设计客户探索访谈",
       kicker: "DISCOVERY PREP",
       title: "客户探索前哨：找对人 × 问过去",
@@ -308,6 +320,7 @@ export const foundersPlaybookDeck = {
     },
     {
       id: "idea-interview-ops",
+      proseHash: "2c99e219e3a3",
       startId: "访谈后复盘分析",
       kicker: "INTERVIEW OPS",
       title: "每 5 场双清单复盘 × MCP 自动排期",
@@ -334,6 +347,7 @@ export const foundersPlaybookDeck = {
     },
     {
       id: "idea-prototype",
+      proseHash: "f133ca5ee773",
       startId: "打磨最终的解决方案构想",
       kicker: "PROTOTYPE PIVOT",
       title: "三大前提校准 → 单核心交互原型",
@@ -364,6 +378,7 @@ export const foundersPlaybookDeck = {
     },
     {
       id: "mvp-charter",
+      proseHash: "bd5aa729872b",
       startId: "ch-mvp",
       kicker: "PHASE 02 · MVP",
       title: "MVP 阶段：双目标推进与 PMF 硬标准",
@@ -382,6 +397,7 @@ export const foundersPlaybookDeck = {
     },
     {
       id: "mvp-challenges",
+      proseHash: "90ff42d27895",
       startId: "mvp-阶段的核心挑战",
       kicker: "MVP RISK MATRIX",
       title: "MVP 四大失控风险与反制",
@@ -419,6 +435,7 @@ export const foundersPlaybookDeck = {
     },
     {
       id: "mvp-guardrails",
+      proseHash: "091c135216eb",
       startId: "claude-如何助力-mvp-阶段的创业者",
       kicker: "PRE-BUILD GUARDRAILS",
       title: "动工前双护栏：CLAUDE.md + 范围红线",
@@ -453,6 +470,7 @@ export const foundersPlaybookDeck = {
     },
     {
       id: "mvp-session-loop",
+      proseHash: "0c44d3c0e476",
       startId: "用-claude-code-打造你的-mvp",
       kicker: "SESSION DISCIPLINE",
       title: "每次会话三件套：防漂移 5 分钟保险",
@@ -468,6 +486,7 @@ export const foundersPlaybookDeck = {
     },
     {
       id: "mvp-security-gate",
+      proseHash: "da89454d157c",
       startId: "用户上手前-先过安全审查关",
       kicker: "SECURITY REVIEW",
       title: "上线前四维安全审查（硬性要求）",
@@ -486,6 +505,7 @@ export const foundersPlaybookDeck = {
     },
     {
       id: "mvp-metrics-first",
+      proseHash: "a8004c65e491",
       startId: "上线之前-先搭好数据度量体系",
       kicker: "METRICS BEFORE LAUNCH",
       title: "先定 D7 / D30 标尺，再接首位用户",
@@ -501,6 +521,7 @@ export const foundersPlaybookDeck = {
     },
     {
       id: "mvp-feedback-loop",
+      proseHash: "794414a88d37",
       startId: "理顺用户探索与反馈的日常运转",
       kicker: "HUMAN IN THE LOOP",
       title: "Cowork 管分流 · 创始人辨真意",
@@ -529,6 +550,7 @@ export const foundersPlaybookDeck = {
     },
     {
       id: "mvp-pmf-pivot",
+      proseHash: "c59c254fd1c7",
       startId: "为证据而迭代-而非为-做完整-而迭代",
       kicker: "PMF & PIVOT",
       title: "PMF 双试纸校验 × 三轮无进展转舵诊断",
@@ -563,6 +585,7 @@ export const foundersPlaybookDeck = {
     },
     {
       id: "launch-charter",
+      proseHash: "5c1234cd0c47",
       startId: "ch-launch",
       kicker: "PHASE 03 · LAUNCH",
       title: "发布阶段：证明生意可复制的三条通关线",
@@ -580,6 +603,7 @@ export const foundersPlaybookDeck = {
     },
     {
       id: "launch-challenges",
+      proseHash: "a205273fe3e6",
       startId: "发布阶段的核心挑战",
       kicker: "LAUNCH BOTTLENECKS",
       title: "发布期四大组织与技术断点",
@@ -613,6 +637,7 @@ export const foundersPlaybookDeck = {
     },
     {
       id: "launch-flywheel",
+      proseHash: "5952e3ccfbd6",
       startId: "claude-如何助力发布阶段的创业者",
       kicker: "TRI-SURFACE FLYWHEEL",
       title: "三界面雪球协同：清债排序 × 注意力三分流",
@@ -645,6 +670,7 @@ export const foundersPlaybookDeck = {
     },
     {
       id: "launch-compliance-pm",
+      proseHash: "62d6b97fdca9",
       startId: "把安全与合规做成常态化的产品工作流",
       kicker: "CONTINUOUS OPS",
       title: "常态化合规门禁 × 轻量级 PM 流水线",
@@ -676,6 +702,7 @@ export const foundersPlaybookDeck = {
     },
     {
       id: "scale-charter",
+      proseHash: "c5e79890c155",
       startId: "ch-scale",
       kicker: "PHASE 04 · SCALE",
       title: "规模化阶段：构筑三力护城河与三条退出路径",
@@ -707,6 +734,7 @@ export const foundersPlaybookDeck = {
     },
     {
       id: "scale-challenges",
+      proseHash: "33da38e61cd0",
       startId: "规模化阶段的核心挑战",
       kicker: "SCALE TRANSITIONS",
       title: "规模化四大结构转型难关",
@@ -740,6 +768,7 @@ export const foundersPlaybookDeck = {
     },
     {
       id: "scale-delegation",
+      proseHash: "1041f4a47103",
       startId: "claude-如何助力规模化阶段的创业者",
       kicker: "FOUNDER LEVERAGE",
       title: "“非你不可”清单 × 一周失联压力测试",
@@ -770,6 +799,7 @@ export const foundersPlaybookDeck = {
     },
     {
       id: "scale-enterprise-infra",
+      proseHash: "6305ee83f586",
       startId: "将技术运维升级为企业级基础设施",
       kicker: "ENTERPRISE OPS",
       title: "拿下多年期大单的铁三角底座",
@@ -798,6 +828,7 @@ export const foundersPlaybookDeck = {
     },
     {
       id: "scale-gtm-engine",
+      proseHash: "e8259f12cdf0",
       startId: "打造一套真正的-gtm-引擎",
       kicker: "GTM ENGINE",
       title: "三层协同 GTM 引擎：策略 × 触达 × 演示",
@@ -826,6 +857,7 @@ export const foundersPlaybookDeck = {
     },
     {
       id: "scale-domain-context",
+      proseHash: "fb09062d8d96",
       startId: "把行业积淀与组织经验转化为-ai-上下文",
       kicker: "DOMAIN MOAT",
       title: "隐性诀窍 → Agent Skills × 边缘用例测试集",
@@ -856,6 +888,7 @@ export const foundersPlaybookDeck = {
     },
     {
       id: "scale-moat-flywheel",
+      proseHash: "7047ac35d58a",
       startId: "让沉淀的用户数据滚成难以逾越的优势",
       kicker: "COMPOUND MOATS",
       title: "双壁垒复利：行为指纹飞轮 × 工作流锁定",
@@ -889,6 +922,7 @@ export const foundersPlaybookDeck = {
     },
     {
       id: "rules-convergence",
+      proseHash: "86b9cf43d3f9",
       startId: "ch-rules",
       kicker: "NEW RULES",
       title: "使命不变 · 瓶颈从“造”转向“选”",
@@ -904,6 +938,7 @@ export const foundersPlaybookDeck = {
     },
     {
       id: "resources-build",
+      proseHash: "5746e3b86202",
       startId: "延伸资源",
       kicker: "DEVELOPER STACK",
       title: "与 Claude 共建产品 7 项核心指南地图",
@@ -932,6 +967,7 @@ export const foundersPlaybookDeck = {
     },
     {
       id: "resources-cases",
+      proseHash: "f2bb4e982e5b",
       startId: "创业者实战案例",
       kicker: "FIELD PROOF & PROGRAMS",
       title: "10 家 AI 原生公司行业图谱与生态扶持",
