@@ -1,3 +1,7 @@
+import { createHash } from "node:crypto";
+
+const PROSE_HASH_RE = /^[a-f0-9]{12}$/;
+
 const VOID_TAGS = new Set([
   "area",
   "base",
@@ -172,6 +176,15 @@ function validateVisualSpec(visual, bandId) {
   }
 }
 
+function assertOptionalProseHash(value, field) {
+  if (value === undefined) return;
+  if (typeof value !== "string" || !PROSE_HASH_RE.test(value)) {
+    throw new Error(
+      `Invalid MarginDeck: ${field} must be a 12-char lowercase hex SHA-256 prefix (got ${JSON.stringify(value)})`
+    );
+  }
+}
+
 function validateDeck(deck) {
   if (!deck || typeof deck !== "object") {
     throw new Error("Invalid MarginDeck: expected object");
@@ -179,6 +192,9 @@ function validateDeck(deck) {
   assertNonEmptyString(deck.id, "deck.id");
   if (typeof deck.lightOnly !== "boolean") {
     throw new Error("Invalid MarginDeck: deck.lightOnly must be boolean");
+  }
+  if (deck.requireProseHash !== undefined && typeof deck.requireProseHash !== "boolean") {
+    throw new Error("Invalid MarginDeck: deck.requireProseHash must be boolean");
   }
   if (!Array.isArray(deck.bands) || deck.bands.length === 0) {
     throw new Error("Invalid MarginDeck: deck.bands must be a non-empty array");
@@ -196,6 +212,7 @@ function validateDeck(deck) {
     if (pre.caption !== undefined) {
       assertNonEmptyString(pre.caption, "preambleBand.caption");
     }
+    assertOptionalProseHash(pre.proseHash, "preambleBand.proseHash");
     seenIds.add(pre.id);
     validateVisualSpec(pre.visual, pre.id);
   }
@@ -211,6 +228,7 @@ function validateDeck(deck) {
     if (band.caption !== undefined) {
       assertNonEmptyString(band.caption, `bands[${i}].caption`);
     }
+    assertOptionalProseHash(band.proseHash, `bands[${i}].proseHash`);
     if (seenIds.has(band.id)) {
       throw new Error(`Invalid MarginDeck: duplicate band id "${band.id}"`);
     }
@@ -994,6 +1012,136 @@ function unwrapProseBands(publishedProseInnerHtml) {
   return out;
 }
 
+function extractImgAlts(bandBlocks) {
+  const alts = [];
+  for (const block of bandBlocks) {
+    for (const match of block.rawHtml.matchAll(/<img\b[^>]*\balt=(?:"([^"]*)"|'([^']*)')/gi)) {
+      const text = stripTagsToPlainText(match[1] ?? match[2] ?? "");
+      if (text) alts.push(text);
+    }
+  }
+  return alts;
+}
+
+function computeProseHash(proseText, imgAlts) {
+  const payload = imgAlts.length > 0 ? `${proseText}\n${imgAlts.join("\n")}` : proseText;
+  return createHash("sha256").update(payload, "utf8").digest("hex").slice(0, 12);
+}
+
+function extractCardBodyText(asideHtml) {
+  const cleaned = asideHtml
+    .replace(/<svg\b[\s\S]*?<\/svg>/gi, " ")
+    .replace(/<div class="mg-kicker">[\s\S]*?<\/div>/gi, " ")
+    .replace(/<span class="mg-loop-num">[\s\S]*?<\/span>/gi, " ");
+  return stripTagsToPlainText(cleaned.replace(/<[^>]+>/g, " "));
+}
+
+function findUngroundedTokens(bandBlocks, imgAlts, cardText) {
+  const haystack = `${bandBlocks
+    .map((b) => stripTagsToPlainText(b.rawHtml.replace(/<[^>]+>/g, " ")))
+    .filter(Boolean)
+    .join("\n")}\n${imgAlts.join("\n")}`.toLowerCase();
+
+  const english = [];
+  const seenEnglish = new Set();
+  for (const match of cardText.matchAll(/\b[A-Za-z](?:[A-Za-z0-9/-]*[A-Za-z0-9])?\b/g)) {
+    const token = match[0];
+    if (token.length < 3) continue;
+    const lower = token.toLowerCase();
+    if (seenEnglish.has(lower)) continue;
+    seenEnglish.add(lower);
+    if (haystack.includes(lower)) continue;
+    const parts = lower.split("/").filter((part) => part.length >= 2);
+    if (parts.length > 1 && parts.every((part) => haystack.includes(part))) continue;
+    english.push(token);
+  }
+
+  const numbers = [];
+  const seenNumbers = new Set();
+  for (const match of cardText.matchAll(/(?<![A-Za-z0-9])\d+(?:[.,]\d+)?%?(?![A-Za-z0-9])/g)) {
+    const token = match[0];
+    if (/^0\d$/.test(token)) continue;
+    if (seenNumbers.has(token)) continue;
+    seenNumbers.add(token);
+    const normalized = token.replaceAll(",", "");
+    if (haystack.includes(token.toLowerCase()) || haystack.includes(normalized.toLowerCase())) {
+      continue;
+    }
+    numbers.push(token);
+  }
+
+  return { english, numbers };
+}
+
+function resolveBandEntry({ bandSpec, bandBlocks, startId, leadKind, headingIds, requireProseHash }) {
+  const proseText = bandBlocks
+    .map((b) => b.plainText)
+    .filter(Boolean)
+    .join("\n");
+  const imgAlts = extractImgAlts(bandBlocks);
+  const proseHash = computeProseHash(proseText, imgAlts);
+
+  if (requireProseHash && bandSpec.proseHash === undefined) {
+    throw new Error(`Band "${bandSpec.id}" is missing proseHash (current: "${proseHash}")`);
+  }
+  if (bandSpec.proseHash !== undefined && bandSpec.proseHash !== proseHash) {
+    throw new Error(
+      `Band "${bandSpec.id}" proseHash mismatch: deck has "${bandSpec.proseHash}", prose is "${proseHash}"; review card accuracy before re-stamping`
+    );
+  }
+
+  const { metrics, tier } = measureProseAndDeriveTier(bandBlocks, MARGIN_LAYOUT_SPEC);
+  const { cardPx, effectiveColumnPx } = estimateCardHeightPx(
+    bandSpec,
+    leadKind,
+    MARGIN_LAYOUT_SPEC
+  );
+  const policy = MARGIN_LAYOUT_SPEC.tierPolicy[tier];
+  const maxAllowed = Math.max(
+    metrics.estimatedProsePx * policy.maxOverhangRatio,
+    metrics.estimatedProsePx + 45
+  );
+  if (cardPx < policy.minCardPx * 0.8) {
+    throw new Error(
+      `Band "${bandSpec.id}" (${tier}) estimated card height ${cardPx}px is below tier floor ${policy.minCardPx}px`
+    );
+  }
+  if (cardPx > policy.maxCardPx * 1.05 || effectiveColumnPx > maxAllowed + 80) {
+    throw new Error(
+      `Band "${bandSpec.id}" (${tier}) estimated card height ${cardPx}px (col ${effectiveColumnPx}px) overhangs prose ${metrics.estimatedProsePx}px`
+    );
+  }
+
+  const asideHtml = renderVisualCard(bandSpec, tier);
+  const cardText = extractCardBodyText(asideHtml);
+  const ungroundedTokens = findUngroundedTokens(bandBlocks, imgAlts, cardText);
+  const proseHtml = bandBlocks.map((b) => b.rawHtml).join("");
+  const startAttrs = startId
+    ? ` data-start-id="${escapeHtml(startId)}" data-tier="${tier}" data-band-lead="${leadKind}" aria-labelledby="${escapeHtml(startId)}"`
+    : ` data-tier="${tier}" data-band-lead="${leadKind}"`;
+  const sectionHtml = `<section class="prose-band" data-band-id="${escapeHtml(bandSpec.id)}"${startAttrs}><div class="band-prose">${proseHtml}</div>${asideHtml}</section>`;
+
+  return {
+    sectionHtml,
+    tier,
+    summary: {
+      id: bandSpec.id,
+      startId,
+      leadKind,
+      headingIds,
+      proseHash,
+      proseText,
+      imgAlts,
+      cardText,
+      ungroundedTokens,
+      prose: metrics,
+      tier,
+      estimatedCardPx: cardPx,
+      heightRatio: Math.round((cardPx / Math.max(1, metrics.estimatedProsePx)) * 100) / 100,
+    },
+  };
+}
+
 export function applyMarginBands(html, deck) {
   validateDeck(deck);
 
@@ -1005,79 +1153,36 @@ export function applyMarginBands(html, deck) {
   const tiers = { S: 0, M: 0, L: 0 };
   const bandSummaries = [];
   let bandsHtml = "";
+  const requireProseHash = deck.requireProseHash === true;
 
   if (preambleBlocks.length > 0 && deck.preambleBand) {
-    const { metrics, tier } = measureProseAndDeriveTier(preambleBlocks, MARGIN_LAYOUT_SPEC);
-    const { cardPx, effectiveColumnPx } = estimateCardHeightPx(
-      deck.preambleBand,
-      "preamble",
-      MARGIN_LAYOUT_SPEC
-    );
-    const policy = MARGIN_LAYOUT_SPEC.tierPolicy[tier];
-    const maxAllowed = Math.max(metrics.estimatedProsePx * policy.maxOverhangRatio, metrics.estimatedProsePx + 45);
-    if (cardPx < policy.minCardPx * 0.8) {
-      throw new Error(
-        `Band "${deck.preambleBand.id}" (${tier}) estimated card height ${cardPx}px is below tier floor ${policy.minCardPx}px`
-      );
-    }
-    if (cardPx > policy.maxCardPx * 1.05 || effectiveColumnPx > maxAllowed + 80) {
-      throw new Error(
-        `Band "${deck.preambleBand.id}" (${tier}) estimated card height ${cardPx}px (col ${effectiveColumnPx}px) overhangs prose ${metrics.estimatedProsePx}px`
-      );
-    }
-    tiers[tier] += 1;
-    const asideHtml = renderVisualCard(deck.preambleBand, tier);
-    const proseHtml = preambleBlocks.map((b) => b.rawHtml).join("");
-    bandsHtml += `<section class="prose-band" data-band-id="${escapeHtml(deck.preambleBand.id)}" data-tier="${tier}" data-band-lead="preamble"><div class="band-prose">${proseHtml}</div>${asideHtml}</section>`;
-    bandSummaries.push({
-      id: deck.preambleBand.id,
+    const resolved = resolveBandEntry({
+      bandSpec: deck.preambleBand,
+      bandBlocks: preambleBlocks,
       startId: null,
       leadKind: "preamble",
       headingIds: [],
-      prose: metrics,
-      tier,
-      estimatedCardPx: cardPx,
-      heightRatio: Math.round((cardPx / Math.max(1, metrics.estimatedProsePx)) * 100) / 100,
+      requireProseHash,
     });
+    tiers[resolved.tier] += 1;
+    bandsHtml += resolved.sectionHtml;
+    bandSummaries.push(resolved.summary);
   } else if (preambleBlocks.length > 0) {
     bandsHtml += `<div class="prose-preamble">${preambleBlocks.map((b) => b.rawHtml).join("")}</div>`;
   }
 
   for (const slice of slices) {
-    const { metrics, tier } = measureProseAndDeriveTier(slice.blocks, MARGIN_LAYOUT_SPEC);
-    const { cardPx, effectiveColumnPx } = estimateCardHeightPx(
-      slice.spec,
-      slice.leadKind,
-      MARGIN_LAYOUT_SPEC
-    );
-    const policy = MARGIN_LAYOUT_SPEC.tierPolicy[tier];
-    const maxAllowed = Math.max(metrics.estimatedProsePx * policy.maxOverhangRatio, metrics.estimatedProsePx + 45);
-    if (cardPx < policy.minCardPx * 0.8) {
-      throw new Error(
-        `Band "${slice.spec.id}" (${tier}) estimated card height ${cardPx}px is below tier floor ${policy.minCardPx}px`
-      );
-    }
-    if (cardPx > policy.maxCardPx * 1.05 || effectiveColumnPx > maxAllowed + 80) {
-      throw new Error(
-        `Band "${slice.spec.id}" (${tier}) estimated card height ${cardPx}px (col ${effectiveColumnPx}px) overhangs prose ${metrics.estimatedProsePx}px`
-      );
-    }
-
-    tiers[tier] += 1;
-    const asideHtml = renderVisualCard(slice.spec, tier);
-    const proseHtml = slice.blocks.map((b) => b.rawHtml).join("");
-    bandsHtml += `<section class="prose-band" data-band-id="${escapeHtml(slice.spec.id)}" data-start-id="${escapeHtml(slice.spec.startId)}" data-tier="${tier}" data-band-lead="${slice.leadKind}" aria-labelledby="${escapeHtml(slice.spec.startId)}"><div class="band-prose">${proseHtml}</div>${asideHtml}</section>`;
-
-    bandSummaries.push({
-      id: slice.spec.id,
+    const resolved = resolveBandEntry({
+      bandSpec: slice.spec,
+      bandBlocks: slice.blocks,
       startId: slice.spec.startId,
       leadKind: slice.leadKind,
       headingIds: slice.headingIds,
-      prose: metrics,
-      tier,
-      estimatedCardPx: cardPx,
-      heightRatio: Math.round((cardPx / Math.max(1, metrics.estimatedProsePx)) * 100) / 100,
+      requireProseHash,
     });
+    tiers[resolved.tier] += 1;
+    bandsHtml += resolved.sectionHtml;
+    bandSummaries.push(resolved.summary);
   }
 
   next =

@@ -317,3 +317,117 @@ test("supports preambleBand, non-Kami source upgrade, figure height, and arbitra
   assert.equal(audit.hasDarkMode, false);
   assert.equal(audit.proseCssIntact, true);
 });
+
+test("validates proseHash format, enforces requireProseHash, and catches prose or img alt drift", async () => {
+  const sourceHtml = await readFile(SOURCE_HTML_PATH, "utf8");
+  const baseDeck = buildSample7ArchetypeDeck();
+  const { report } = applyMarginBands(sourceHtml, baseDeck);
+
+  assert.equal(report.bands.length, 7);
+  for (const band of report.bands) {
+    assert.match(band.proseHash, /^[a-f0-9]{12}$/);
+    assert.ok(band.proseText.length > 0);
+    assert.ok(band.cardText.length > 0);
+    assert.ok(Array.isArray(band.imgAlts));
+    assert.ok(Array.isArray(band.ungroundedTokens.english));
+    assert.ok(Array.isArray(band.ungroundedTokens.numbers));
+  }
+
+  const badFlagDeck = buildSample7ArchetypeDeck();
+  badFlagDeck.requireProseHash = "yes";
+  assert.throws(() => applyMarginBands(sourceHtml, badFlagDeck), /requireProseHash must be boolean/);
+
+  const badHashDeck = buildSample7ArchetypeDeck();
+  badHashDeck.bands[0].proseHash = "NOT-A-HEX-HASH";
+  assert.throws(() => applyMarginBands(sourceHtml, badHashDeck), /12-char lowercase hex/);
+
+  const missingHashDeck = buildSample7ArchetypeDeck();
+  missingHashDeck.requireProseHash = true;
+  assert.throws(
+    () => applyMarginBands(sourceHtml, missingHashDeck),
+    new RegExp(`missing proseHash \\(current: "${report.bands[0].proseHash}"\\)`)
+  );
+
+  const lockedDeck = buildSample7ArchetypeDeck();
+  lockedDeck.requireProseHash = true;
+  lockedDeck.bands.forEach((band, idx) => {
+    band.proseHash = report.bands[idx].proseHash;
+  });
+  const lockedResult = applyMarginBands(sourceHtml, lockedDeck);
+  assert.equal(lockedResult.report.bandCount, 7);
+
+  const staleHashDeck = structuredClone(lockedDeck);
+  staleHashDeck.bands[1].proseHash = "000000000000";
+  assert.throws(
+    () => applyMarginBands(sourceHtml, staleHashDeck),
+    /proseHash mismatch: deck has "000000000000", prose is "[a-f0-9]{12}"; review card accuracy before re-stamping/
+  );
+
+  const driftedHtml = sourceHtml.replaceAll("AI 原生", "AI 驱动");
+  assert.throws(() => applyMarginBands(driftedHtml, lockedDeck), /proseHash mismatch/);
+});
+
+test("hashes <img alt> inside preambleBand and flags ungrounded English terms and numbers", async () => {
+  const ideasSourcePath = fileURLToPath(
+    new URL("../docs/ideas-into-ai-agents-source/source/index.html", import.meta.url)
+  );
+  const sourceHtml = await readFile(ideasSourcePath, "utf8");
+  const deck = {
+    id: "ideas-grounding-check",
+    lightOnly: true,
+    requireProseHash: true,
+    preambleBand: {
+      id: "preamble-check",
+      kicker: "UNGROUNDED KICKER IGNORED",
+      title: "包含 PhantomTerm 与 777% 的测试卡",
+      visual: {
+        kind: "matrix-cards",
+        cards: [
+          { tag: "01", title: "Anthropic 案例", detail: "GhostEngine 提升 888 倍" },
+          { tag: "02", title: "第二项", detail: "普通中文说明" },
+          { tag: "03", title: "第三项", detail: "另一项中文说明" },
+          { tag: "04", title: "第四项", detail: "保持 L 档高度达标" },
+        ],
+      },
+    },
+    bands: [
+      {
+        id: "rest-of-doc",
+        startId: "阶段一-评估优先级-prioritize",
+        kicker: "REST",
+        title: "剩余章节",
+        visual: {
+          kind: "matrix-cards",
+          cards: [
+            { tag: "01", title: "评估", detail: "优先级检查点" },
+            { tag: "02", title: "设计", detail: "设计方案" },
+            { tag: "03", title: "构建", detail: "构建评估" },
+            { tag: "04", title: "上线", detail: "上线运维" },
+          ],
+        },
+      },
+    ],
+  };
+
+  const unlocked = structuredClone(deck);
+  unlocked.requireProseHash = false;
+  const { report } = applyMarginBands(sourceHtml, unlocked);
+  assert.ok(report.bands[0].imgAlts.length >= 1);
+  assert.ok(report.bands[0].ungroundedTokens.english.includes("PhantomTerm"));
+  assert.ok(report.bands[0].ungroundedTokens.english.includes("GhostEngine"));
+  assert.ok(!report.bands[0].ungroundedTokens.english.includes("UNGROUNDED"));
+  assert.ok(!report.bands[0].ungroundedTokens.english.includes("Anthropic"));
+  assert.ok(report.bands[0].ungroundedTokens.numbers.includes("777%"));
+  assert.ok(report.bands[0].ungroundedTokens.numbers.includes("888"));
+  assert.ok(!report.bands[0].ungroundedTokens.numbers.includes("01"));
+
+  deck.preambleBand.proseHash = report.bands[0].proseHash;
+  deck.bands[0].proseHash = report.bands[1].proseHash;
+  assert.equal(applyMarginBands(sourceHtml, deck).report.bandCount, 2);
+
+  const altChangedHtml = sourceHtml.replace(
+    /alt="([^"]+)"/,
+    (_, alt) => `alt="${alt}（已修改）"`
+  );
+  assert.throws(() => applyMarginBands(altChangedHtml, deck), /preamble-check" proseHash mismatch/);
+});
