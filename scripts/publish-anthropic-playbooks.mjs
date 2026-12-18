@@ -7,6 +7,8 @@ import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile, copyFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { applyMarginBands } from "./margin-bands.mjs";
+import { foundersPlaybookDeck } from "./founders-playbook-visuals.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 
@@ -30,6 +32,7 @@ const guides = [
     brandHref: "#cover",
     footer: "非官方中文整理 · 原文 Anthropic · 本地 HTML 阅读版",
     images: false,
+    marginDeck: foundersPlaybookDeck,
   },
 ];
 
@@ -127,7 +130,10 @@ async function publish(guide) {
   }
   const sectionBytes = Buffer.from(`${JSON.stringify(sections)}\n`);
   const version = sha256(sectionBytes).slice(0, 16);
-  const html = adapt(sourceHtml, guide, version);
+  const adapted = adapt(sourceHtml, guide, version);
+  const { html, report } = guide.marginDeck
+    ? applyMarginBands(adapted, guide.marginDeck)
+    : { html: adapted, report: null };
   if (!html.includes(`data-sections="${prefix}search-sections.json?v=${version}"`)) {
     throw new Error(`${guide.id} search stamp missing`);
   }
@@ -144,6 +150,11 @@ async function publish(guide) {
     }
   }
   console.log(`${guide.id}: ${sections.length} sections, stamp ${version}`);
+  if (report) {
+    console.log(
+      `  margin-bands: ${report.bandCount} bands, S=${report.tiers.S} M=${report.tiers.M} L=${report.tiers.L}, lightOnly=${report.lightOnlyApplied}`
+    );
+  }
 }
 
 for (const guide of guides) await publish(guide);

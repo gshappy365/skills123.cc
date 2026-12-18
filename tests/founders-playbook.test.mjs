@@ -4,6 +4,7 @@ import { access, readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
+import { auditPublishedMarginBands } from "../scripts/margin-bands.mjs";
 
 const site = fileURLToPath(new URL("../site/", import.meta.url));
 const guide = path.join(site, "guides/founders-playbook");
@@ -124,4 +125,22 @@ test("归档源码与校验清单逐字节一致", async () => {
   assert.ok(expected.has("index.html"));
   assert.ok(expected.has("translation.md"));
   await access(path.join(source, "translation.md"));
+});
+
+test("右侧边栏信息图谱保持 79 标题、正文逐字节一致与单一浅色主题", async () => {
+  const publishedHtml = await readFile(path.join(guide, "index.html"), "utf8");
+  const sourceHtml = await readFile(
+    fileURLToPath(new URL("../docs/founders-playbook-source/source/index.html", import.meta.url)),
+    "utf8"
+  );
+  const audit = auditPublishedMarginBands(publishedHtml, sourceHtml);
+  assert.equal(audit.headingCount, 79);
+  assert.equal(audit.headingsExactMatch, true);
+  assert.equal(audit.cardHeadingsAbsent, true);
+  assert.equal(audit.hiddenHeadingsAbsent, true);
+  assert.equal(audit.proseByteExact, true);
+  assert.equal(audit.hasDarkMode, false);
+  assert.equal(audit.proseCssIntact, true);
+  assert.ok(audit.tiers.S > 0 && audit.tiers.M > 0 && audit.tiers.L > 0);
+  assert.equal(audit.tiers.S + audit.tiers.M + audit.tiers.L, 35);
 });
