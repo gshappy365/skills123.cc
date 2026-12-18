@@ -13,34 +13,280 @@
   <meta property="og:description" content="Anthropic 出品的 AI 原生软件开发生命周期分阶段实战手册：详解团队如何借助 Claude 重塑规划、设计、构建、测试、部署与维护全流程。">
   <meta property="og:url" content="https://skills123.cc/guides/ai-native-sdlc-playbook/">
   <style>@layer theme, base, xxd, components, utilities, site;</style>
-  <script src="/guides/ai-native-sdlc-playbook/xxd/boot.js" data-key="ai-native-sdlc-playbook" data-default-theme="system"></script>
+  <script src="/guides/ai-native-sdlc-playbook/xxd/boot.js" data-key="ai-native-sdlc-playbook" data-default-theme="light" data-lock-theme="light"></script>
   <link rel="stylesheet" href="/guides/ai-native-sdlc-playbook/xxd/xxd.css">
   <link rel="stylesheet" href="/guides/ai-native-sdlc-playbook/site.css">
   <link rel="stylesheet" href="/guides/ai-native-sdlc-playbook/site-playbook.css">
   <script src="/guides/ai-native-sdlc-playbook/xxd/icons.js"></script>
   <script src="/guides/ai-native-sdlc-playbook/xxd/xxd.js"></script>
   <style>
-    .site-body{grid-template-columns:var(--site-nav-w, 16rem) minmax(0,1fr) !important}
+    :root {
+      --nav-w: 248px;
+      --read: 760px;
+      --top-h: 56px;
+      --site-nav-w: 248px;
+      --site-read: 760px;
+    }
+    html, body { background: var(--bg); color: var(--ink); }
+    .site-top {
+      max-width: none;
+      padding: 0 24px;
+      grid-template-columns: var(--nav-w) minmax(0, 1fr) auto;
+      background: color-mix(in srgb, var(--bg) 94%, transparent);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-top > .site-brand { margin-inline-start: 0; }
+    .site-top__end > .site-search { max-width: var(--read); margin-inline: 0; }
+    .site-top__end > .site-tools { margin-inline: 12px 0; }
+    @media (min-width: 821px) {
+      .site-body {
+        max-width: none !important;
+        margin-inline: 0 !important;
+        justify-content: start !important;
+        grid-template-columns: var(--nav-w) minmax(0, 1fr) !important;
+      }
+      .site-nav { border-right: 1px solid var(--line); background: var(--bg); }
+    }
+    @media (max-width: 820px) {
+      .site-top { display: flex; padding: 0 12px; gap: 8px; }
+      .site-top > .site-top__spacer { display: block; }
+      .site-top__end { display: flex; align-items: center; gap: 8px; }
+      .site-body { display: block !important; max-width: none !important; }
+      .site-main { padding: 20px 16px 96px !important; }
+    }
+    .doc { max-width: var(--read); }
+    .xxd-prose.prose { max-width: none !important; }
+    .band-aside { overflow-wrap: anywhere; }
+    .tu-crumb, .tu-doc__head, .playbook-embed, .site-foot { max-width: var(--read); }
+    .prose img { display: block; max-width: 100%; height: auto; border-radius: 8px; }
+    .prose pre { overflow-x: auto; max-width: 100%; }
+    .prose table { display: block; overflow-x: auto; max-width: 100%; }
     .site-nav .toc-h3{padding-left:1.35rem;opacity:.88;font-size:.92em}
     .site-nav [data-spy] a.is-active,
-    .site-nav a.is-active{background:color-mix(in oklab, CanvasText 8%, transparent)}
+    .site-nav a.is-active{background:color-mix(in srgb, var(--brand) 10%, transparent);color:var(--brand)}
     .site-up{
       display:inline-flex;align-items:center;height:28px;padding:0 8px;
       border:1px solid var(--line-strong, var(--line));border-radius:6px;
       color:var(--muted);font-size:12px;font-weight:500;text-decoration:none;white-space:nowrap;
     }
-    .site-up:hover{border-color:var(--tu-accent-line, var(--line-strong));color:var(--tu-accent, CanvasText)}
+    .site-up:hover{border-color:var(--brand-line, var(--line-strong));color:var(--brand, var(--ink))}
     .playbook-embed{
-      margin:0 0 1.5rem;padding:0;border:1px solid var(--line, #ddd);border-radius:12px;overflow:hidden;
-      background:color-mix(in oklab, Canvas 92%, CanvasText 8%);
+      margin:0 0 1.5rem;padding:0;border:1px solid var(--line-strong, var(--line));border-radius:12px;overflow:hidden;
+      background:var(--paper);
     }
     .playbook-embed__caption{
       display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;justify-content:space-between;
-      padding:.65rem .9rem;font-size:.86rem;color:var(--muted);border-bottom:1px solid var(--line, #ddd);
+      padding:.65rem .9rem;font-size:.86rem;color:var(--muted);border-bottom:1px solid var(--line);
     }
     .playbook-embed__caption a{color:inherit}
     .playbook-embed__video{
       display:block;width:100%;aspect-ratio:16/9;background:#000;vertical-align:middle;
+    }
+  
+
+    :root {
+      color-scheme: light;
+      --bg: #f5f4ed;
+      --paper: #faf9f5;
+      --wash: #ebe9e0;
+      --ink: #111111;
+      --muted: #6d6b67;
+      --line: #e8e6dc;
+      --line-strong: #d4d1c4;
+      --brand: #1a7f37;
+      --brand-soft: color-mix(in srgb, var(--brand) 9%, var(--bg));
+      --brand-line: color-mix(in srgb, var(--brand) 26%, var(--line));
+      --read-serif: "Source Han Serif SC", "Source Han Serif CN", "Noto Serif CJK SC", "Noto Serif SC", "Songti SC", "STSong", "SimSun", "Iowan Old Style", Georgia, serif;
+    }
+    body { font-family: var(--read-serif); }
+    .prose {
+      font-family: var(--read-serif);
+      font-size: 16px;
+      line-height: 1.85;
+      font-weight: 400;
+    }
+    .prose :is(h2, h3, h4) {
+      font-family: ui-sans-serif, system-ui, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      letter-spacing: 0;
+      text-wrap: balance;
+    }
+    .prose h2 {
+      margin: 2.2em 0 .7em;
+      padding-bottom: .28em;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.35;
+      background-image: linear-gradient(var(--brand), var(--brand));
+      background-repeat: no-repeat;
+      background-position: left bottom;
+      background-size: 1.6em 2px;
+    }
+    .prose h3 {
+      margin: 1.7em 0 .5em;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    .prose h4 {
+      margin: 1.35em 0 .4em;
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    :root {
+      --ui-sans: ui-sans-serif, system-ui, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif;
+      --rail-gap: 24px;
+      --rail-max: 420px;
+      --card-shadow: 0 1px 2px color-mix(in srgb, #111 4%, transparent);
+    }
+    .prose-preamble { max-width: var(--read); }
+    .prose-preamble > :last-child { margin-bottom: 0; }
+    .prose-band { display: block; }
+    .band-prose { min-width: 0; }
+    .band-prose > :last-child { margin-bottom: 0; }
+    .band-aside {
+      min-width: 0;
+      margin: 1.2em 0 1.8em;
+      font-family: var(--ui-sans);
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+    .prose .band-aside :is(p, ul, ol) { margin: 0; padding: 0; list-style: none; }
+    .prose .band-aside figure.mg-card { margin: 0; }
+    .mg-card {
+      margin: 0;
+      background: var(--paper);
+      border: 1px solid var(--line-strong);
+      border-top: 2px solid var(--brand);
+      border-radius: 12px;
+      box-shadow: var(--card-shadow);
+    }
+    .mg-card-inner {
+      container-type: inline-size;
+      container-name: mg-card;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .mg-head { display: flex; flex-direction: column; gap: 3px; border-bottom: 1px solid var(--line); padding-bottom: 9px; }
+    .mg-kicker { font-size: 11.5px; font-weight: 700; letter-spacing: .04em; color: var(--brand); text-transform: uppercase; }
+    .mg-title { font-size: 14px; font-weight: 700; line-height: 1.35; color: var(--ink); }
+    .mg-body { display: flex; flex-direction: column; gap: 8px; }
+    .mg-caption { font-size: 12px; line-height: 1.5; color: var(--muted); border-top: 1px dashed var(--line-strong); padding-top: 8px; }
+    .mg-svg { display: block; width: 100%; height: auto; }
+    .mg-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    @container mg-card (min-width: 290px) { .mg-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @container mg-card (min-width: 520px) { .mg-grid-auto { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); } }
+    .mg-stat {
+      padding: 9px 10px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+    .mg-stat--brand { background: var(--brand-soft); border-color: var(--brand-line); }
+    .mg-stat-val { font-size: 16px; font-weight: 700; line-height: 1.25; color: var(--ink); }
+    .mg-stat--brand .mg-stat-val { color: var(--brand); }
+    .mg-stat-lbl { margin-top: 2px; font-size: 12px; color: var(--muted); line-height: 1.35; }
+    .mg-formula, .mg-bridge, .mg-anti {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+    .mg-formula, .mg-bridge { background: var(--brand-soft); border: 1px solid var(--brand-line); color: var(--ink); }
+    .mg-formula svg, .mg-bridge svg { color: var(--brand); flex: 0 0 auto; }
+    .mg-anti { background: var(--wash); border: 1px solid var(--line-strong); color: var(--ink); }
+    .mg-anti svg { color: #9a5b13; flex: 0 0 auto; }
+    .mg-col { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); }
+    .mg-col--brand { background: var(--brand-soft); border-color: var(--brand-line); }
+    .mg-col-head { font-size: 12px; font-weight: 700; color: var(--ink); margin-bottom: 5px; }
+    .mg-col--brand .mg-col-head { color: var(--brand); }
+    .mg-col-list { display: flex; flex-direction: column; gap: 4px; }
+    .mg-col-pt { position: relative; padding-left: 11px; font-size: 12px; color: var(--ink); line-height: 1.4; }
+    .mg-col-pt::before { content: ""; position: absolute; left: 0; top: 7px; width: 4px; height: 4px; border-radius: 99px; background: var(--muted); }
+    .mg-col--brand .mg-col-pt::before { background: var(--brand); }
+    .mg-flow { display: flex; flex-direction: column; }
+    .mg-step-row { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 9px; }
+    .mg-step-rail { display: flex; flex-direction: column; align-items: center; }
+    .mg-step-line { width: 1.5px; flex: 1 1 auto; min-height: 10px; background: var(--brand-line); margin: 2px 0; }
+    .mg-step-content { padding-bottom: 10px; min-width: 0; }
+    .mg-step-row:last-child .mg-step-content { padding-bottom: 0; }
+    .mg-step-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px; }
+    .mg-step-code { font-size: 11px; font-weight: 700; color: var(--brand); }
+    .mg-step-title { font-size: 12.5px; font-weight: 700; color: var(--ink); }
+    .mg-tool, .mg-tag, .mg-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid var(--line-strong);
+      background: var(--paper);
+      color: var(--muted);
+    }
+    .mg-chip--brand { background: var(--brand-soft); border-color: var(--brand-line); color: var(--brand); }
+    .mg-step-detail { margin-top: 2px; font-size: 12px; color: var(--muted); line-height: 1.45; }
+    .mg-mcard { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); }
+    .mg-mcard--accent { background: var(--brand-soft); border-color: var(--brand-line); }
+    .mg-mcard-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 4px; }
+    .mg-mcard--accent .mg-tag { border-color: var(--brand-line); color: var(--brand); }
+    .mg-mcard-title { font-size: 12.5px; font-weight: 700; color: var(--ink); line-height: 1.35; }
+    .mg-mcard-detail { margin-top: 3px; font-size: 12px; color: var(--muted); line-height: 1.45; }
+    .mg-gate-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .mg-gate-name { font-size: 12px; font-weight: 700; color: var(--muted); }
+    .mg-gate-list { display: flex; flex-direction: column; gap: 7px; }
+    .mg-gate-row { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 8px; align-items: start; }
+    .mg-check-svg { margin-top: 2px; }
+    .mg-gate-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+    .mg-gate-label { font-size: 12.5px; font-weight: 600; color: var(--ink); line-height: 1.35; }
+    .mg-gate-signal { font-size: 12px; color: var(--muted); line-height: 1.4; }
+    .mg-loop-svg { max-height: 112px; }
+    .mg-loop-stages { display: flex; flex-direction: column; gap: 7px; }
+    .mg-loop-row { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 8px; align-items: start; padding: 6px 8px; border-radius: 8px; background: var(--bg); border: 1px solid var(--line); }
+    .mg-loop-num { font-size: 11px; font-weight: 700; color: var(--brand); padding-top: 2px; }
+    .mg-loop-label { font-size: 12.5px; font-weight: 700; color: var(--ink); line-height: 1.35; }
+    .mg-loop-detail { font-size: 12px; color: var(--muted); line-height: 1.4; }
+    .mg-atlas { display: flex; flex-direction: column; gap: 8px; }
+    .mg-cluster { padding: 8px 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--line); }
+    .mg-cluster-head { font-size: 11.5px; font-weight: 700; color: var(--brand); margin-bottom: 5px; }
+    .mg-cluster-items { display: flex; flex-direction: column; gap: 5px; }
+    .mg-case-item { display: flex; flex-direction: column; gap: 1px; font-size: 12px; line-height: 1.4; }
+    .mg-case-name { font-weight: 700; color: var(--ink); }
+    .mg-case-proof { color: var(--muted); }
+    .mg-programs { padding: 8px 10px; border-radius: 8px; background: var(--brand-soft); border: 1px solid var(--brand-line); }
+    .mg-program-row { font-size: 12px; color: var(--ink); line-height: 1.45; margin-top: 3px; }
+    @media (min-width: 1320px) {
+      .main { padding: 28px 24px 120px 32px; }
+      .doc { max-width: calc(var(--read) + var(--rail-gap) + var(--rail-max)); }
+      .crumb, .head, .foot, .prose-preamble { max-width: var(--read); }
+      .prose-band {
+        display: grid;
+        grid-template-columns: var(--read) minmax(0, 1fr);
+        column-gap: var(--rail-gap);
+        align-items: stretch;
+      }
+      .band-prose { grid-column: 1; }
+      .band-aside { grid-column: 2; margin: 0; }
+      .prose-band[data-band-lead="preamble"] > .band-aside { padding-top: 0px; }
+      .prose-band[data-band-lead="h2"] > .band-aside { padding-top: 52px; }
+      .prose-band[data-band-lead="h3"] > .band-aside { padding-top: 34px; }
+      .prose-band[data-band-lead="h4"] > .band-aside { padding-top: 24px; }
+      .mg-card { position: sticky; top: calc(var(--top-h) + 20px); }
+    }
+    @media (min-width: 1440px) {
+      :root { --rail-gap: 32px; }
+      .main { padding: 28px 40px 120px 40px; }
+    }
+    @media (min-width: 1600px) {
+      :root { --rail-gap: 40px; }
     }
   </style>
 </head>
@@ -54,8 +300,6 @@
       <button class="site-search" id="site-search" type="button" aria-label="搜索"><i data-xxd-icon="Search" data-size="16"></i><span>搜索章节</span><kbd class="xxd-kbd">⌘K</kbd></button>
       <div class="site-tools">
         <a class="site-up" href="/" aria-label="返回 Skills123 主页">← Skills123</a>
-        <button class="xxd-btn site-look" data-size="sm" data-variant="ghost" data-icon-only type="button" data-xxd-popover="site-look-pop" aria-label="外观设置"><i data-xxd-icon="Palette" data-size="16"></i></button>
-        <div class="xxd-popover site-look-pop" id="site-look-pop" popover data-placement="bottom-end" data-opts='{"locale":"zh-CN","labels":{"cornersDesc":"关掉就是直角"}}'></div>
         <a class="xxd-btn" data-size="sm" data-variant="ghost" href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook" target="_blank" rel="noreferrer" aria-label="英文原文" data-tooltip="英文原文" data-tooltip-placement="bottom-end"><i data-xxd-icon="ArrowUpRight" data-size="16"></i></a>
       </div>
     </div>
@@ -71,44 +315,44 @@
         <section class="xxd-sidebar__group">
           <h2 class="xxd-sidebar__label">本页目录</h2>
           <div data-spy>
-              <a class="xxd-sidebar__item" href="#sd-c1"><span>写代码不再是瓶颈</span></a>
-              <a class="xxd-sidebar__item site-nav__sub toc-h3" href="#目录"><span>目录</span></a>
-              <a class="xxd-sidebar__item" href="#什么是-ai-原生软件开发生命周期"><span>什么是 AI 原生软件开发生命周期（AI-native SDLC）？</span></a>
-              <a class="xxd-sidebar__item site-nav__sub toc-h3" href="#ai-原生-sdlc-六大阶段的范式转变"><span>AI 原生 SDLC 六大阶段的范式转变</span></a>
-              <a class="xxd-sidebar__item" href="#sd-c2"><span>实践打法</span></a>
-              <a class="xxd-sidebar__item" href="#sd-s1"><span>阶段一：规划（Plan）</span></a>
-              <a class="xxd-sidebar__item site-nav__sub toc-h3" href="#将想法沉淀为-intent-md"><span>将想法沉淀为 intent.md</span></a>
-              <a class="xxd-sidebar__item" href="#sd-s2"><span>阶段二：设计（Design）</span></a>
-              <a class="xxd-sidebar__item site-nav__sub toc-h3" href="#需求分析与方案设计"><span>需求分析与方案设计</span></a>
-              <a class="xxd-sidebar__item" href="#sd-s3"><span>阶段三：构建（Build）</span></a>
-              <a class="xxd-sidebar__item site-nav__sub toc-h3" href="#以-claude-code-规划模式作为默认起点"><span>以 Claude Code 规划模式作为默认起点</span></a>
-              <a class="xxd-sidebar__item site-nav__sub toc-h3" href="#在自动模式下运行-claude-code"><span>在自动模式下运行 Claude Code</span></a>
-              <a class="xxd-sidebar__item site-nav__sub toc-h3" href="#遗留系统与单一事实来源"><span>遗留系统与单一事实来源</span></a>
-              <a class="xxd-sidebar__item site-nav__sub toc-h3" href="#claude-md"><span>CLAUDE.md</span></a>
-              <a class="xxd-sidebar__item site-nav__sub toc-h3" href="#将组织经验沉淀为技能"><span>将组织经验沉淀为技能</span></a>
-              <a class="xxd-sidebar__item site-nav__sub toc-h3" href="#用钩子筑起构建期护栏"><span>用钩子筑起构建期护栏</span></a>
-              <a class="xxd-sidebar__item site-nav__sub toc-h3" href="#并行会话与子智能体"><span>并行会话与子智能体</span></a>
-              <a class="xxd-sidebar__item" href="#sd-s4"><span>阶段四：测试（Test）</span></a>
-              <a class="xxd-sidebar__item site-nav__sub toc-h3" href="#给-claude-配上反馈闭环"><span>给 Claude 配上反馈闭环</span></a>
-              <a class="xxd-sidebar__item site-nav__sub toc-h3" href="#在-ci-中运行持续评估"><span>在 CI 中运行持续评估</span></a>
-              <a class="xxd-sidebar__item" href="#sd-s5"><span>阶段五：部署（Deploy）</span></a>
-              <a class="xxd-sidebar__item site-nav__sub toc-h3" href="#让-ai-融入-pr-审查闭环"><span>让 AI 融入 PR 审查闭环</span></a>
-              <a class="xxd-sidebar__item site-nav__sub toc-h3" href="#用钩子充当审批关卡"><span>用钩子充当审批关卡</span></a>
-              <a class="xxd-sidebar__item site-nav__sub toc-h3" href="#强监管企业的托管配置方案"><span>强监管企业的托管配置方案</span></a>
-              <a class="xxd-sidebar__item site-nav__sub toc-h3" href="#ci-cd-集成与自动部署"><span>CI/CD 集成与自动部署</span></a>
-              <a class="xxd-sidebar__item" href="#sd-s6"><span>阶段六：维护（Maintain）</span></a>
-              <a class="xxd-sidebar__item site-nav__sub toc-h3" href="#持续维护与闭环运转"><span>持续维护与闭环运转</span></a>
-              <a class="xxd-sidebar__item site-nav__sub toc-h3" href="#闭环运转"><span>闭环运转</span></a>
-              <a class="xxd-sidebar__item site-nav__sub toc-h3" href="#定期代码库安全扫描"><span>定期代码库安全扫描</span></a>
-              <a class="xxd-sidebar__item site-nav__sub toc-h3" href="#用-claude-tag-让-claude-参与值班响应"><span>用 Claude Tag 让 Claude 参与值班响应</span></a>
-              <a class="xxd-sidebar__item" href="#sd-c9"><span>结语</span></a>
-              <a class="xxd-sidebar__item site-nav__sub toc-h3" href="#参考资源与致谢"><span>参考资源与致谢</span></a>
+              <a class="xxd-sidebar__item" href="#sd-c1" data-spy-link><span>写代码不再是瓶颈</span></a>
+              <a class="xxd-sidebar__item site-nav__sub toc-h3" href="#目录" data-spy-link><span>目录</span></a>
+              <a class="xxd-sidebar__item" href="#什么是-ai-原生软件开发生命周期" data-spy-link><span>什么是 AI 原生软件开发生命周期（AI-native SDLC）？</span></a>
+              <a class="xxd-sidebar__item site-nav__sub toc-h3" href="#ai-原生-sdlc-六大阶段的范式转变" data-spy-link><span>AI 原生 SDLC 六大阶段的范式转变</span></a>
+              <a class="xxd-sidebar__item" href="#sd-c2" data-spy-link><span>实践打法</span></a>
+              <a class="xxd-sidebar__item" href="#sd-s1" data-spy-link><span>阶段一：规划（Plan）</span></a>
+              <a class="xxd-sidebar__item site-nav__sub toc-h3" href="#将想法沉淀为-intent-md" data-spy-link><span>将想法沉淀为 intent.md</span></a>
+              <a class="xxd-sidebar__item" href="#sd-s2" data-spy-link><span>阶段二：设计（Design）</span></a>
+              <a class="xxd-sidebar__item site-nav__sub toc-h3" href="#需求分析与方案设计" data-spy-link><span>需求分析与方案设计</span></a>
+              <a class="xxd-sidebar__item" href="#sd-s3" data-spy-link><span>阶段三：构建（Build）</span></a>
+              <a class="xxd-sidebar__item site-nav__sub toc-h3" href="#以-claude-code-规划模式作为默认起点" data-spy-link><span>以 Claude Code 规划模式作为默认起点</span></a>
+              <a class="xxd-sidebar__item site-nav__sub toc-h3" href="#在自动模式下运行-claude-code" data-spy-link><span>在自动模式下运行 Claude Code</span></a>
+              <a class="xxd-sidebar__item site-nav__sub toc-h3" href="#遗留系统与单一事实来源" data-spy-link><span>遗留系统与单一事实来源</span></a>
+              <a class="xxd-sidebar__item site-nav__sub toc-h3" href="#claude-md" data-spy-link><span>CLAUDE.md</span></a>
+              <a class="xxd-sidebar__item site-nav__sub toc-h3" href="#将组织经验沉淀为技能" data-spy-link><span>将组织经验沉淀为技能</span></a>
+              <a class="xxd-sidebar__item site-nav__sub toc-h3" href="#用钩子筑起构建期护栏" data-spy-link><span>用钩子筑起构建期护栏</span></a>
+              <a class="xxd-sidebar__item site-nav__sub toc-h3" href="#并行会话与子智能体" data-spy-link><span>并行会话与子智能体</span></a>
+              <a class="xxd-sidebar__item" href="#sd-s4" data-spy-link><span>阶段四：测试（Test）</span></a>
+              <a class="xxd-sidebar__item site-nav__sub toc-h3" href="#给-claude-配上反馈闭环" data-spy-link><span>给 Claude 配上反馈闭环</span></a>
+              <a class="xxd-sidebar__item site-nav__sub toc-h3" href="#在-ci-中运行持续评估" data-spy-link><span>在 CI 中运行持续评估</span></a>
+              <a class="xxd-sidebar__item" href="#sd-s5" data-spy-link><span>阶段五：部署（Deploy）</span></a>
+              <a class="xxd-sidebar__item site-nav__sub toc-h3" href="#让-ai-融入-pr-审查闭环" data-spy-link><span>让 AI 融入 PR 审查闭环</span></a>
+              <a class="xxd-sidebar__item site-nav__sub toc-h3" href="#用钩子充当审批关卡" data-spy-link><span>用钩子充当审批关卡</span></a>
+              <a class="xxd-sidebar__item site-nav__sub toc-h3" href="#强监管企业的托管配置方案" data-spy-link><span>强监管企业的托管配置方案</span></a>
+              <a class="xxd-sidebar__item site-nav__sub toc-h3" href="#ci-cd-集成与自动部署" data-spy-link><span>CI/CD 集成与自动部署</span></a>
+              <a class="xxd-sidebar__item" href="#sd-s6" data-spy-link><span>阶段六：维护（Maintain）</span></a>
+              <a class="xxd-sidebar__item site-nav__sub toc-h3" href="#持续维护与闭环运转" data-spy-link><span>持续维护与闭环运转</span></a>
+              <a class="xxd-sidebar__item site-nav__sub toc-h3" href="#闭环运转" data-spy-link><span>闭环运转</span></a>
+              <a class="xxd-sidebar__item site-nav__sub toc-h3" href="#定期代码库安全扫描" data-spy-link><span>定期代码库安全扫描</span></a>
+              <a class="xxd-sidebar__item site-nav__sub toc-h3" href="#用-claude-tag-让-claude-参与值班响应" data-spy-link><span>用 Claude Tag 让 Claude 参与值班响应</span></a>
+              <a class="xxd-sidebar__item" href="#sd-c9" data-spy-link><span>结语</span></a>
+              <a class="xxd-sidebar__item site-nav__sub toc-h3" href="#参考资源与致谢" data-spy-link><span>参考资源与致谢</span></a>
           </div>
         </section>
       </div>
     </nav>
-    <main id="main" class="site-main">
-      <article class="tu-doc">
+    <main id="main" class="site-main main">
+      <article class="tu-doc doc">
         <nav class="tu-crumb" aria-label="面包屑">
           <a href="/">Skills123</a><i data-xxd-icon="ChevronRight" data-size="13"></i><span>专题知识库</span><i data-xxd-icon="ChevronRight" data-size="13"></i><span>AI 原生 SDLC</span>
         </nav>
@@ -134,12 +378,12 @@
             你的浏览器不支持 HTML5 视频播放。
           </video>
         </figure>
-        <div class="xxd-prose">
+        <div class="xxd-prose prose"><div class="prose-preamble">
 <blockquote>
 <p>更习惯阅读 PDF？</p>
 <p><strong>本实战手册亦提供 PDF 版本下载</strong>——完整涵盖六大阶段、核心实践打法与实战案例，方便离线阅读或分享给团队。</p>
 <p><a href="https://assets.claude.com/5f640b0ae71b855ddd9989d43952da707f62866f.pdf">下载 PDF ↓</a></p>
-</blockquote>
+</blockquote></div><section class="prose-band" data-band-id="coding-not-bottleneck" data-start-id="sd-c1" data-tier="L" data-band-lead="h2" aria-labelledby="sd-c1"><div class="band-prose">
 <h2 id="sd-c1">写代码不再是瓶颈</h2>
 <p>如今，许多企业用 AI 写代码的速度已经快到一年前难以想象的地步，但围绕代码运转的研发流程却没能跟上脚步。</p>
 <p>不少研发团队沿用的仍是老一套审批关卡、评审流程、交接机制与合规政策。结果，<a href="https://claude.com/product/claude-code">Claude Code</a> 这类智能体编程（agentic coding）工具带来的效率红利，反而被旧流程死死拖住了。</p>
@@ -155,7 +399,7 @@
 <p><img src="https://assets.claude.com/90fb4ed05417570c9d4ff95d33bef9502c765da4.png" alt="构建环节不再是制约因素，真正拖慢节奏的是其上下游停留在人工速度的步骤。构建时间骤缩至数小时，而人工环节的耗时却纹丝不动。"></p>
 <p><em>构建环节不再是制约因素，真正拖慢节奏的是其上下游停留在人工速度的步骤。构建时间骤缩至数小时，而人工环节的耗时却纹丝不动。</em></p>
 <p>拿安全瓶颈来说。安全团队的编制原本是按人类工程师的产出规模配置的；当智能体让代码产出成倍增长时，要么安全审查队列越积越长，要么代码审查走过场就匆忙上线。受监管企业对这两种结果都无法接受，因此<a href="https://claude.com/resources/articles/enterprise-guide-to-securing-coding-agents">安全与合规检查必须跑出与智能体同步的速度</a>。</p>
-<p>要想真正兑现智能体化 AI 的效率红利并守住安全底线，传统 SDLC 流程本身也必须经历一场与编码实现阶段同等深度的重塑。</p>
+<p>要想真正兑现智能体化 AI 的效率红利并守住安全底线，传统 SDLC 流程本身也必须经历一场与编码实现阶段同等深度的重塑。</p></div><aside class="band-aside" aria-label="编码骤缩至数小时后浮现的三大现实"><figure class="mg-card mg-card--L" data-tier="L"><div class="mg-card-inner"><div class="mg-head"><div class="mg-kicker">BOTTLENECK SHIFT</div><div class="mg-title">编码骤缩至数小时后浮现的三大现实</div></div><div class="mg-body mg-body--matrix-cards"><div class="mg-grid mg-grid-auto"><div class="mg-mcard"><div class="mg-mcard-top"><span class="mg-tag">瓶颈转移</span></div><div class="mg-mcard-title">上下游人工环节拖慢整体节奏</div><div class="mg-mcard-detail">规划、评审/测试与部署仍停留在人工速度，耗时纹丝不动</div></div><div class="mg-mcard"><div class="mg-mcard-top"><span class="mg-tag">管控脱节</span></div><div class="mg-mcard-title">逐行人工审查跟不上智能体 diff</div><div class="mg-mcard-detail">大部分代码变更由智能体生成时，传统人工审查模式难以为继</div></div><div class="mg-mcard"><div class="mg-mcard-top"><span class="mg-tag">治理成本</span></div><div class="mg-mcard-title">例外流程仍卡在周/月度评审会</div><div class="mg-mcard-detail">审批与委员会节奏跟不上研发速度，导致治理成本水涨船高</div></div><div class="mg-mcard mg-mcard--accent"><div class="mg-mcard-top"><span class="mg-tag">安全两难</span></div><div class="mg-mcard-title">安全与合规检查必须同步提速</div><div class="mg-mcard-detail">按人类产出配置的安全团队面临队列积压或走过场风险，受监管企业两者皆不可接受</div></div></div><div class="mg-bridge"><span>围绕智能体化的 AI 重构六阶段流程，同时牢牢守住“人类在环”底线</span></div></div><figcaption class="mg-caption">智能体编程压缩了构建耗时，上下游人工环节成为新瓶颈，整套 SDLC 需同步重塑</figcaption></div></figure></aside></section><section class="prose-band" data-band-id="toc-and-companion" data-start-id="目录" data-tier="M" data-band-lead="h3" aria-labelledby="目录"><div class="band-prose">
 <h3 id="目录">目录</h3>
 <ol>
 <li><a href="#sd-c1">写代码不再是瓶颈</a></li>
@@ -174,7 +418,7 @@
 <p>本实战手册另有一份配套读物。<a href="https://claude.com/resources/articles/enterprise-guide-to-securing-coding-agents">《企业级编程智能体安全指南》</a>聚焦支撑这套体系的底层安全管控：该对 AI 供应商提出哪些要求、智能体特有的风险有哪些，以及如何通过多层防线加以约束。而本手册则聚焦如何围绕智能体重新设计软件开发全流程——从规划到维护，逐阶段拆解。</p>
 <p>读本手册，明确智能体在研发周期中的落位；读安全指南，划清智能体就位后的权限红线。</p>
 <p><a href="https://claude.com/resources/articles/enterprise-guide-to-securing-coding-agents">阅读《企业级编程智能体安全指南》</a></p>
-</blockquote>
+</blockquote></div><aside class="band-aside" aria-label="九章目录总览 × 双手册分工配合"><figure class="mg-card mg-card--M" data-tier="M"><div class="mg-card-inner"><div class="mg-head"><div class="mg-kicker">COMPANION GUIDES</div><div class="mg-title">九章目录总览 × 双手册分工配合</div></div><div class="mg-body mg-body--compare-split"><div class="mg-grid mg-grid-2"><div class="mg-col mg-col--brand"><div class="mg-col-head">本实战手册</div><ul class="mg-col-list"><li class="mg-col-pt">覆盖规划、设计、构建、测试、部署与维护</li><li class="mg-col-pt">围绕智能体重新设计软件开发全流程</li><li class="mg-col-pt">明确智能体在研发周期中的落位</li></ul></div><div class="mg-col mg-col--muted"><div class="mg-col-head">《企业级编程智能体安全指南》</div><ul class="mg-col-list"><li class="mg-col-pt">聚焦支撑体系的底层安全管控</li><li class="mg-col-pt">列出对 AI 供应商的要求与智能体特有风险</li><li class="mg-col-pt">说明如何通过多层防线约束权限红线</li></ul></div></div><div class="mg-bridge"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4.8 7.2l1.6 1.6 3-3.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>读本手册定流程落位，读安全指南划权限红线</span></div></div><figcaption class="mg-caption">本手册拆解六阶段流程落位，配套安全指南划清智能体就位后的权限红线</figcaption></div></figure></aside></section><section class="prose-band" data-band-id="ai-native-sdlc-shift" data-start-id="什么是-ai-原生软件开发生命周期" data-tier="L" data-band-lead="h2" aria-labelledby="什么是-ai-原生软件开发生命周期"><div class="band-prose">
 <h2 id="什么是-ai-原生软件开发生命周期">什么是 AI 原生软件开发生命周期（AI-native SDLC）？</h2>
 <p>AI 原生 SDLC 是一套经过重构的研发流程，它把传统的管控目标与全新的执行手段融为一体。流程不再是一条单向直线，而是一个首尾相接的闭环，AI 深度嵌入其中的每一个节点。它倡导自动化的阶段交接与后续实践打法的自动触发，一举打破传统 SDLC 中各阶段间纯手工、磕磕绊绊的交接模式。</p>
 <p>业界也常把这种演进称为“智能体化 SDLC”（agentic SDLC）、“AI SDLC”，或简称“智能体软件开发”（agentic software development）——叫法各异，指向的却是同一件事。</p>
@@ -224,7 +468,7 @@
 <p>凡是需要审慎判断的决策，责任依然牢牢落在人身上。在智能体驱动的 SDLC 世界里，人的精力不再陷在琐碎执行中，而是随着真正需要把关的产物向前推移。</p>
 <blockquote>
 <p><strong>核心要点：</strong> 每个阶段都会提交一份可供下一阶段直接读取的产物。意图文档、规格说明、实施计划、变更差异与审查结论环环相扣，共同构成完整的审计轨迹。</p>
-</blockquote>
+</blockquote></div><aside class="band-aside" aria-label="传统 SDLC 与 AI 原生 SDLC 两极对比"><figure class="mg-card mg-card--L" data-tier="L"><div class="mg-card-inner"><div class="mg-head"><div class="mg-kicker">PARADIGM SHIFT</div><div class="mg-title">传统 SDLC 与 AI 原生 SDLC 两极对比</div></div><div class="mg-body mg-body--compare-split"><div class="mg-grid mg-grid-2"><div class="mg-col mg-col--muted"><div class="mg-col-head">传统 SDLC（单向手工交接）</div><ul class="mg-col-list"><li class="mg-col-pt">规划：委员会多轮研讨会与手工撰写</li><li class="mg-col-pt">设计：分析师写规格、设计师再拆解</li><li class="mg-col-pt">构建：测试与代码手写，文档后期补写</li><li class="mg-col-pt">测试：在阶段边界设关卡式 QA</li><li class="mg-col-pt">部署：人工逐行审查，治理靠评审周期</li><li class="mg-col-pt">维护：靠人工紧盯线上环境排查故障</li></ul></div><div class="mg-col mg-col--brand"><div class="mg-col-head">AI 原生 SDLC（闭环产物接力）</div><ul class="mg-col-list"><li class="mg-col-pt">规划：Claude 从一手来源沉淀 intent.md</li><li class="mg-col-pt">设计：单次协作会话完成，受技能指引并入 Git</li><li class="mg-col-pt">构建：AI 生成代码测试，维护 CLAUDE.md 与技能</li><li class="mg-col-pt">测试：持续评估贯穿整个实现过程</li><li class="mg-col-pt">部署：多层智能体审查，人工聚焦关键代码，钩子把关</li><li class="mg-col-pt">维护：智能体监控越界异常，诊断并生成新 intent.md</li></ul></div></div><div class="mg-bridge"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4.8 7.2l1.6 1.6 3-3.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>已提交产物（intent.md → spec.md → plan.md → 变更差异与 PR → 线上事件记录）留痕，审慎决策责任仍归人类</span></div></div><figcaption class="mg-caption">每阶段以提交产物收尾、供下一阶段直接读取，串联成完整审计轨迹</figcaption></div></figure></aside></section><section class="prose-band" data-band-id="playbooks-overview" data-start-id="sd-c2" data-tier="M" data-band-lead="h2" aria-labelledby="sd-c2"><div class="band-prose">
 <h2 id="sd-c2">实践打法</h2>
 <p>各项实践打法是本手册的核心所在，按六个非线性的阶段（规划、设计、构建、测试、部署、维护）归类编排，共同覆盖完整的软件开发生命周期。</p>
 <p>每项打法都围绕以下五个维度展开：</p>
@@ -239,7 +483,18 @@
 <p>一个阶段以提交产物画上句号，而这次提交本身就会触发下一阶段启动：经批准的 <code>intent.md</code> 触发需求与设计环节，获批的 <code>spec.md</code> 触发规划模式（Plan Mode），合并后的 PR 触发自动化流水线，线上指标一旦突破控制带（<strong>指标允许波动的正常区间</strong>），就会自动写就下一份 <code>intent.md</code>——整个闭环由此生生不息。</p>
 <p>起步阶段，你可以先手动触发每一步；但最终的理想形态，是每份获批产物都能自动推开下一道关卡的大门。人类只需把精力聚焦在关键关卡上，重点复核智能体标记出的疑点，而不必在每个阶段都从零起步。</p>
 <p><img src="https://assets.claude.com/4c40f7b7577eb3ddfc1cce14a11ac6667be05c8c.png" alt="各项实践打法按所属阶段列出，箭头则指明了落地采用的先后顺序——两者并不等同。你可以从图中任意一个陶土色卡片标注的打法入手（配图中以陶土色底块标出的无前置依赖打法）：没有任何箭头指向它，说明它无需前置准备。至于其他打法，所有指向它的箭头都代表需要先一步落地的依赖打法。"></p>
-<p><em>各项实践打法按所属阶段列出，箭头则指明了落地采用的先后顺序——两者并不等同。你可以从图中任意一个陶土色卡片标注的打法入手（<strong>配图中以陶土色底块标出的无前置依赖打法</strong>）：没有任何箭头指向它，说明它无需前置准备。至于其他打法，所有指向它的箭头都代表需要先一步落地的依赖打法。</em></p>
+<p><em>各项实践打法按所属阶段列出，箭头则指明了落地采用的先后顺序——两者并不等同。你可以从图中任意一个陶土色卡片标注的打法入手（<strong>配图中以陶土色底块标出的无前置依赖打法</strong>）：没有任何箭头指向它，说明它无需前置准备。至于其他打法，所有指向它的箭头都代表需要先一步落地的依赖打法。</em></p></div><aside class="band-aside" aria-label="六阶段模块化打法与产物触发闭环"><figure class="mg-card mg-card--M" data-tier="M"><div class="mg-card-inner"><div class="mg-head"><div class="mg-kicker">MODULAR PLAYBOOKS</div><div class="mg-title">六阶段模块化打法与产物触发闭环</div></div><div class="mg-body mg-body--loop-diagram"><svg class="mg-svg mg-loop-svg" viewBox="0 0 280 108" role="img" aria-label="获批产物触发下阶段">
+        <rect x="64" y="34" width="152" height="40" rx="20" fill="var(--brand-soft)" stroke="var(--brand-line)" stroke-width="1.2"/>
+        <path d="M 86 24 C 122 8, 158 8, 194 24" fill="none" stroke="var(--brand)" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M 190 21 L 196 25 L 189 27" fill="none" stroke="var(--brand)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 194 84 C 158 100, 122 100, 86 84" fill="none" stroke="var(--brand)" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M 90 87 L 84 83 L 91 81" fill="none" stroke="var(--brand)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="48" cy="54" r="14" fill="var(--paper)" stroke="var(--line-strong)" stroke-width="1.2"/>
+        <text x="48" y="58" text-anchor="middle" font-size="10" font-weight="700" fill="var(--brand)">IN</text>
+        <circle cx="232" cy="54" r="14" fill="var(--paper)" stroke="var(--line-strong)" stroke-width="1.2"/>
+        <text x="232" y="58" text-anchor="middle" font-size="10" font-weight="700" fill="var(--brand)">OUT</text>
+        <text x="140" y="58" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">获批产物触发下阶段</text>
+      </svg><div class="mg-loop-stages"><div class="mg-loop-row"><span class="mg-loop-num">01</span><div><div class="mg-loop-label">intent.md → 需求与设计</div><div class="mg-loop-detail">经批准的 intent.md 触发需求与设计环节</div></div></div><div class="mg-loop-row"><span class="mg-loop-num">02</span><div><div class="mg-loop-label">spec.md → 规划模式</div><div class="mg-loop-detail">获批的 spec.md 触发规划模式（Plan Mode），合并 PR 触发自动化流水线</div></div></div><div class="mg-loop-row"><span class="mg-loop-num">03</span><div><div class="mg-loop-label">控制带越界 → 新 intent.md</div><div class="mg-loop-detail">线上指标突破正常区间后自动写就下一份 intent.md，人类聚焦关键关卡疑点</div></div></div></div><div class="mg-bridge"><span>起步可手动触发，最终演化为获批产物自动推开下一道关卡</span></div></div><figcaption class="mg-caption">可按需从无前置依赖的陶土色卡片打法起步，每项打法拆解五维度</figcaption></div></figure></aside></section><section class="prose-band" data-band-id="plan-intent-md" data-start-id="sd-s1" data-tier="L" data-band-lead="h2" aria-labelledby="sd-s1"><div class="band-prose">
 <h2 id="sd-s1">阶段一：规划（Plan）</h2>
 <p><em>好点子不必再苦等专人整理成文。需求意图一经诞生，便以发起人自己的语言沉淀下来，成为受版本控制、可供下一阶段直接接力执行的产物。</em></p>
 <h3 id="将想法沉淀为-intent-md">将想法沉淀为 intent.md</h3>
@@ -251,14 +506,14 @@
 <p><strong>传统模式：</strong> 一个想法必须历经需求池录入、用户故事拆解、故事点估算以及多轮需求梳理会，才终于有人能着手推进。每一次交接都伴随着归属权转移，等需求传到研发团队手里时，往往已与需求发起人的初衷相去甚远。</p>
 <p><strong>AI 原生模式：</strong> 需求发起人直接与 Claude 头脑风暴，将讨论成果以自己的语言写成原型规格说明 <code>intent.md</code>。这份产物清晰载明了要做什么、为什么做、受哪些约束。重复性的流程规范则通过技能固化下来。</p>
 </blockquote>
-<h4>起步准备</h4>
+<h4 id="起步准备">起步准备</h4>
 <ul>
 <li><strong>前置条件：</strong> 无。</li>
 <li><strong>基础设施：</strong> 为非研发人员开通 Claude 使用权限（claude.ai 或 <a href="https://claude.com/product/cowork">Cowork</a>）；一套各方达成共识的 <code>intent.md</code> 模板；一个由产品负责人持续关注、共享且受版本控制的意图存放库。对于单一产品而言，最简单的做法就是在产品代码仓库里建一个 <code>intent/</code> 目录，这样整条产物链就能紧挨着由它衍生出的代码存放。只有当需求意图横跨多个代码仓库时，才值得额外维护一个独立的意图仓库；而在单一代码仓库（monorepo，<strong>多个项目共用同一个代码仓库</strong>）中，它同样只是一个目录而已。至于这个意图存放库如何与团队现有的 Jira 或需求管理工具衔接，阶段三：构建中的边栏会有专门探讨。</li>
 </ul>
 <p>这套基础设施只需平台团队或研发团队一次性搭建即可。由一名技术人员建立好意图存放库并配置写入权限——毕竟后续的贡献者将来自公司各个业务部门。</p>
 <p>仓库就绪后，不懂 Git 的业务同事也完全不必亲自操作 Git。只需配置好连接版本控制系统（例如 GitHub）的连接器，Claude 就能直接在 claude.ai 或 Cowork 中代为提交 Markdown 文件。</p>
-<h4>执行步骤</h4>
+<h4 id="执行步骤">执行步骤</h4>
 <ol>
 <li>需求发起人用自己的话向 Claude 描述问题：如今哪件事做不到、谁受到了影响、理想状态是什么样、哪些内容不在本次范围内——完全不需要使用刻板的专业术语。</li>
 <li>持续头脑风暴，直到想法足够具体。Claude 会像资深分析师那样追问关键细节：边界范围、目标用户、约束条件以及成功的衡量标准。</li>
@@ -285,13 +540,13 @@
 ## 待定问题
 第三方公估人员是否也需要相应的查询权限？
 </code></pre>
-<h4>治理考量</h4>
+<h4 id="治理考量">治理考量</h4>
 <p>已提交的 <code>intent.md</code> 本身就是合规凭证，清晰记录着作者、时间戳和完整的修订轨迹，全部沉淀在意图存放库的 Git 历史中。审批权归属产品负责人：同意将意图送入阶段二：设计还是予以驳回，都会通过代码合并或关闭评审记录在案。</p>
-<h4>效果衡量</h4>
+<h4 id="效果衡量">效果衡量</h4>
 <ul>
 <li><strong>先行指标：</strong> 从首次发起对话到提交 <code>intent.md</code> 所耗费的时间（直接从记录着作者与时间戳的意图存放库 Git 历史中读取）。预期这一周期将从过去动辄数周的需求调研与梳理，大幅压缩至数小时。</li>
 <li><strong>滞后指标：</strong> 意图存活率，即获得产品负责人批准进入阶段二：设计而非关闭废弃的 <code>intent.md</code> 占比（依据产物的合并记录或关闭评审统计）；同时追踪同一项变更在首次提交 <code>spec.md</code> 之后，<code>intent.md</code> 又经历了多少次修订。</li>
-</ul>
+</ul></div><aside class="band-aside" aria-label="将想法沉淀为受版本控制的 intent.md"><figure class="mg-card mg-card--L" data-tier="L"><div class="mg-card-inner"><div class="mg-head"><div class="mg-kicker">STAGE 01 · PLAN</div><div class="mg-title">将想法沉淀为受版本控制的 intent.md</div></div><div class="mg-body mg-body--step-flow"><div class="mg-flow"><div class="mg-step-row"><div class="mg-step-rail" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="6.5" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.6"/><circle cx="9" cy="9" r="2.5" fill="var(--brand)"/></svg><span class="mg-step-line"></span></div><div class="mg-step-content"><div class="mg-step-top"><span class="mg-step-code">01</span><span class="mg-step-title">发起人用自己的话与 Claude 头脑风暴</span><span class="mg-tool">Claude</span></div><div class="mg-step-detail">说清痛点、影响人群、理想状态与范围外事项，由 Claude 追问补齐边界与约束</div></div></div><div class="mg-step-row"><div class="mg-step-rail" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="6.5" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.6"/><circle cx="9" cy="9" r="2.5" fill="var(--brand)"/></svg><span class="mg-step-line"></span></div><div class="mg-step-content"><div class="mg-step-top"><span class="mg-step-code">02</span><span class="mg-step-title">按组织模板整理为原型规格 intent.md</span></div><div class="mg-step-detail">涵盖背景问题、预期成果、受影响用户与系统、约束条件及待定问题，模板可封装为技能</div></div></div><div class="mg-step-row"><div class="mg-step-rail" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="6.5" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.6"/><circle cx="9" cy="9" r="2.5" fill="var(--brand)"/></svg><span class="mg-step-line"></span></div><div class="mg-step-content"><div class="mg-step-top"><span class="mg-step-code">03</span><span class="mg-step-title">发起人核对后提交至共享意图存放库</span></div><div class="mg-step-detail">业务同事无需操作 Git，经连接器由 Claude 在 claude.ai 或 Cowork 代为提交</div></div></div><div class="mg-step-row"><div class="mg-step-rail" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="6.5" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.6"/><circle cx="9" cy="9" r="2.5" fill="var(--brand)"/></svg></div><div class="mg-step-content"><div class="mg-step-top"><span class="mg-step-code">04</span><span class="mg-step-title">产品负责人接手评审拍板进入阶段二</span></div><div class="mg-step-detail">事件触发或智能体自动起草的 intent.md 须在正式提交前由产品负责人审阅修订，最终经合并或关闭评审流转</div></div></div></div><div class="mg-bridge"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h9M8 3.5L11.5 7 8 10.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>先行看首次对话到提交耗时（周级缩至小时级）；滞后看意图存活率与 spec.md 后修订次数</span></div></div><figcaption class="mg-caption">无前置条件；产品负责人把关合并或关闭，Git 历史天然留存合规审计轨迹</figcaption></div></figure></aside></section><section class="prose-band" data-band-id="design-spec-md" data-start-id="sd-s2" data-tier="L" data-band-lead="h2" aria-labelledby="sd-s2"><div class="band-prose">
 <h2 id="sd-s2">阶段二：设计（Design）</h2>
 <p><em>需求分析与方案设计合二为一，在一次会话中完成。组织政策在撰写规格说明之初便同步落地，而非等到几周后的评审会上才后知后觉。</em></p>
 <h3 id="需求分析与方案设计">需求分析与方案设计</h3>
@@ -302,12 +557,12 @@
 <p><strong>传统模式：</strong> 需求分析与方案设计分属两个独立阶段，由不同团队接力推进。先由分析师将想法整理为正式需求，再由设计师把需求重新拆解为设计方案。这样拆分原本是为了明确责任，却难免运转迟缓、信息层层损耗。</p>
 <p><strong>AI 原生模式：</strong> 两个阶段在一次提示词驱动的会话中同步完成。Claude 读取 <code>intent.md</code>，受组织技能的约束直接生成需求与设计规格说明，并主动标出需要关注的疑点。</p>
 </blockquote>
-<h4>起步准备</h4>
+<h4 id="起步准备-2">起步准备</h4>
 <ul>
 <li><strong>前置条件：</strong> 备好 <code>intent.md</code> 文件，且已将品牌、安全、合规及 UX 规范编写为技能。</li>
 <li><strong>基础设施：</strong> 具备 Claude 使用权限的产品负责人即可，无需任何工程编码背景。</li>
 </ul>
-<h4>执行步骤</h4>
+<h4 id="执行步骤-2">执行步骤</h4>
 <ol>
 <li>产品负责人开启一个已加载组织技能的会话，并附上 <code>intent.md</code>。</li>
 <li>在提示词中指明目标 <code>intent.md</code>、列出约束条件，并明确要求标出潜在风险点。初期可以先手动执行，跑顺之后沉淀为组织级斜杠命令（slash command，<strong>输入 <code>/</code> 即可触发的预设指令</strong>）。再进一步，直接以意图存放库批准合并 <code>intent.md</code> 作为触发器：一旦合并，便自动拉起一个非交互式任务，加载组织技能跑完整个分析设计流程，并将生成的 <code>spec.md</code> 以 PR 形式提交；底层自动化管道的搭建方式详见阶段五：部署中的持续集成与持续交付（CI/CD，<strong>自动完成代码测试与发布的流水线</strong>）打法。至此，产品负责人介入的第一步就是直接评审成稿。</li>
@@ -316,16 +571,16 @@
 <li>将 <code>spec.md</code> 与 <code>intent.md</code> 一并提交入库。这一对文件完整定格了当初要什么，以及最终定了什么。</li>
 <li>由产品负责人决定是否放行这份规格说明与意图进入构建阶段；若属于组织界定的高风险变更，则需先征询技术负责人的意见。这项放行决策始终由人类同事拍板，而规格说明一旦获批，便会触发阶段三：构建中的规划模式打法。</li>
 </ol>
-<h4>示例参考（提示词）</h4>
+<h4 id="示例参考">示例参考（提示词）</h4>
 <pre><code class="language-markdown">请阅读随附的 intent.md，并起草一份将其集成到我们现有代码库中的需求与设计规格说明。请运用你可用的各项技能，确保方案严格符合我们的品牌规范、安全政策与 UX 标准。请将完整方案撰写为可直接移交研发团队的 spec.md，并清晰列出所有值得关注的风险点——尤其是当不同政策彼此冲突、无法同时满足时，务必重点说明。
 </code></pre>
-<h4>治理考量</h4>
+<h4 id="治理考量-2">治理考量</h4>
 <p>组织最新的生效政策在起草规格说明的当下就能读取并落实，不再等到数周后的评审会才后知后觉。组织的各项技能直接充当规格说明的硬性约束；规格说明本身、生成它的提示词，以及当时生效的技能版本号，全部原样留存在版本控制系统中。最终由产品负责人签字批准，并将标记出的疑点定向流转给指定的政策负责人处理。</p>
-<h4>效果衡量</h4>
+<h4 id="效果衡量-2">效果衡量</h4>
 <ul>
 <li><strong>先行指标：</strong> 同一项变更中，从 <code>intent.md</code> 提交到 <code>spec.md</code> 提交之间的耗时（直接取两个 Git 提交的时间戳之差），并与过去“需求 + 设计”的传统周期做对比。</li>
 <li><strong>滞后指标：</strong> 构建启动后的需求返工频次。统计同一项变更在首次提交 <code>plan.md</code> 之后，<code>spec.md</code> 又新增了多少次提交——直接翻看 Git 日志即可一目了然。</li>
-</ul>
+</ul></div><aside class="band-aside" aria-label="需求分析与方案设计压缩进单次协作会话"><figure class="mg-card mg-card--L" data-tier="L"><div class="mg-card-inner"><div class="mg-head"><div class="mg-kicker">STAGE 02 · DESIGN</div><div class="mg-title">需求分析与方案设计压缩进单次协作会话</div></div><div class="mg-body mg-body--step-flow"><div class="mg-flow"><div class="mg-step-row"><div class="mg-step-rail" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="6.5" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.6"/><circle cx="9" cy="9" r="2.5" fill="var(--brand)"/></svg><span class="mg-step-line"></span></div><div class="mg-step-content"><div class="mg-step-top"><span class="mg-step-code">01</span><span class="mg-step-title">加载组织技能并附上获批 intent.md</span><span class="mg-tool">Claude</span></div><div class="mg-step-detail">初期手动提示，跑顺后沉淀为斜杠命令或由合并 intent.md 自动触发生成 spec.md 的 PR</div></div></div><div class="mg-step-row"><div class="mg-step-rail" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="6.5" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.6"/><circle cx="9" cy="9" r="2.5" fill="var(--brand)"/></svg><span class="mg-step-line"></span></div><div class="mg-step-content"><div class="mg-step-top"><span class="mg-step-code">02</span><span class="mg-step-title">同步起草规格说明并主动标出风险点</span></div><div class="mg-step-detail">生效政策在起草当下落地；前端还可在 Claude Design（测试版）生成交互原型后导出</div></div></div><div class="mg-step-row"><div class="mg-step-rail" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="6.5" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.6"/><circle cx="9" cy="9" r="2.5" fill="var(--brand)"/></svg><span class="mg-step-line"></span></div><div class="mg-step-content"><div class="mg-step-top"><span class="mg-step-code">03</span><span class="mg-step-title">产品负责人逐项敲定政策冲突与疑点</span></div><div class="mg-step-detail">对照原构想核验待定问题，在移交研发前与对应政策负责人敲定解法</div></div></div><div class="mg-step-row"><div class="mg-step-rail" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="6.5" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.6"/><circle cx="9" cy="9" r="2.5" fill="var(--brand)"/></svg></div><div class="mg-step-content"><div class="mg-step-top"><span class="mg-step-code">04</span><span class="mg-step-title">spec.md 与 intent.md 一并入库放行</span></div><div class="mg-step-detail">规格、提示词与技能版本留痕 Git；高风险变更先征询技术负责人，获批触发规划模式</div></div></div></div><div class="mg-bridge"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h9M8 3.5L11.5 7 8 10.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>先行看 intent.md 到 spec.md 耗时；滞后看首次提交 plan.md 后的 spec.md 返工次数</span></div></div><figcaption class="mg-caption">前置需 intent.md 与品牌/安全/合规/UX 技能；产品负责人无需工程编码背景即可推进</figcaption></div></figure></aside></section><section class="prose-band" data-band-id="build-plan-mode" data-start-id="sd-s3" data-tier="L" data-band-lead="h2" aria-labelledby="sd-s3"><div class="band-prose">
 <h2 id="sd-s3">阶段三：构建（Build）</h2>
 <p><em>计划未获批准，绝不动手写一行代码。组织经验沉淀为智能体随时可读的文件，护栏化作自动执行的代码，而不再指望人的自觉习惯。</em></p>
 <h3 id="以-claude-code-规划模式作为默认起点">以 Claude Code 规划模式作为默认起点</h3>
@@ -334,12 +589,12 @@
 <p><strong>传统模式：</strong> 工程师读完设计文档便直接埋头写代码。具体怎么改、动哪些文件、补哪些测试，往往全装在工程师脑子里，顶多在工单评论里记上几笔，旁人无从提前把关。等审查者第一次看到改动时，代码早已写完，此时再想返工，代价高、节奏慢。</p>
 <p><strong>AI 原生模式：</strong> 动手之前，先由 Claude 在规划模式下产出一份书面实施计划——在此模式下它只能读取代码库，不会改动任何文件。工程师在动笔写代码前就能修正计划，批准后的版本提交为 <code>plan.md</code>，供后续各个阶段对照核验。</p>
 </blockquote>
-<h4>起步准备</h4>
+<h4 id="起步准备-3">起步准备</h4>
 <ul>
 <li><strong>前置条件：</strong> 若已有前置意图产物（<code>intent.md</code> 或 <code>spec.md</code>）则一并提供；若仓库内已配置 <code>CLAUDE.md</code> 文件，效果更佳。</li>
 <li><strong>基础设施：</strong> 具备目标代码仓库访问权限的 Claude Code。</li>
 </ul>
-<h4>执行步骤</h4>
+<h4 id="执行步骤-3">执行步骤</h4>
 <ol>
 <li>工程师在规划模式下开启与 Claude 的会话。</li>
 <li>将 <code>intent.md</code> 与 <code>spec.md</code> 交给 Claude，要求它拟定一份实施计划，写明需要改动的文件、工作先后顺序，以及用于验证结果的测试方案。</li>
@@ -349,7 +604,7 @@
 <li>确认接受计划，放手让 Claude 执行实现。只要计划足够扎实，代码实现往往一次就能跑通。</li>
 <li>如果实际实现偏离了原计划，务必在同一次提交中同步更新 <code>plan.md</code>。建议配置一个钩子（<strong>在特定操作节点自动触发的检查脚本</strong>）来强制保障两者同步。</li>
 </ol>
-<h4>示例参考（plan.md）</h4>
+<h4 id="示例参考-2">示例参考（plan.md）</h4>
 <pre><code class="language-markdown"># 实施计划：理赔进度自助查询（源自 intent.md 2026-06-02）
 
 ## 涉及改动的文件
@@ -367,18 +622,18 @@ claims-core API 的限流阈值为每秒 50 次请求（50 rps）；前端面板
 ## 验证依据
 test_status.py 覆盖全部四种理赔状态；页面截图与获批原型保持一致。
 </code></pre>
-<h4>治理考量</h4>
+<h4 id="治理考量-3">治理考量</h4>
 <p>设计评审提前到了生成任何一行代码之前——此时调整方向，不过是改改文档的事。规划模式从机制上锁死了这一规矩：在工程师正式拍板接受计划前，Claude 无权修改任何文件。计划本身、历次修订记录以及批准人信息都会完整留痕。常规变更由工程师自行批准即可，而组织界定的高风险变更，则需提交技术负责人或架构师审批。</p>
-<h4>效果衡量</h4>
+<h4 id="效果衡量-3">效果衡量</h4>
 <ul>
 <li><strong>先行指标：</strong> 首轮实现便顺利合并的变更占比，以及从计划获批到 PR 合并的总耗时（相关数据可直接从 PR 元数据中获取）。</li>
 <li><strong>滞后指标：</strong> 每项变更平均经历的返工轮次（同样取自 PR 元数据），以及最终合并的变更差异与已提交 <code>plan.md</code> 保持一致的比率。</li>
-</ul>
+</ul></div><aside class="band-aside" aria-label="规划模式为默认起点：计划未批绝不动手"><figure class="mg-card mg-card--L" data-tier="L"><div class="mg-card-inner"><div class="mg-head"><div class="mg-kicker">STAGE 03 · PLAN MODE</div><div class="mg-title">规划模式为默认起点：计划未批绝不动手</div></div><div class="mg-body mg-body--step-flow"><div class="mg-flow"><div class="mg-step-row"><div class="mg-step-rail" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="6.5" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.6"/><circle cx="9" cy="9" r="2.5" fill="var(--brand)"/></svg><span class="mg-step-line"></span></div><div class="mg-step-content"><div class="mg-step-top"><span class="mg-step-code">01</span><span class="mg-step-title">只读模式下基于 spec.md 拟定实施计划</span><span class="mg-tool">Code</span></div><div class="mg-step-detail">写明涉及改动的文件、工作先后顺序及测试验证方案，有 CLAUDE.md 时效果更佳</div></div></div><div class="mg-step-row"><div class="mg-step-rail" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="6.5" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.6"/><circle cx="9" cy="9" r="2.5" fill="var(--brand)"/></svg><span class="mg-step-line"></span></div><div class="mg-step-content"><div class="mg-step-top"><span class="mg-step-code">02</span><span class="mg-step-title">围绕破坏范围、最高风险与备选方案拷问</span></div><div class="mg-step-detail">反复打磨直至未参与对话的工程师单看计划也能照单实现</div></div></div><div class="mg-step-row"><div class="mg-step-rail" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="6.5" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.6"/><circle cx="9" cy="9" r="2.5" fill="var(--brand)"/></svg><span class="mg-step-line"></span></div><div class="mg-step-content"><div class="mg-step-top"><span class="mg-step-code">03</span><span class="mg-step-title">常规由工程师批准、高风险经技术负责人或架构师审批后提交 plan.md</span></div><div class="mg-step-detail">plan.md 纳入审计轨迹，供部署阶段 PR 审查拿最终变更差异逐项比对</div></div></div><div class="mg-step-row"><div class="mg-step-rail" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="6.5" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.6"/><circle cx="9" cy="9" r="2.5" fill="var(--brand)"/></svg></div><div class="mg-step-content"><div class="mg-step-top"><span class="mg-step-code">04</span><span class="mg-step-title">放手执行并在偏离时同提交更新 plan.md</span></div><div class="mg-step-detail">可配钩子强制保障代码与计划同步，避免实现与文档脱节</div></div></div></div><div class="mg-bridge"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h9M8 3.5L11.5 7 8 10.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>先行看首轮合并占比与计划到合并耗时；滞后看平均返工轮次及变更差异与 plan.md 一致率</span></div></div><figcaption class="mg-caption">规划模式下 Claude 只读不改，将设计评审前移到写第一行代码之前</figcaption></div></figure></aside></section><section class="prose-band" data-band-id="build-auto-mode" data-start-id="在自动模式下运行-claude-code" data-tier="M" data-band-lead="h3" aria-labelledby="在自动模式下运行-claude-code"><div class="band-prose">
 <h3 id="在自动模式下运行-claude-code">在自动模式下运行 Claude Code</h3>
 <p>Claude Code 也可以在自动模式（Auto Mode）下运行：工程师与 Claude 打磨好计划并拍板批准后，Claude 便会连续应用每一项改动，不再每编辑一次就弹窗请示。随着后续打法中的各类护栏日趋成熟——调优过的 <code>CLAUDE.md</code>、将政策编码其中的技能、自动拦截危险操作的钩子，以及可供 Claude 自行运行的测试套件——自动接受（Auto-accept）会顺理成章地成为常规开发任务的默认选择，尤其适用于那些 <code>spec.md</code> 边界清晰、影响范围（Blast Radius）有限且已有测试覆盖的代码区域。</p>
 <p>由此，人的工作重心发生了根本转移：不再寸步不离地盯着智能体逐条修改代码、逐个审批动作，而是放手让它在更长周期内自主作业，最后集中审阅产出的完整产物。结合 Git 工作树（worktree，<strong>同一仓库下可并行开发的独立工作目录</strong>）使用时，自动接受模式还能让个人和团队轻松实现多线并行开发——这正是实现 SDLC 自主运转、跑通阶段六：维护所述闭环的关键基石。</p>
 <hr>
-<p><strong>边栏</strong></p>
+<p><strong>边栏</strong></p></div><aside class="band-aside" aria-label="自动模式：四类护栏成熟后转入长周期自主作业"><figure class="mg-card mg-card--M" data-tier="M"><div class="mg-card-inner"><div class="mg-head"><div class="mg-kicker">AUTO MODE</div><div class="mg-title">自动模式：四类护栏成熟后转入长周期自主作业</div></div><div class="mg-body mg-body--compare-split"><div class="mg-grid mg-grid-2"><div class="mg-col mg-col--muted"><div class="mg-col-head">四类成熟护栏与适用区域</div><ul class="mg-col-list"><li class="mg-col-pt">调优过的 CLAUDE.md 与编码政策的技能</li><li class="mg-col-pt">自动拦截危险操作的钩子</li><li class="mg-col-pt">可供 Claude 自行运行的测试套件</li><li class="mg-col-pt">尤适 spec.md 边界清晰、影响范围有限且有测试区域</li></ul></div><div class="mg-col mg-col--brand"><div class="mg-col-head">自动接受（Auto-accept）效果</div><ul class="mg-col-list"><li class="mg-col-pt">计划批准后连续应用改动，不再逐次弹窗请示</li><li class="mg-col-pt">常规开发任务顺理成章转为默认自动接受</li><li class="mg-col-pt">人不再逐条紧盯，转为集中审阅完整产物</li><li class="mg-col-pt">结合 Git worktree 实现多线并行开发</li></ul></div></div><div class="mg-bridge"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4.8 7.2l1.6 1.6 3-3.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>护栏成熟后放手长周期自主作业，为跑通阶段六：维护闭环奠定基石</span></div></div></div></figure></aside></section><section class="prose-band" data-band-id="build-legacy-sot" data-start-id="遗留系统与单一事实来源" data-tier="M" data-band-lead="h3" aria-labelledby="遗留系统与单一事实来源"><div class="band-prose">
 <h3 id="遗留系统与单一事实来源">遗留系统与单一事实来源</h3>
 <p><strong>适用于整个流程中产出的每一份产物。</strong></p>
 <p>现有的 SDLC 流程多半已经在追踪各类产物，只是载体不是 Markdown 文件罢了：任务单躺在 Jira 里，需求文档存在自带合规追溯功能的专用工具里，设计稿放在 Figma 里，变更审批则走变更委员会流程。这些系统很难一脚踢开——审计人员和监管机构早已认可它们，其他团队的日常协作也离不开它们。因此，AI 原生 SDLC 必须顺着现有体系去嵌入，而不是推倒重来。</p>
@@ -387,15 +642,15 @@ test_status.py 覆盖全部四种理赔状态；页面截图与获批原型保�
 <p><strong>以遗留系统作为单一事实来源。</strong> Jira、ServiceNow 或需求管理工具保存权威记录，Markdown 产物仅作工作副本。Claude 在会话启动时读取原系统记录，并在产出 spec 或 plan 的同一次会话里，通过 <a href="https://code.claude.com/docs/en/mcp">MCP</a>（模型上下文协议，<strong>一种让 AI 智能体安全连接外部工具与数据源的开放标准协议</strong>）连接器，将结果写回原系统。</p>
 <p><strong>以双向关联作为最低底线。</strong> 每份产物都标注原系统的记录 ID，每条遗留记录也附上对应 Markdown 文件的提交哈希值（commit SHA，<strong>Git 中唯一标识每次代码提交的校验码</strong>）。在转型起步阶段，即使暂时接受两个事实来源并存，建立双向关联也是很务实的起点。</p>
 <p>只要两者之间建立了关联，或者明确指定了其中一方作为单一事实来源，遗留系统与 Markdown 优先的新体系完全可以和平共存。</p>
-<hr>
+<hr></div><aside class="band-aside" aria-label="遗留系统与 Markdown 并存的三种配置"><figure class="mg-card mg-card--M" data-tier="M"><div class="mg-card-inner"><div class="mg-head"><div class="mg-kicker">SOURCE OF TRUTH</div><div class="mg-title">遗留系统与 Markdown 并存的三种配置</div></div><div class="mg-body mg-body--matrix-cards"><div class="mg-grid mg-grid-auto"><div class="mg-mcard"><div class="mg-mcard-top"><span class="mg-tag">方案 01</span></div><div class="mg-mcard-title">以代码仓库作为单一事实来源</div><div class="mg-mcard-detail">Markdown 产物为权威记录，遗留系统直接引用代码提交中的对应文件，时间戳权威统一</div></div><div class="mg-mcard"><div class="mg-mcard-top"><span class="mg-tag">方案 02</span></div><div class="mg-mcard-title">以遗留系统作为单一事实来源</div><div class="mg-mcard-detail">Jira、ServiceNow 或需求工具存权威记录，Markdown 作工作副本，会话内经 MCP 写回原系统</div></div><div class="mg-mcard mg-mcard--accent"><div class="mg-mcard-top"><span class="mg-tag">方案 03</span></div><div class="mg-mcard-title">以双向关联作为最低底线</div><div class="mg-mcard-detail">产物标原系统记录 ID，遗留记录附 Markdown 的 commit SHA，适合转型起步阶段</div></div></div><div class="mg-bridge"><span>不同类别产物可按需分选方案，只要建立关联或明确单一权威方即可和平共存</span></div></div><figcaption class="mg-caption">顺着 Jira、ServiceNow、Figma 等受审计认可的既有体系嵌入，而非推倒重来</figcaption></div></figure></aside></section><section class="prose-band" data-band-id="build-claude-md" data-start-id="claude-md" data-tier="L" data-band-lead="h3" aria-labelledby="claude-md"><div class="band-prose">
 <h3 id="claude-md">CLAUDE.md</h3>
 <p><a href="https://code.claude.com/docs/en/memory"><code>CLAUDE.md</code></a> 承载着一位新成员入职时最需要的全部背景信息：编码规范、常用命令、系统架构，以及团队最常踩的坑。过去散落在老员工脑海里、尘封在内部维基里的隐性知识，如今浓缩成一份智能体每次开启会话都会通读的文件——由全员共同维护，每踩一次坑就迭代一版。</p>
-<h4>起步准备</h4>
+<h4 id="起步准备-4">起步准备</h4>
 <ul>
 <li><strong>前置条件：</strong> 无。</li>
 <li><strong>基础设施：</strong> 一个代码仓库、已安装 Claude Code，以及一位熟悉该代码库的工程师。</li>
 </ul>
-<h4>执行步骤</h4>
+<h4 id="执行步骤-4">执行步骤</h4>
 <ol>
 <li>在代码仓库中运行 <code>/init</code>，Claude 会扫描项目并自动生成一份初始版 <code>CLAUDE.md</code>。</li>
 <li>对生成的文件做减法，只保留新人入职第一天真正用得上的信息：构建、测试与代码规范检查（lint）命令，真正关键的团队约定，以及 Claude 反复出错的事项。</li>
@@ -403,7 +658,7 @@ test_status.py 覆盖全部四种理赔状态；页面截图与获批原型保�
 <li>坚持一条管用的实践准则：只要 Claude 同一个错误犯了两次，就把对应的纠正规则写进 <code>CLAUDE.md</code>。</li>
 <li>将篇幅控制在一页以内。Claude 每次开启会话都会通读整份文件，任何过时的内容都在白白挤占宝贵的上下文空间。</li>
 </ol>
-<h4>示例参考（CLAUDE.md）</h4>
+<h4 id="示例参考-3">示例参考（CLAUDE.md）</h4>
 <pre><code class="language-markdown"># 支付服务
 
 ## 常用命令
@@ -425,21 +680,21 @@ test_status.py 覆盖全部四种理赔状态；页面截图与获批原型保�
 - 不要擅自升级依赖版本；依赖版本由平台团队统一维护。
 - 遗留的 v1/ 包已冻结；所有新改动一律放在 v2/ 中。
 </code></pre>
-<h4>治理考量</h4>
+<h4 id="治理考量-4">治理考量</h4>
 <p><code>CLAUDE.md</code> 受版本控制管理，约束智能体行为的每一条指令都可审查、可审计。团队规范通过这份文件落地生效，每一次改动都留存在 Git 历史中，并由代码负责人在 PR 审查时把关批准。</p>
-<h4>效果衡量</h4>
+<h4 id="效果衡量-4">效果衡量</h4>
 <ul>
 <li><strong>先行指标：</strong> Claude 重复犯下本应由 <code>CLAUDE.md</code> 拦住的错误的频率；<code>CLAUDE.md</code> 的每次增补与修订都应通过 Git 历史追踪记录。</li>
 <li><strong>滞后指标：</strong> 从 PR 历史记录来看，团队新成员从入职到合并首个 PR 所需的时间。</li>
-</ul>
+</ul></div><aside class="band-aside" aria-label="CLAUDE.md：全员共维的一页入职手册"><figure class="mg-card mg-card--L" data-tier="L"><div class="mg-card-inner"><div class="mg-head"><div class="mg-kicker">REPO MEMORY</div><div class="mg-title">CLAUDE.md：全员共维的一页入职手册</div></div><div class="mg-body mg-body--checklist-gate"><div class="mg-gate-head"><span class="mg-gate-name">CLAUDE.md 编写与维护要点</span><span class="mg-chip mg-chip--brand">限一页内</span></div><div class="mg-gate-list"><div class="mg-gate-row"><svg class="mg-check-svg" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="4" fill="var(--brand-soft)" stroke="var(--brand-line)"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="var(--brand)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="mg-gate-text"><span class="mg-gate-label">运行 /init 生成初版后做减法</span><span class="mg-gate-signal">只留新人第一天必用的构建、测试、lint 命令与关键约定</span></div></div><div class="mg-gate-row"><svg class="mg-check-svg" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="4" fill="var(--brand-soft)" stroke="var(--brand-line)"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="var(--brand)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="mg-gate-text"><span class="mg-gate-label">同一错误犯两次即写入规则</span><span class="mg-gate-signal">把 Claude 反复踩的坑沉淀为团队持久约定</span></div></div><div class="mg-gate-row"><svg class="mg-check-svg" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="4" fill="var(--brand-soft)" stroke="var(--brand-line)"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="var(--brand)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="mg-gate-text"><span class="mg-gate-label">严格控制篇幅在一页以内</span><span class="mg-gate-signal">每次开启会话都会通读全文，避免过时内容挤占上下文</span></div></div><div class="mg-gate-row"><svg class="mg-check-svg" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="4" fill="var(--brand-soft)" stroke="var(--brand-line)"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="var(--brand)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="mg-gate-text"><span class="mg-gate-label">像代码一样纳入 Git 评审与审计</span><span class="mg-gate-signal">追踪重复犯错频率（先行）与新人合并首个 PR 耗时（滞后）</span></div></div></div></div><figcaption class="mg-caption">无前置条件；存放于仓库根目录受 Git 审查，随 PR 由代码负责人把关</figcaption></div></figure></aside></section><section class="prose-band" data-band-id="build-skills" data-start-id="将组织经验沉淀为技能" data-tier="L" data-band-lead="h3" aria-labelledby="将组织经验沉淀为技能"><div class="band-prose">
 <h3 id="将组织经验沉淀为技能">将组织经验沉淀为技能</h3>
 <p>技能是组织把沉淀下来的制度与经验真正转化为日常执行力的方式。规则写得明明白白、纳入版本控制、在全组织广泛生效，政策一有变动即可集中更新。经验法则是：凡是需要一贯执行的组织级知识与规范，就写成技能；至于原本属于 <code>CLAUDE.md</code> 或单次提示词的局部内容，则不必做成技能。</p>
-<h4>起步准备</h4>
+<h4 id="起步准备-5">起步准备</h4>
 <ul>
 <li><strong>前置条件：</strong> 无硬性要求。提前准备好 <code>CLAUDE.md</code> 当然有帮助，它能让智能体掌握当前仓库的日常工作背景，但技能本身并不依赖它。</li>
 <li><strong>基础设施：</strong> 一项明确指定了责任人、且有成文单一事实来源的规范政策。</li>
 </ul>
-<h4>执行步骤</h4>
+<h4 id="执行步骤-5">执行步骤</h4>
 <ol>
 <li>挑出一项眼下落地参差不齐的团队规范——比如安全标准、API 设计规范或品牌准则。</li>
 <li>将它写成一个技能：创建一个目录，内含一份 <code>SKILL.md</code> 文件，用头部元数据（frontmatter，<strong>Markdown 文件开头用横线包裹的结构化配置区</strong>）声明何时触发，用正文写清具体执行步骤。由工程师对照政策责任人维护的权威文档，在 Claude 的协助下完成编写。</li>
@@ -448,7 +703,7 @@ test_status.py 覆盖全部四种理赔状态；页面截图与获批原型保�
 <li>政策发生调整时，同步修订技能文件，并由政策责任人签字批准。</li>
 <li>工程师在开启下一次会话时，便会自动用上最新版本。</li>
 </ol>
-<h4>示例参考（.claude/skills/secure-api-review/SKILL.md）</h4>
+<h4 id="示例参考-4">示例参考（.claude/skills/secure-api-review/SKILL.md）</h4>
 <pre><code class="language-markdown">---
 name: secure-api-review
 description: 应用 API 安全标准。凡是创建或修改对外暴露的接口、审查 API 代码，
@@ -467,13 +722,13 @@ description: 应用 API 安全标准。凡是创建或修改对外暴露的接�
 
 完成后运行 scripts/check-endpoints.sh，并将输出结果附在工作摘要中。
 </code></pre>
-<h4>治理考量</h4>
+<h4 id="治理考量-5">治理考量</h4>
 <p>技能是一种控制手段，但属于建议性的软约束。它能大大提高 Claude 在写代码时遵守规范的概率，却无法强迫每一次会话都百分百照办。对于绝对不能破例的硬性政策，技能背后必须配上确定性的保障措施——比如直接拦截违规操作的钩子，或是在 PR 阶段重新校验政策的审查环节。技能让违规变得罕见，而钩子让违规几乎不可能发生。技能的每一次调用都会记入会话轨迹，技能文件的修订也由政策责任人像审查代码一样严格把关。</p>
-<h4>效果衡量</h4>
+<h4 id="效果衡量-5">效果衡量</h4>
 <ul>
 <li><strong>先行指标：</strong> 从政策责任人批准政策变更，到对应技能更新合并进仓库之间的耗时（可直接从技能目录的 PR 记录中提取）。</li>
 <li><strong>滞后指标：</strong> PR 审查中援引该政策指出的违规问题数。一旦技能在编码阶段就自动落实了政策，这类问题应当迅速趋近于零；如果迟迟降不下来，要么是技能压根没触发，要么是技能文本已经和官方政策脱节。</li>
-</ul>
+</ul></div><aside class="band-aside" aria-label="把需一贯执行的组织规范编码为技能"><figure class="mg-card mg-card--L" data-tier="L"><div class="mg-card-inner"><div class="mg-head"><div class="mg-kicker">ORG SKILLS</div><div class="mg-title">把需一贯执行的组织规范编码为技能</div></div><div class="mg-body mg-body--step-flow"><div class="mg-flow"><div class="mg-step-row"><div class="mg-step-rail" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="6.5" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.6"/><circle cx="9" cy="9" r="2.5" fill="var(--brand)"/></svg><span class="mg-step-line"></span></div><div class="mg-step-content"><div class="mg-step-top"><span class="mg-step-code">01</span><span class="mg-step-title">选定有权威文档与责任人的规范</span></div><div class="mg-step-detail">挑出安全标准、API 设计规范或品牌准则等落地参差不齐的团队制度</div></div></div><div class="mg-step-row"><div class="mg-step-rail" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="6.5" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.6"/><circle cx="9" cy="9" r="2.5" fill="var(--brand)"/></svg><span class="mg-step-line"></span></div><div class="mg-step-content"><div class="mg-step-top"><span class="mg-step-code">02</span><span class="mg-step-title">写成含 frontmatter 与步骤的 SKILL.md</span><span class="mg-tool">Claude</span></div><div class="mg-step-detail">工程师对照权威文档借 Claude 编写，声明何时触发与具体执行步骤</div></div></div><div class="mg-step-row"><div class="mg-step-rail" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="6.5" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.6"/><circle cx="9" cy="9" r="2.5" fill="var(--brand)"/></svg><span class="mg-step-line"></span></div><div class="mg-step-content"><div class="mg-step-top"><span class="mg-step-code">03</span><span class="mg-step-title">放在 .claude/skills/ 随代码分发，或经插件全组织推送</span></div><div class="mg-step-detail">用不同措辞测试触发准确性，政策更新经责任人签批后下轮会话自动用上新版</div></div></div><div class="mg-step-row"><div class="mg-step-rail" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="6.5" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.6"/><circle cx="9" cy="9" r="2.5" fill="var(--brand)"/></svg></div><div class="mg-step-content"><div class="mg-step-top"><span class="mg-step-code">04</span><span class="mg-step-title">硬性红线必须配钩子或 PR 复核托底</span></div><div class="mg-step-detail">技能属建议性软约束让违规变罕见，钩子让违规几乎不可能发生</div></div></div></div><div class="mg-bridge"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h9M8 3.5L11.5 7 8 10.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>先行看政策获批到技能合入耗时；滞后看 PR 审查援引该政策的违规数趋近于零</span></div></div><figcaption class="mg-caption">经验法则：需一贯执行的组织级知识与规范写技能，原本属于 CLAUDE.md 或单次提示词的局部内容不必做成技能</figcaption></div></figure></aside></section><section class="prose-band" data-band-id="build-hooks-guardrails" data-start-id="用钩子筑起构建期护栏" data-tier="M" data-band-lead="h3" aria-labelledby="用钩子筑起构建期护栏"><div class="band-prose">
 <h3 id="用钩子筑起构建期护栏">用钩子筑起构建期护栏</h3>
 <p>技能是建议性的软约束，而<a href="https://code.claude.com/docs/en/hooks">钩子</a>则是它背后毫不含糊的确定性防线。编码实现期间，Claude 绝大部分动作都是编辑文件和执行命令行指令，构建阶段自然成为钩子触发最频繁的环节。</p>
 <p>构建期钩子可以做到：</p>
@@ -483,7 +738,7 @@ description: 应用 API 安全标准。凡是创建或修改对外暴露的接�
 <li>严防密钥和凭证混入变更差异。</li>
 </ul>
 <p>凡是绝不容许破例的技能政策，都应配上钩子托底。由于钩子会在每一次匹配的操作时触发，构建期钩子必须足够轻量快速，并且只针对发生变更的单个文件运行；像完整测试套件这类耗时较重的检查，应当留到提交代码或发起 PR 时再执行。</p>
-<p>至于需要人工拍板的审批钩子，则应当归入阶段五：部署中的发布关卡。如果在构建中途弹出人工审批，人就会重新卡在所有并行会话的关键路径上，拖慢整条流水线。</p>
+<p>至于需要人工拍板的审批钩子，则应当归入阶段五：部署中的发布关卡。如果在构建中途弹出人工审批，人就会重新卡在所有并行会话的关键路径上，拖慢整条流水线。</p></div><aside class="band-aside" aria-label="构建期钩子：轻量即时的确定性防线"><figure class="mg-card mg-card--M" data-tier="M"><div class="mg-card-inner"><div class="mg-head"><div class="mg-kicker">BUILD HOOKS</div><div class="mg-title">构建期钩子：轻量即时的确定性防线</div></div><div class="mg-body mg-body--checklist-gate"><div class="mg-gate-head"><span class="mg-gate-name">单文件快速执行的构建期护栏</span><span class="mg-chip mg-chip--brand">3 类防线</span></div><div class="mg-gate-list"><div class="mg-gate-row"><svg class="mg-check-svg" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="4" fill="var(--brand-soft)" stroke="var(--brand-line)"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="var(--brand)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="mg-gate-text"><span class="mg-gate-label">拦截受保护路径修改</span><span class="mg-gate-signal">保护自动生成类文件或已冻结旧代码包</span></div></div><div class="mg-gate-row"><svg class="mg-check-svg" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="4" fill="var(--brand-soft)" stroke="var(--brand-line)"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="var(--brand)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="mg-gate-text"><span class="mg-gate-label">每次编辑后自动格式化与检查</span><span class="mg-gate-signal">防止代码风格偏差越积越多</span></div></div><div class="mg-gate-row"><svg class="mg-check-svg" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="4" fill="var(--brand-soft)" stroke="var(--brand-line)"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="var(--brand)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="mg-gate-text"><span class="mg-gate-label">严防密钥与凭证混入变更差异</span><span class="mg-gate-signal">重型测试留提交/PR，人工审批钩子归部署阶段</span></div></div></div></div></div></figure></aside></section><section class="prose-band" data-band-id="build-parallel-subagents" data-start-id="并行会话与子智能体" data-tier="L" data-band-lead="h3" aria-labelledby="并行会话与子智能体"><div class="band-prose">
 <h3 id="并行会话与子智能体">并行会话与子智能体</h3>
 <p>一位工程师可以同时驾驭多条工作流。</p>
 <p>并行会话，指的是另起一个完整的 Claude Code 实例，在各自独立的 <a href="https://code.claude.com/docs/en/worktrees">Git 工作树</a>（worktree）里推进另一项任务。各个并行会话彼此互不知晓，唯一把它们串联起来的，就是居中调度的工程师本人。</p>
@@ -493,19 +748,19 @@ description: 应用 API 安全标准。凡是创建或修改对外暴露的接�
 <p><strong>传统模式：</strong> 一位工程师一次只推进一项任务，每周都有大片时间耗在等构建、等测试、等评审上。等待间隙虽然也能切去做别的任务，但频繁切换上下文实在太耗心神，大多数人宁愿干等也不愿折腾。</p>
 <p><strong>AI 原生模式：</strong> 一位工程师同时运行多个 Claude 会话，每个会话在各自的 worktree 中独立攻坚不同任务；重复性的辅助工作交给拥有独立上下文与权限边界的子智能体。工程师的角色由此转向统筹编排，并最终走向搭建和监控自动化闭环。</p>
 </blockquote>
-<h4>起步准备</h4>
+<h4 id="起步准备-6">起步准备</h4>
 <ul>
 <li><strong>前置条件：</strong> 备好 <code>CLAUDE.md</code>，因为所有并行会话都会读取它。如果能配合反馈闭环（阶段四：测试）效果更佳——当会话能自行验证工作成果时，工程师就无需时刻紧盯。</li>
 <li><strong>基础设施：</strong> 一个 Git 代码仓库（依靠 worktree 实现隔离），以及经过合理调校的权限配置，避免会话在执行组织认可的安全命令时反复停下来等人工审批。</li>
 </ul>
-<h4>执行步骤</h4>
+<h4 id="执行步骤-6">执行步骤</h4>
 <ol>
 <li>工程师对照规划模式打法（阶段三：构建）产出的计划，把工作拆解为互不碰触同一批文件的独立任务。涉及相同文件的任务，则留在同一个会话里按顺序执行。</li>
 <li>为每项并行任务分配专属的 worktree：例如在一个终端运行 <code>claude --worktree feature-auth</code>，在另一个终端运行 <code>claude --worktree fix-rate-limit</code>。每个 worktree 都是独立分支上的单独工作副本，彻底避免多个会话改乱彼此的文件。</li>
 <li>起步阶段同时开两到三个会话最为稳妥。真正的上限在于一个人能扎扎实实审查多少条工作流，只要审查质量还能跟得上，再酌情增加并发数。</li>
 <li>把高频重复的工作封装成子智能体，以 Markdown 文件形式存放在 <code>.claude/agents/</code> 目录下，写清名称、适用场景以及允许使用的工具。常见例子包括：在主智能体完工后清理冗余复杂度的代码精简助手、负责拉起应用校验实际表现的验证助手，以及在不撑爆主会话上下文的前提下摸排代码库并回报结论的调研助手。把这些定义文件提交到 Git，全团队就能共享复用。</li>
 </ol>
-<h4>示例参考（.claude/agents/verifier.md）</h4>
+<h4 id="示例参考-5">示例参考（.claude/agents/verifier.md）</h4>
 <pre><code class="language-yaml">---
 name: verifier
 description: 在会话汇报完工前启动应用，核验改动是否按预期生效
@@ -515,13 +770,13 @@ tools: Bash, Read
 如实汇报你执行了哪些步骤、观察到什么现象，以及任何与 plan.md 不符的行为。
 只做检查与汇报，不要自行修改任何代码。
 </code></pre>
-<h4>治理考量</h4>
+<h4 id="治理考量-6">治理考量</h4>
 <p>会话开得越多，代码产出就越快，控制机制就越要沉淀到代码仓库的配置里。仓库中的钩子与权限配置会对所有会话统一生效，每个会话的一举一动都会完整留痕，并明确归属到启动该会话的工程师名下。</p>
-<h4>效果衡量</h4>
+<h4 id="效果衡量-6">效果衡量</h4>
 <ul>
 <li><strong>先行指标：</strong> 在审查质量不滑坡的前提下，每位工程师同时驾驭的并发会话数——通过 OpenTelemetry（<strong>一套用于采集和导出软件运行日志、指标与调用链路的行业开放标准</strong>）导出的数据统计——以及全天工作时间里“主动指挥调度”相较于“被动等待”的占比。</li>
 <li><strong>滞后指标：</strong> 每位工程师每周合并的变更数量，并结合 PR 历史中的返工率一并评估。</li>
-</ul>
+</ul></div><aside class="band-aside" aria-label="并行会话扩并发 × 子智能体护上下文"><figure class="mg-card mg-card--L" data-tier="L"><div class="mg-card-inner"><div class="mg-head"><div class="mg-kicker">ORCHESTRATION</div><div class="mg-title">并行会话扩并发 × 子智能体护上下文</div></div><div class="mg-body mg-body--compare-split"><div class="mg-grid mg-grid-2"><div class="mg-col mg-col--brand"><div class="mg-col-head">并行会话（Git worktree）</div><ul class="mg-col-list"><li class="mg-col-pt">多开完整 Claude Code 实例，各自独立分支副本</li><li class="mg-col-pt">按计划拆解互不碰触同一批文件的独立任务</li><li class="mg-col-pt">终端用 claude --worktree 彻底隔离文件修改</li><li class="mg-col-pt">仓库钩子与权限配置对全部会话统一留痕生效</li></ul></div><div class="mg-col mg-col--muted"><div class="mg-col-head">子智能体（.claude/agents/）</div><ul class="mg-col-list"><li class="mg-col-pt">运行在单会话内部，拥有独立上下文与受限工具</li><li class="mg-col-pt">承接高频重复活儿，避免撑爆主会话上下文</li><li class="mg-col-pt">如代码精简助手、验证助手（只查不改）与调研助手</li><li class="mg-col-pt">Markdown 定义提交 Git，全团队共享复用</li></ul></div></div><div class="mg-bridge"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4.8 7.2l1.6 1.6 3-3.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>先行看 OpenTelemetry 并发数与主动调度占比；滞后看每周合并变更数与 PR 返工率</span></div></div><figcaption class="mg-caption">起步同时开 2–3 个会话为宜，真正上限取决于工程师能扎实审查的工作流数量</figcaption></div></figure></aside></section><section class="prose-band" data-band-id="test-feedback-loop" data-start-id="sd-s4" data-tier="L" data-band-lead="h2" aria-labelledby="sd-s4"><div class="band-prose">
 <h2 id="sd-s4">阶段四：测试（Test）</h2>
 <p><em>在人类介入之前，每一次会话先自查一遍成果；而用来引导智能体的各类配置，也要像它写出的业务代码一样接受回归测试。</em></p>
 <h3 id="给-claude-配上反馈闭环">给 Claude 配上反馈闭环</h3>
@@ -531,12 +786,12 @@ tools: Bash, Read
 <p><strong>传统模式：</strong> 代码到底行不行，信号总是来得太晚——CI 要等上几分钟，测试工程师要等上好几天，线上暴露问题甚至要等上几周。换成智能体高速产出代码后，信号滞后就意味着人类得亲手把关每一行产出，人反而成了瓶颈。</p>
 <p><strong>AI 原生模式：</strong> 还没轮到人类过目，会话就已经拿到了一套自查手段：跑测试、跑构建、截屏比对。Claude 不断迭代直到检查全部绿灯，交到工程师手里的代码已经过了一轮硬校验。这套闭环由运行会话的工程师亲手搭起，下面的步骤正是写给他们的。</p>
 </blockquote>
-<h4>起步准备</h4>
+<h4 id="起步准备-7">起步准备</h4>
 <ul>
 <li><strong>前置条件：</strong> 无。</li>
 <li><strong>基础设施：</strong> 一套在本地一条命令就能跑起来的测试套件和构建流程。如果涉及界面（UI）开发，必须让 Claude “看得见”实际渲染效果，比如通过 MCP 接入浏览器工具或截图工具。</li>
 </ul>
-<h4>执行步骤</h4>
+<h4 id="执行步骤-7">执行步骤</h4>
 <ol>
 <li>如果目前验证代码需要依次敲一串命令、还得懂一堆环境配置细节，就把它封装成一个单一入口（如 <code>make test</code> 或 <code>npm test</code>），只要失败就返回非零退出码。</li>
 <li>在 <code>CLAUDE.md</code> 的常用命令章节里，逐一列出这些命令，并附上正常通过时的输出样例。</li>
@@ -546,7 +801,7 @@ tools: Bash, Read
 <li>把验证结果变成“完工”的硬指标，将指令写进 <code>CLAUDE.md</code>：汇报任何任务完成之前，必须先跑完测试并贴出完整输出。</li>
 <li>最后，反馈闭环本身也需要保护：正在修代码的智能体，绝不能有权放宽对这段代码的检验标准。在修复任务期间用钩子直接禁止修改测试文件，即可堵住这个口子；或者在 PR 审查时专门盯紧变更差异，一旦发现动了测试文件就直接打回。</li>
 </ol>
-<h4>示例参考（CLAUDE.md 中的验证规则块）</h4>
+<h4 id="示例参考-6">示例参考（CLAUDE.md 中的验证规则块）</h4>
 <pre><code class="language-markdown">## 工作验证
 
 - 构建：make build（输出末尾必须出现 &quot;Build succeeded&quot;）
@@ -556,28 +811,39 @@ tools: Bash, Read
 汇报任何任务完成之前，必须依次运行上述三项并贴出输出结果。
 若测试失败，请修复业务代码，切勿修改测试。
 </code></pre>
-<h4>治理考量</h4>
+<h4 id="治理考量-7">治理考量</h4>
 <ul>
 <li><strong>强制落地的约束：</strong> 任务汇报完工前必须完成验证，以及修复缺陷期间禁止智能体修改测试文件；只要组织需要刚性保证，这两项都应以钩子落地。</li>
 <li><strong>可信的验证证据：</strong> Claude 实际执行并原样粘贴的 <code>make test</code> 输出、构建日志或截图比对结果——证据直接来自工具链本身，而非口头宣称。</li>
 <li><strong>记录留存位置：</strong> 一份留在会话记录里，经由 OpenTelemetry 导出并汇入组织的可观测性平台；另一份附在 PR 的自动化检查记录（check run）中，审查者与日后的审计人员都能一眼查证。</li>
 <li><strong>最终审批人：</strong> 负责审查 PR 的代码负责人。机械性的验证证据已经提前备齐，他们可以把精力完全集中在改动意图和业务风险上。</li>
 </ul>
-<h4>效果衡量</h4>
+<h4 id="效果衡量-7">效果衡量</h4>
 <ul>
 <li><strong>先行指标：</strong> 智能体编写的代码变更在 CI 中的首次通过率（现有 CI 系统即可直接统计）。</li>
 <li><strong>滞后指标：</strong> 单个 PR 的平均审查耗时（取自 PR 元数据）——过去要靠审查者肉眼捉虫的问题被测试提前拦下后，这项耗时会明显下降；同时对照故障追踪系统中的变更失败率一并观察。</li>
-</ul>
+</ul></div><aside class="band-aside" aria-label="给 Claude 配上自主验证反馈闭环"><figure class="mg-card mg-card--L" data-tier="L"><div class="mg-card-inner"><div class="mg-head"><div class="mg-kicker">STAGE 04 · VERIFY LOOP</div><div class="mg-title">给 Claude 配上自主验证反馈闭环</div></div><div class="mg-body mg-body--loop-diagram"><svg class="mg-svg mg-loop-svg" viewBox="0 0 280 108" role="img" aria-label="自查自纠直到全绿">
+        <rect x="64" y="34" width="152" height="40" rx="20" fill="var(--brand-soft)" stroke="var(--brand-line)" stroke-width="1.2"/>
+        <path d="M 86 24 C 122 8, 158 8, 194 24" fill="none" stroke="var(--brand)" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M 190 21 L 196 25 L 189 27" fill="none" stroke="var(--brand)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 194 84 C 158 100, 122 100, 86 84" fill="none" stroke="var(--brand)" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M 90 87 L 84 83 L 91 81" fill="none" stroke="var(--brand)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="48" cy="54" r="14" fill="var(--paper)" stroke="var(--line-strong)" stroke-width="1.2"/>
+        <text x="48" y="58" text-anchor="middle" font-size="10" font-weight="700" fill="var(--brand)">IN</text>
+        <circle cx="232" cy="54" r="14" fill="var(--paper)" stroke="var(--line-strong)" stroke-width="1.2"/>
+        <text x="232" y="58" text-anchor="middle" font-size="10" font-weight="700" fill="var(--brand)">OUT</text>
+        <text x="140" y="58" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">自查自纠直到全绿</text>
+      </svg><div class="mg-loop-stages"><div class="mg-loop-row"><span class="mg-loop-num">01</span><div><div class="mg-loop-label">封装单入口命令与量化目标</div><div class="mg-loop-detail">如 make test / npm test（失败返非零码），写进 CLAUDE.md 并附通过样例</div></div></div><div class="mg-loop-row"><span class="mg-loop-num">02</span><div><div class="mg-loop-label">缺陷先写失败测试 + UI 视觉比对</div><div class="mg-loop-detail">先提交复现失败测试再修复业务代码；UI 借 MCP 浏览器/截图对照设计稿循环微调</div></div></div><div class="mg-loop-row"><span class="mg-loop-num">03</span><div><div class="mg-loop-label">工具链原样证据 + 钩子防改测试</div><div class="mg-loop-detail">完工必贴真实测试输出并经 OpenTelemetry 与 PR 检查留证，钩子禁止修缺陷时改测试</div></div></div></div><div class="mg-bridge"><span>先行看 CI 首次通过率；滞后看单个 PR 平均审查耗时与变更失败率</span></div></div><figcaption class="mg-caption">无前置条件；验证子智能体用于完工后独立复核，反馈闭环贯穿整个任务过程</figcaption></div></figure></aside></section><section class="prose-band" data-band-id="test-continuous-evals" data-start-id="在-ci-中运行持续评估" data-tier="L" data-band-lead="h3" aria-labelledby="在-ci-中运行持续评估"><div class="band-prose">
 <h3 id="在-ci-中运行持续评估">在 CI 中运行持续评估</h3>
 <p>评估集（Eval，<strong>用自动化测试用例衡量 AI 智能体表现是否达标的测试套件</strong>）之于 AI 原生研发，就相当于传统研发里的阶段关卡式质量保障（QA）。落到实践中，它是一套每当智能体配置发生变动就会自动运行的测试集：无论是切换了新模型，还是改写了一段提示词，评估集都能第一时间告诉你，智能体的干活水准有没有掉线。</p>
 <p>评估集绝不是一劳永逸的静态清单，而是一套活的测试套件。随着模型能力不断进化，过去能拉开差距的考题会逐渐失去区分度，必须持续把线上监控中新暴露的问题补充进去。</p>
 <p>视具体业务场景而定，有些团队可能更倾向于按固定周期离线跑评估，而不是每次改动都触发。下面给出的步骤适用于持续评估（Continuous Evals）模式。</p>
-<h4>起步准备</h4>
+<h4 id="起步准备-8">起步准备</h4>
 <ul>
 <li><strong>前置条件：</strong> 已具备 <code>CLAUDE.md</code> 和反馈闭环（阶段四：测试）。</li>
 <li><strong>基础设施：</strong> 能够以非交互方式运行 Claude Code 的 CI 环境，以及配有评估运行预算的 API 密钥。</li>
 </ul>
-<h4>执行步骤</h4>
+<h4 id="执行步骤-8">执行步骤</h4>
 <ol>
 <li>由平台工程师从团队近期实际工作中收集 20 到 50 个真实任务，并附带对应的预期结果或已验收结果。</li>
 <li>将每项任务编写成一个评估用例，包含输入提示词以及判定“合格”的检验标准（测试通过、规范检查零报错、既有行为未遭破坏、符合组织政策等）。</li>
@@ -585,7 +851,7 @@ tools: Bash, Read
 <li>用评估结果卡住配置变更的合并关卡：任何拉低通过率的技能改动，都必须经过复审才能合入。</li>
 <li>线上每发生一起故障，都由该故障的责任团队将其写成一条新的评估用例，永久留存在评估集中充当回归测试。</li>
 </ol>
-<h4>示例参考（.github/workflows/agent-evals.yml）</h4>
+<h4 id="示例参考-7">示例参考（.github/workflows/agent-evals.yml）</h4>
 <pre><code class="language-yaml">name: Agent evals
 on:
   pull_request:
@@ -609,13 +875,13 @@ jobs:
             ./evals/check.sh &quot;$eval&quot; result.json
           done
 </code></pre>
-<h4>治理考量</h4>
+<h4 id="治理考量-8">治理考量</h4>
 <p>持续评估为质量保障装上了一道跟得上智能体产出节奏的关卡。通过率阈值直接作为合并检查强制执行，每次运行结果都会留存归档以便纵向对比，而任何配置变更依然由其责任团队审查批准。</p>
-<h4>效果衡量</h4>
+<h4 id="效果衡量-8">效果衡量</h4>
 <ul>
 <li><strong>先行指标：</strong> 评估集每次运行汇报的通过率变化趋势，以及一起生产故障从发生到沉淀为永久评估用例所需的时长。</li>
 <li><strong>滞后指标：</strong> 对比 CI 中提前拦下的回归问题数，与故障追踪系统中实际漏到生产环境的回归问题数。</li>
-</ul>
+</ul></div><aside class="band-aside" aria-label="CI 持续评估：让智能体配置接受回归测试"><figure class="mg-card mg-card--L" data-tier="L"><div class="mg-card-inner"><div class="mg-head"><div class="mg-kicker">CONTINUOUS EVALS</div><div class="mg-title">CI 持续评估：让智能体配置接受回归测试</div></div><div class="mg-body mg-body--step-flow"><div class="mg-flow"><div class="mg-step-row"><div class="mg-step-rail" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="6.5" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.6"/><circle cx="9" cy="9" r="2.5" fill="var(--brand)"/></svg><span class="mg-step-line"></span></div><div class="mg-step-content"><div class="mg-step-top"><span class="mg-step-code">01</span><span class="mg-step-title">收集 20–50 个团队近期真实任务</span></div><div class="mg-step-detail">由平台工程师整理输入提示词、预期结果与测试/规范/政策合格标准</div></div></div><div class="mg-step-row"><div class="mg-step-rail" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="6.5" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.6"/><circle cx="9" cy="9" r="2.5" fill="var(--brand)"/></svg><span class="mg-step-line"></span></div><div class="mg-step-content"><div class="mg-step-top"><span class="mg-step-code">02</span><span class="mg-step-title">接入 CI 定时运行并在改配置时自动触发</span><span class="mg-tool">Code</span></div><div class="mg-step-detail">以非交互 claude -p 运行，每次改 CLAUDE.md、技能或钩子均跑回归评估</div></div></div><div class="mg-step-row"><div class="mg-step-rail" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="6.5" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.6"/><circle cx="9" cy="9" r="2.5" fill="var(--brand)"/></svg><span class="mg-step-line"></span></div><div class="mg-step-content"><div class="mg-step-top"><span class="mg-step-code">03</span><span class="mg-step-title">以通过率阈值卡住配置变更合并关卡</span></div><div class="mg-step-detail">拉低通过率的技能或配置改动须经责任团队复审批准，历次结果归档纵向对比</div></div></div><div class="mg-step-row"><div class="mg-step-rail" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="6.5" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.6"/><circle cx="9" cy="9" r="2.5" fill="var(--brand)"/></svg></div><div class="mg-step-content"><div class="mg-step-top"><span class="mg-step-code">04</span><span class="mg-step-title">每起线上故障沉淀为永久评估用例</span></div><div class="mg-step-detail">由故障责任团队补充进评估集，持续对照 CI 拦下回归数与漏入生产回归数</div></div></div></div><div class="mg-bridge"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h9M8 3.5L11.5 7 8 10.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>先行看评估通过率趋势与故障转用例时长；滞后看 CI 拦截数对比线上漏网回归数</span></div></div><figcaption class="mg-caption">前置需 CLAUDE.md 与反馈闭环；评估集是活套件，随模型演进和线上问题持续扩充</figcaption></div></figure></aside></section><section class="prose-band" data-band-id="deploy-pr-review" data-start-id="sd-s5" data-tier="L" data-band-lead="h2" aria-labelledby="sd-s5"><div class="band-prose">
 <h2 id="sd-s5">阶段五：部署（Deploy）</h2>
 <p><em>代码审查双向运转，治理规则在智能体行动的当下实时生效。生产发布关卡之前的一切，交由智能体全权推进；关卡之后，一步不越。</em></p>
 <h3 id="让-ai-融入-pr-审查闭环">让 AI 融入 PR 审查闭环</h3>
@@ -624,12 +890,12 @@ jobs:
 <p><strong>传统模式：</strong> 审查人力是按人类的代码产出节奏规划的。每个 PR 都得排队等审查者通读全文，审查质量随着审查者的忙碌程度起伏不定；提交者一路催审，积压的 PR 却越堆越高。</p>
 <p><strong>AI 原生模式：</strong> 每一个 PR 都会经历完全一致的多轮审查检查，发现的问题按严重程度排序呈现。人类的注意力由此拔高一层，聚焦在真正需要判断力的地方：这次改动是否忠实于原定计划，潜在风险是否在可接受范围内。</p>
 </blockquote>
-<h4>起步准备</h4>
+<h4 id="起步准备-9">起步准备</h4>
 <ul>
 <li><strong>前置条件：</strong> 来自阶段三：构建且保持更新的 <code>CLAUDE.md</code>；若审查流程需校验成文政策，则需备好对应技能，以及已定义好的子智能体。</li>
 <li><strong>基础设施：</strong> 已接入 Claude 集成的代码仓库——既可以让管理员直接启用托管式的 <a href="https://code.claude.com/docs/en/code-review">Code Review</a> 服务，也可以在自建 CI 中运行 <a href="https://code.claude.com/docs/en/github-actions">claude-code-action</a>，并按需通过 AWS Bedrock、Google Vertex 或 Microsoft Foundry 路由模型调用（具体部署方案详见 CI/CD 打法）。同时，建议配置要求代码负责人批准后方能合并的分支保护（Branch Protection，<strong>代码托管平台上强制要求通过审查或检查才能合并代码的保护机制</strong>）策略。</li>
 </ul>
-<h4>执行步骤</h4>
+<h4 id="执行步骤-9">执行步骤</h4>
 <ol>
 <li>托管式 <a href="https://claude.com/resources/articles/code-review-is-now-generally-available">Code Review</a> 服务是起步最快的方式：管理员开启服务并勾选代码仓库即可生效。如果需要精细掌控流水线，或希望将 API 调用纳入企业自有的云服务采购协议，则选择在自建 CI 中运行 <code>claude-code-action</code>（具体接入方式详见 CI/CD 打法）。</li>
 <li>技术负责人在仓库根目录编写 <code>REVIEW.md</code> 审查策略，按组织关注的维度拆分成多轮检查：程序缺陷与逻辑错误、安全隐患与漏洞、与规格说明（来自需求规格打法的 <code>spec.md</code>）、实现计划（来自规划模式打法的 <code>plan.md</code>）以及设计原则的合规性。<code>REVIEW.md</code> 同时还要界定何为重要问题（Important）、何为细微建议（Nit，<strong>不影响功能或安全的琐碎改进意见，如措辞或格式偏好</strong>），以及哪些内容应当跳过。</li>
@@ -638,7 +904,7 @@ jobs:
 <li>审查中发现的问题要反向沉淀回 <code>CLAUDE.md</code>。只要同一类失误在审查中被第二次揪出来，就在当次审查中直接把纠正规则补进 <code>CLAUDE.md</code>；由于审查流程本身会读取 <code>CLAUDE.md</code>，从下一个 PR 起就能自动兜住同类问题。同时，一旦代码改动让 <code>CLAUDE.md</code> 里的信息过时，审查流程也会顺手提醒。</li>
 <li>技术负责人每月调优一次审查配置：给审查发现打分以持续提升审查精准度，并在 <code>REVIEW.md</code> 中给细微建议（Nit）的数量设上限；自动生成的代码路径以及 CI 已经强制校验过的项目，则直接排除在审查范围之外。</li>
 </ol>
-<h4>示例参考（REVIEW.md）</h4>
+<h4 id="示例参考-8">示例参考（REVIEW.md）</h4>
 <pre><code class="language-markdown"># 审查指令
 
 ## 审查轮次
@@ -656,30 +922,30 @@ jobs:
 ## 忽略范围
 src/gen/ 目录下的自动生成文件，以及 CI 流水线已强制检查的内容。
 </code></pre>
-<h4>治理考量</h4>
+<h4 id="治理考量-9">治理考量</h4>
 <p>职责分离（Separation of Duties，<strong>由不同角色分别负责编写与审批，杜绝“既当运动员又当裁判员”</strong>）在这里得到了严格保障——编写代码的智能体没有任何途径批准自己的改动。<code>REVIEW.md</code> 中定义的审查策略会统一作用于所有 PR，每一轮的审查发现、修复记录、评级与审批结论都会沉淀在 PR 历史中，PR 本身就是完整的审计记录。最终的合并批准仍由人类通过分支保护机制完成，只是决策时手里已经有了智能体梳理好的审查结论。</p>
 <p>若想了解这些控制手段如何在生产级规模下协同运作，可参阅<a href="https://claude.com/resources/articles/how-anthropic-secures-its-ai-native-software-development-lifecycle">Anthropic 如何保障 AI 原生 SDLC 的安全</a>。</p>
-<h4>效果衡量</h4>
+<h4 id="效果衡量-9">效果衡量</h4>
 <ul>
 <li><strong>先行指标：</strong> 首次审查等待时长（应当缩短至分钟级），以及无需人类亲手改动分支、由智能体直接闭环解决的审查意见占比——这两项数据都直接保存在 Git 中。</li>
 <li><strong>滞后指标：</strong> 合并前拦截的缺陷与漏洞数量，与漏网进入生产环境的缺陷数量对比，数据取自 PR 历史与故障追踪系统。</li>
-</ul>
+</ul></div><aside class="band-aside" aria-label="双向 AI PR 审查闭环与严格职责分离"><figure class="mg-card mg-card--L" data-tier="L"><div class="mg-card-inner"><div class="mg-head"><div class="mg-kicker">STAGE 05 · PR REVIEW</div><div class="mg-title">双向 AI PR 审查闭环与严格职责分离</div></div><div class="mg-body mg-body--matrix-cards"><div class="mg-grid mg-grid-auto"><div class="mg-mcard"><div class="mg-mcard-top"><span class="mg-tag">接入方式</span></div><div class="mg-mcard-title">托管 Code Review 或自建 claude-code-action</div><div class="mg-mcard-detail">托管服务起步最快；自建 CI 可精细控流并经 AWS Bedrock / Google Vertex / Microsoft Foundry 路由</div></div><div class="mg-mcard"><div class="mg-mcard-top"><span class="mg-tag">REVIEW.md</span></div><div class="mg-mcard-title">多轮检查分级并限 Nit 数量</div><div class="mg-mcard-detail">按缺陷、安全与合规（对照 spec.md / plan.md）分轮，区隔 Important 与 Nit，排除生成代码与 CI 已查项</div></div><div class="mg-mcard"><div class="mg-mcard-top"><span class="mg-tag">@claude 闭环</span></div><div class="mg-mcard-title">响应评论修复并将重复失误沉淀回 CLAUDE.md</div><div class="mg-mcard-detail">评论 @claude 自动改并推提交（托管用 @claude review 重审）；同类错第二次即补进 CLAUDE.md</div></div><div class="mg-mcard mg-mcard--accent"><div class="mg-mcard-top"><span class="mg-tag">治理底线</span></div><div class="mg-mcard-title">人类借分支保护最终拍板，每月调优精准度</div><div class="mg-mcard-detail">审查发现不自动合并；平台可按严重度计数卡门禁，追踪首次审查时长（分钟级）与拦截率</div></div></div></div><figcaption class="mg-caption">前置需 CLAUDE.md（可选技能与子智能体）；编写代码的智能体无权批准自己改动</figcaption></div></figure></aside></section><section class="prose-band" data-band-id="deploy-approval-hooks" data-start-id="用钩子充当审批关卡" data-tier="L" data-band-lead="h3" aria-labelledby="用钩子充当审批关卡"><div class="band-prose">
 <h3 id="用钩子充当审批关卡">用钩子充当审批关卡</h3>
 <p>在构建阶段，钩子扮演的是护栏角色，无需人工介入就能自动放行或拦截操作（见阶段三：构建）。但钩子同样可以“发起询问”——将当前操作暂停下来，直到指定负责人点头批准后才继续执行，而这正是发布关卡所需要的能力。</p>
 <p>我们将这一实践打法放在阶段五：部署，是因为生产发布关卡是最直观的应用场景。不过钩子并不局限于部署环节，只要是 Claude 采取行动的地方，它都能发挥作用。例如，在阶段三：构建期间，钩子可以拦下没有关联变更工单的数据库迁移脚本或基础设施修改；在阶段四：测试的缺陷修复任务中，钩子也能防止智能体擅自篡改测试文件。</p>
-<h4>起步准备</h4>
+<h4 id="起步准备-10">起步准备</h4>
 <ul>
 <li><strong>前置条件：</strong> 无。</li>
 <li><strong>基础设施：</strong> 一份成文清单，明确列出变更流程中必须保留的各项审批环节。</li>
 </ul>
-<h4>执行步骤</h4>
+<h4 id="执行步骤-10">执行步骤</h4>
 <ol>
 <li>工程管理层联合变更管理与合规团队，梳理出必须保留的人工审批关卡，例如变更管理签核、发布授权，以及对受保护文件路径的修改审批。</li>
 <li>平台工程师将每一道关卡转化为一个钩子——也就是在 Claude 执行动作之前先行触发的脚本，它可以返回放行、询问或拦截三种决定。</li>
 <li>团队级的钩子写入 Git 仓库的 <code>.claude/settings.json</code> 中；而不可妥协的红线级钩子则放入托管配置（Managed Settings，<strong>由企业平台或 IT 管理员统一集中下发、个人无法修改或关闭的强制规则</strong>），确保单个工程师无法自行关停。</li>
 <li>拦截动作必须把话说清楚：每当钩子叫停某项操作时，Claude 的输出中应当直接写明拦截原因以及对应的审批路径。</li>
 </ol>
-<h4>示例参考（.claude/settings.json）</h4>
+<h4 id="示例参考-9">示例参考（.claude/settings.json）</h4>
 <pre><code class="language-json">{
     &quot;hooks&quot;: {
       &quot;PreToolUse&quot;: [
@@ -694,7 +960,7 @@ src/gen/ 目录下的自动生成文件，以及 CI 流水线已强制检查的�
     }
 }
 </code></pre>
-<h4>审批关卡脚本本身（.claude/hooks/production-gate.sh）</h4>
+<h4 id="审批关卡脚本本身">审批关卡脚本本身（.claude/hooks/production-gate.sh）</h4>
 <pre><code class="language-bash">#!/bin/bash
 # 生产环境部署必须持有具名发布授权
 cmd=$(jq -r &#39;.tool_input.command&#39; &lt; /dev/stdin)
@@ -706,10 +972,10 @@ if [[ &quot;$cmd&quot; == *&quot;deploy&quot;* &amp;&amp; &quot;$cmd&quot; == *&
 fi
 exit 0
 </code></pre>
-<h4>治理考量</h4>
+<h4 id="治理考量-10">治理考量</h4>
 <p>钩子本身就是审批关卡。关卡条件对每个人、每一次操作一视同仁地强制生效，每一次放行或拦截都会带着时间戳写入日志。同时，关卡脚本也清晰界定了“什么才算有效批准”——无论是一张已获批的变更工单，还是发布经理的明确签核。</p>
 <hr>
-<p><strong>实战范例</strong></p>
+<p><strong>实战范例</strong></p></div><aside class="band-aside" aria-label="用钩子把人工审批关卡固化为强制代码"><figure class="mg-card mg-card--L" data-tier="L"><div class="mg-card-inner"><div class="mg-head"><div class="mg-kicker">APPROVAL GATES</div><div class="mg-title">用钩子把人工审批关卡固化为强制代码</div></div><div class="mg-body mg-body--step-flow"><div class="mg-flow"><div class="mg-step-row"><div class="mg-step-rail" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="6.5" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.6"/><circle cx="9" cy="9" r="2.5" fill="var(--brand)"/></svg><span class="mg-step-line"></span></div><div class="mg-step-content"><div class="mg-step-top"><span class="mg-step-code">01</span><span class="mg-step-title">联合变更管理与合规团队梳理必留审批</span></div><div class="mg-step-detail">明确变更签核、发布授权与受保护路径审批清单，并界定有效批准凭证</div></div></div><div class="mg-step-row"><div class="mg-step-rail" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="6.5" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.6"/><circle cx="9" cy="9" r="2.5" fill="var(--brand)"/></svg><span class="mg-step-line"></span></div><div class="mg-step-content"><div class="mg-step-top"><span class="mg-step-code">02</span><span class="mg-step-title">平台工程师写成动作前触发的钩子脚本</span></div><div class="mg-step-detail">执行前返回放行、询问或拦截（如退出码 2 拦截无 RELEASE_APPROVAL 的生产部署）</div></div></div><div class="mg-step-row"><div class="mg-step-rail" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="6.5" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.6"/><circle cx="9" cy="9" r="2.5" fill="var(--brand)"/></svg><span class="mg-step-line"></span></div><div class="mg-step-content"><div class="mg-step-top"><span class="mg-step-code">03</span><span class="mg-step-title">团队级进 .claude/settings.json，红线级进托管配置</span></div><div class="mg-step-detail">托管配置由平台集中下发，单个工程师无法修改或关停红线关卡</div></div></div><div class="mg-step-row"><div class="mg-step-rail" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="6.5" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.6"/><circle cx="9" cy="9" r="2.5" fill="var(--brand)"/></svg></div><div class="mg-step-content"><div class="mg-step-top"><span class="mg-step-code">04</span><span class="mg-step-title">拦截写明原因与审批路径并全量留痕</span></div><div class="mg-step-detail">每次放行或拦截均带时间戳写入日志，并清晰界定已获批变更工单或发布经理签核</div></div></div></div><div class="mg-bridge"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h9M8 3.5L11.5 7 8 10.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>对每个人、每次操作一视同仁强制生效，所有放行与拦截均带时间戳留痕</span></div></div><figcaption class="mg-caption">无前置条件；横跨构建、测试与部署，但生产发布关卡是最直观落点</figcaption></div></figure></aside></section><section class="prose-band" data-band-id="deploy-managed-settings" data-start-id="强监管企业的托管配置方案" data-tier="L" data-band-lead="h3" aria-labelledby="强监管企业的托管配置方案"><div class="band-prose">
 <h3 id="强监管企业的托管配置方案">强监管企业的托管配置方案</h3>
 <p><strong>由平台团队通过移动设备管理（MDM，企业远程统一管控员工设备与软件配置的系统）或管理后台统一下发；工程师既无法修改，也无法覆盖其中任何一项规则。</strong></p>
 <pre><code class="language-json">{
@@ -760,23 +1026,23 @@ exit 0
 <p><code>requiredMinimumVersion</code> 会在客户端版本低于核准底线时直接拒绝启动，从而确保各项管控措施始终运行在组织实际评估并验证过的软件版本之上。</p>
 <p>请把上述配置视作可按需裁剪的起点，而非照搬照抄的标准答案。每一条禁令都会以一定程度的能力受限为代价，最佳平衡点取决于具体代码仓库的数据密级。完整的配置项说明（包含仅限托管模式的键位）请参阅官方文档：<a href="https://code.claude.com/docs/en/settings">code.claude.com/docs/en/settings</a>。</p>
 <hr>
-<h4>效果衡量（针对钩子本身）</h4>
+<h4 id="效果衡量-10">效果衡量（针对钩子本身）</h4>
 <ul>
 <li><strong>先行指标：</strong> 每道审批关卡的平均等待时长。每一次钩子决策都会携带时间戳及放行/拦截结论写入 OpenTelemetry 导出流，每道关卡卡了多久一目了然。</li>
 <li><strong>滞后指标：</strong> 启用钩子前后，绕过或违反审批关卡并流入生产环境的事件数量，数据来自故障追踪系统。</li>
-</ul>
+</ul></div><aside class="band-aside" aria-label="强监管企业托管配置的四层锁死机制"><figure class="mg-card mg-card--L" data-tier="L"><div class="mg-card-inner"><div class="mg-head"><div class="mg-kicker">MANAGED SETTINGS</div><div class="mg-title">强监管企业托管配置的四层锁死机制</div></div><div class="mg-body mg-body--matrix-cards"><div class="mg-grid mg-grid-auto"><div class="mg-mcard"><div class="mg-mcard-top"><span class="mg-tag">权限收口</span></div><div class="mg-mcard-title">permissions.deny/allow + 禁绕过</div><div class="mg-mcard-detail">拒读 .env/secrets 与外连工具，放行安全内循环防审批疲劳；disableBypassPermissionsMode 与 allowManagedPermissionRulesOnly 锁死规则</div></div><div class="mg-mcard"><div class="mg-mcard-top"><span class="mg-tag">沙箱与凭据</span></div><div class="mg-mcard-title">sandbox 域名白名单 + credentials 剥离</div><div class="mg-mcard-detail">failIfUnavailable 与 allowUnsandboxedCommands 令沙箱成硬关卡；封锁 ~/.ssh、~/.aws/credentials 与 GITHUB_TOKEN</div></div><div class="mg-mcard"><div class="mg-mcard-top"><span class="mg-tag">插件与 MCP</span></div><div class="mg-mcard-title">仅托管钩子、托管 MCP 与审定市场</div><div class="mg-mcard-detail">allowManagedHooksOnly、allowManagedMcpServersOnly、disableSideloadFlags 与 strictKnownMarketplaces 杜绝私自加载</div></div><div class="mg-mcard mg-mcard--accent"><div class="mg-mcard-top"><span class="mg-tag">版本底线</span></div><div class="mg-mcard-title">requiredMinimumVersion 强制最低核准版</div><div class="mg-mcard-detail">客户端低于核准版本直接拒绝启动，确保管控措施运行在组织评估验证过的版本之上</div></div></div><div class="mg-bridge"><span>每一条禁令都伴随能力取舍，按具体仓库密级裁剪起步模板</span></div></div><figcaption class="mg-caption">经 MDM 或管理后台统一下发，工程师不可覆盖；按仓库数据密级裁剪平衡</figcaption></div></figure></aside></section><section class="prose-band" data-band-id="deploy-cicd" data-start-id="ci-cd-集成与自动部署" data-tier="L" data-band-lead="h3" aria-labelledby="ci-cd-集成与自动部署"><div class="band-prose">
 <h3 id="ci-cd-集成与自动部署">CI/CD 集成与自动部署</h3>
 <p>让 Claude Code 以非交互方式直接跑进 CI/CD 流水线里，通过沙箱隔离保障长时运行智能体的安全，借助 MCP 开放部署能力，并且在智能体真正需要回滚之前就把回滚路径反复演练成熟。</p>
 <blockquote>
 <p><strong>传统模式：</strong> 流水线只会运行确定性脚本，凡是需要动脑判断的环节都得停下来等人处理——比如排查偶发失败测试（Flaky Test，<strong>代码未变却时过时败的不稳定测试</strong>）、撰写版本更新日志，或是查明构建为何中断。至于发布与回滚，则是工程师在高压下照着运维操作手册（Runbook，<strong>记录系统发布、排障与回滚步骤的标准化操作指南</strong>）一步步手动敲命令。</p>
 <p><strong>AI 原生模式：</strong> 流水线中需要判断的环节交由 Claude 在非交互模式下接管，运行在沙箱之内，只持有最小范围的受限凭据。部署工具通过 MCP 向智能体开放，负责写代码和测试的那套工作流也能顺理成章地完成发布与回滚——全过程严守组织为不同环境划定的审批关卡。</p>
 </blockquote>
-<h4>起步准备</h4>
+<h4 id="起步准备-11">起步准备</h4>
 <ul>
 <li><strong>前置条件：</strong> 已落地“让 AI 融入 PR 审查闭环”与“用钩子充当审批关卡”两项打法——在用自动化给流程提速之前，护栏和关卡必须先立起来。</li>
 <li><strong>基础设施：</strong> 安装了 <code>claude-code-action</code> 的 CI 平台，或任何能调用 <code>claude -p</code> 的构建执行器；模型接入渠道（直连 API，或在流量必须留在企业云服务协议内的场景下选用 AWS Bedrock、Microsoft Foundry 或 Google Vertex）；面向各部署目标的 MCP 服务器；以及一套默认不挂载常驻生产凭据的智能体任务沙箱配置。</li>
 </ul>
-<h4>执行步骤</h4>
+<h4 id="执行步骤-11">执行步骤</h4>
 <ol>
 <li>平台工程师从只读类的研判任务起步。在流水线任务里调用 <code>claude -p</code>，让它分析失败的构建、总结偶发失败测试的规律，或是起草变更日志。</li>
 <li>在既有审批关卡的保护下，逐步引入写入类任务，例如修复代码规范检查报错、更新自动生成的文档，或响应 <code>@claude</code> 提及来处理审查意见。智能体写下的任何代码都只能以 PR 形式提交，接受分支保护的约束，绝无直接推送到主分支的路径。</li>
@@ -785,24 +1051,24 @@ exit 0
 <li>按环境分层授予自主权。在开发环境，智能体可以自由部署；在生产环境，智能体只负责准备发布包，必须由发布经理正式授权，并由钩子强制守住生产关卡；预发布环境（Staging）的权限则居中。</li>
 <li>把回滚打造成整条流水线里演练最充分的路径——一条智能体可以直接调用的单行命令，并在预发布环境中定期实战演练。阶段六：维护的“闭环运转”打法在检测到控制带突破时会自动触发这一回滚路径，必须提前验证可靠。</li>
 </ol>
-<h4>示例参考（流水线步骤）</h4>
+<h4 id="示例参考-10">示例参考（流水线步骤）</h4>
 <pre><code class="language-yaml">- name: Triage failed build
   if: failure()
   run: &gt;
     claude -p &quot;读取 out/build.log 中的构建日志，判断最可能的失败原因，说明这次失败属于偶发失败还是真实缺陷，并撰写三行摘要用于回复 PR 讨论串。&quot; &gt;&gt; triage.md
 </code></pre>
-<h4>治理考量</h4>
+<h4 id="治理考量-11">治理考量</h4>
 <p>这里的核心治理原则很明确：智能体可以在生产关卡之前一路推进，但绝不能自行越过这道关卡。以下三项机制共同守住这条底线：</p>
 <ul>
 <li>分支保护将智能体的所有代码产出强制收敛为 PR，彻底封死直推主分支的通道。</li>
 <li>生产部署钩子会拦住每一次发布，直到具名的发布经理正式授权。同时，每一次非交互式运行都以智能体自身的独立身份执行，流水线日志能够清晰区分哪些动作是智能体做的，哪些是触发流水线的工程师做的。</li>
 <li>分环境权限层级精确界定了智能体在抵达生产关卡之前到底能走多远。</li>
 </ul>
-<h4>效果衡量</h4>
+<h4 id="效果衡量-11">效果衡量</h4>
 <ul>
 <li><strong>先行指标：</strong> 无需呼叫人工介入、直接由智能体完成初判分流的流水线失败占比，数据取自 CI/CD 流水线日志。</li>
 <li><strong>滞后指标：</strong> DORA 指标（DevOps Research and Assessment，<strong>衡量软件交付速度与系统稳定性的四项行业基准指标</strong>），这些数据 CI 系统和部署工具原本就会自动产出。</li>
-</ul>
+</ul></div><aside class="band-aside" aria-label="非交互 CI/CD 集成：沙箱限权 + 分环境授权"><figure class="mg-card mg-card--L" data-tier="L"><div class="mg-card-inner"><div class="mg-head"><div class="mg-kicker">CI/CD AUTOMATION</div><div class="mg-title">非交互 CI/CD 集成：沙箱限权 + 分环境授权</div></div><div class="mg-body mg-body--step-flow"><div class="mg-flow"><div class="mg-step-row"><div class="mg-step-rail" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="6.5" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.6"/><circle cx="9" cy="9" r="2.5" fill="var(--brand)"/></svg><span class="mg-step-line"></span></div><div class="mg-step-content"><div class="mg-step-top"><span class="mg-step-code">01</span><span class="mg-step-title">从只读研判起步，再引入受控写入</span><span class="mg-tool">Code</span></div><div class="mg-step-detail">先用 claude -p 分析构建失败、偶发测试与变更日志；写入类改动强制走 PR 受分支保护约束</div></div></div><div class="mg-step-row"><div class="mg-step-rail" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="6.5" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.6"/><circle cx="9" cy="9" r="2.5" fill="var(--brand)"/></svg><span class="mg-step-line"></span></div><div class="mg-step-content"><div class="mg-step-top"><span class="mg-step-code">02</span><span class="mg-step-title">容器沙箱隔离 + 短期限权令牌</span></div><div class="mg-step-detail">受网络策略管控运行，默认不挂载常驻生产凭据，以智能体独立身份记入流水线日志</div></div></div><div class="mg-step-row"><div class="mg-step-rail" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="6.5" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.6"/><circle cx="9" cy="9" r="2.5" fill="var(--brand)"/></svg><span class="mg-step-line"></span></div><div class="mg-step-content"><div class="mg-step-top"><span class="mg-step-code">03</span><span class="mg-step-title">经 MCP 暴露白名单部署与单行回滚</span></div><div class="mg-step-detail">按环境封装部署、查状态与回滚工具，并在预发布环境定期实战演练回滚路径</div></div></div><div class="mg-step-row"><div class="mg-step-rail" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="6.5" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.6"/><circle cx="9" cy="9" r="2.5" fill="var(--brand)"/></svg></div><div class="mg-step-content"><div class="mg-step-top"><span class="mg-step-code">04</span><span class="mg-step-title">开发自由部署 · 预发布居中 · 生产必经授权钩子</span></div><div class="mg-step-detail">生产环境仅备发布包，须具名发布经理正式授权并由钩子守门</div></div></div></div><div class="mg-bridge"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h9M8 3.5L11.5 7 8 10.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>先行看智能体自动初判分流失败占比；滞后看 CI 与部署工具产出的 DORA 指标</span></div></div><figcaption class="mg-caption">前置须先落地 PR 审查与审批钩子；智能体可在生产关卡前推进，关卡后一步不越</figcaption></div></figure></aside></section><section class="prose-band" data-band-id="maintain-headless-loop" data-start-id="sd-s6" data-tier="M" data-band-lead="h2" aria-labelledby="sd-s6"><div class="band-prose">
 <h2 id="sd-s6">阶段六：维护（Maintain）</h2>
 <p><em>闭环至此合拢。外部触发器直接唤起 Claude，触发路径上不再需要人工介入；它排查出的问题会化作一份新的 <code>intent.md</code>，重新汇入研发流水线。</em></p>
 <h3 id="持续维护与闭环运转">持续维护与闭环运转</h3>
@@ -811,15 +1077,15 @@ exit 0
 <blockquote>
 <p><strong>传统模式：</strong> 维护是一个被动救火的阶段。所有工单和线上故障都得干等着人来认领，才能重新转动研发流程。凌晨三点响起的告警可能无人察觉，工单在待办列表里一躺就是几天，而事后复盘（Post-mortem，<strong>故障解决后对根因和改进措施的系统复盘</strong>）定下的改进项，如果紧接着又冒出新的紧急故障要去救火，往往就再也没机会落进代码库里。</p>
 <p><strong>AI 原生模式：</strong> 一旦触发条件命中——无论是指标突破控制带、新工单创建、工作群聊消息还是定时计划——系统无需人工中转就会直接唤起 Claude。Claude 自主诊断问题，严格沿着受关卡保护的路径行动，并将排查结果写成 <code>intent.md</code>，顺着前文所述的各个阶段流转下去。人类只需负责研判分流和把关审查，不再需要事事亲手启动。</p>
-</blockquote>
+</blockquote></div><aside class="band-aside" aria-label="阶段六合拢闭环：从被动救火到无人工值守"><figure class="mg-card mg-card--M" data-tier="M"><div class="mg-card-inner"><div class="mg-head"><div class="mg-kicker">STAGE 06 · MAINTAIN</div><div class="mg-title">阶段六合拢闭环：从被动救火到无人工值守</div></div><div class="mg-body mg-body--compare-split"><div class="mg-grid mg-grid-2"><div class="mg-col mg-col--muted"><div class="mg-col-head">传统被动救火维护</div><ul class="mg-col-list"><li class="mg-col-pt">工单与线上故障干等人工认领才启动流程</li><li class="mg-col-pt">凌晨三点告警易被漏看，工单积压待办</li><li class="mg-col-pt">事后复盘改进项常因新救火任务难落地</li></ul></div><div class="mg-col mg-col--brand"><div class="mg-col-head">AI 原生无人工值守闭环</div><ul class="mg-col-list"><li class="mg-col-pt">越界指标、新工单、群消息或定时任务直唤 Claude</li><li class="mg-col-pt">各阶段设确定性脚本或对抗式审查智能体置信度关卡</li><li class="mg-col-pt">自主诊断写就 intent.md，人类聚焦研判分流与把关</li></ul></div></div></div><figcaption class="mg-caption">外部触发器直接唤起 Claude，排查结果化作新 intent.md 重回研发流水线</figcaption></div></figure></aside></section><section class="prose-band" data-band-id="maintain-control-bands" data-start-id="闭环运转" data-tier="L" data-band-lead="h3" aria-labelledby="闭环运转"><div class="band-prose">
 <h3 id="闭环运转">闭环运转</h3>
 <p>一套确定性脚本持续盯守生产指标，一旦某个指标突破控制带，便立即唤起 Claude。指标越界监控很好地展现了闭环自主运转的典型范式，而本阶段末尾的 <a href="https://claude.com/product/tag">Claude Tag</a>（公测版）章节则会介绍如何承接来自其他沟通渠道的工作请求。</p>
-<h4>起步准备</h4>
+<h4 id="起步准备-12">起步准备</h4>
 <ul>
 <li><strong>前置条件：</strong> 建立 <code>intent.md</code> 规范，为闭环重新启动提供结构化入口；已落地 Claude 加速的 PR 审查、作为行为边界的钩子，以及经过验证的 CI/CD 回滚路径（最高自主层级在应急时会直接调用它）。</li>
 <li><strong>基础设施：</strong> 供检测脚本查询的指标存储系统（如 Prometheus、CI 系统 API 或同类工具）；代码仓库的只读访问权限；在 CI 中非交互运行 Claude Code 的能力，或基于 <a href="https://platform.claude.com/docs/en/agent-sdk/overview">Agent SDK</a> 搭建的 Webhook 响应服务。</li>
 </ul>
-<h4>执行步骤</h4>
+<h4 id="执行步骤-12">执行步骤</h4>
 <ol>
 <li>服务负责人或平台工程师选定一项具备稳定滚动基线的指标，例如 CI 测试失败率、发布后 5xx 服务端错误率，或 PR 交付周期。</li>
 <li>编写检测脚本：通常基于滚动窗口计算均值与标准差，并套用西电规则（Western Electric rules，<strong>源于统计过程控制的经典判异规则，既能捕捉突发尖峰，也能识别指标缓慢漂移</strong>）或同类判异逻辑。脚本本身纳入版本控制并配有单元测试，整个异常检测过程保持百分之百确定性，不引入任何大模型。</li>
@@ -829,7 +1095,7 @@ exit 0
 <li>服务负责人或值班工程师研判并分流待处理队列，将面向产品层面的发现转给产品负责人，逐一拍板：立即修复、排期处理，还是驳回忽略。每一次驳回都会反过来校准控制带参数，持续降低误报噪音。</li>
 <li>修复方案上线后，围绕这次故障补充一条评估用例（对应“持续评估”打法），确保同类问题今后不会卷土重来。</li>
 </ol>
-<h4>示例参考（监控 CI 测试失败率的 bands.yaml）</h4>
+<h4 id="示例参考-11">示例参考（监控 CI 测试失败率的 bands.yaml）</h4>
 <pre><code class="language-yaml">metric: ci_test_failure_rate
 baseline: rolling_30d
 rules: western_electric
@@ -840,14 +1106,14 @@ tiers:
   3sigma: { action: propose,
             routes: [pull_request, runbook:rollback-deploy] }
 </code></pre>
-<h4>治理考量</h4>
+<h4 id="治理考量-12">治理考量</h4>
 <p>各响应层级的行为边界由纳入版本控制的配置文件严格限定，同时通过权限规则与托管配置锁死生产环境访问。每一次唤起、诊断发现与分流决策均带时间戳留痕。服务负责人统筹研判并审批诊断结论，后续代码改动照常走 PR 审查关卡，而智能体有权触发的每一份运维操作手册都经过了事先审批。</p>
-<h4>效果衡量</h4>
+<h4 id="效果衡量-12">效果衡量</h4>
 <ul>
 <li><strong>先行指标：</strong> 从指标突破控制带到 <code>intent.md</code> 进入分诊队列的耗时，与过去从故障发生到事后复盘行动项落地的耗时作对比。检测脚本日志中完整记录了越界时间戳与事件等级。</li>
 <li><strong>滞后指标：</strong> 最终转化为已合并修复的发现占比（对照分诊队列与实际 PR 历史），以及同类故障的复发率——随着每次修复不断往评估集里添砖加瓦，复发率理应持续走低。</li>
 </ul>
-<h4>实际场景示例</h4>
+<h4 id="实际场景示例">实际场景示例</h4>
 <ul>
 <li>当 CI 测试失败率突破 3σ 时，智能体自动隔离那个偶发失败测试，或直接发起一个回滚 PR，交由审查关卡拍板。</li>
 <li>当发布后 5xx 错误率在部署窗口期内突破 3σ 时，智能体立即触发既有的自动回滚流水线。</li>
@@ -855,7 +1121,7 @@ tiers:
 </ul>
 <blockquote>
 <p><strong>核心要点：</strong> 异常检测保持确定性。只有当指标突破控制带时才唤起 Claude，而对应的响应层级决定了它的行动权限。</p>
-</blockquote>
+</blockquote></div><aside class="band-aside" aria-label="确定性检测 × 三级控制带响应闭环"><figure class="mg-card mg-card--L" data-tier="L"><div class="mg-card-inner"><div class="mg-head"><div class="mg-kicker">CONTROL BANDS</div><div class="mg-title">确定性检测 × 三级控制带响应闭环</div></div><div class="mg-body mg-body--step-flow"><div class="mg-flow"><div class="mg-step-row"><div class="mg-step-rail" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="6.5" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.6"/><circle cx="9" cy="9" r="2.5" fill="var(--brand)"/></svg><span class="mg-step-line"></span></div><div class="mg-step-content"><div class="mg-step-top"><span class="mg-step-code">检测</span><span class="mg-step-title">版本化确定性脚本套西电规则盯基线</span></div><div class="mg-step-detail">查询 Prometheus 或 CI API 监控失败率、5xx 或 PR 周期，100% 确定性判异</div></div></div><div class="mg-step-row"><div class="mg-step-rail" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="6.5" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.6"/><circle cx="9" cy="9" r="2.5" fill="var(--brand)"/></svg><span class="mg-step-line"></span></div><div class="mg-step-content"><div class="mg-step-top"><span class="mg-step-code">1σ / 2σ</span><span class="mg-step-title">1σ 仅记日志 · 2σ 只读权限唤起诊断</span></div><div class="mg-step-detail">通过定时工作流、Webhook 或 Cron 无状态运行 Claude（CI 或沙箱 Agent SDK 服务）</div></div></div><div class="mg-step-row"><div class="mg-step-rail" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="6.5" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.6"/><circle cx="9" cy="9" r="2.5" fill="var(--brand)"/></svg><span class="mg-step-line"></span></div><div class="mg-step-content"><div class="mg-step-top"><span class="mg-step-code">3σ</span><span class="mg-step-title">仅限提 PR 或触发事先获批运维手册</span></div><div class="mg-step-detail">如隔离偶发测试、发起回滚 PR 或触发既定回滚流水线，严守托管配置生产边界</div></div></div><div class="mg-step-row"><div class="mg-step-rail" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="6.5" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.6"/><circle cx="9" cy="9" r="2.5" fill="var(--brand)"/></svg></div><div class="mg-step-content"><div class="mg-step-top"><span class="mg-step-code">回写</span><span class="mg-step-title">写 intent.md 分诊并把修复沉淀为评估用例</span></div><div class="mg-step-detail">驳回记录反哺调参降噪；先行看越界到入队耗时，滞后看修复转化率与复发率</div></div></div></div><div class="mg-bridge"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h9M8 3.5L11.5 7 8 10.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>同一套运行框架既可管生产监控指标，也可管研发流程趋势漂移</span></div></div><figcaption class="mg-caption">前置需 intent.md、PR 审查、钩子与经过验证的 CI/CD 回滚路径；异常检测不引入大模型</figcaption></div></figure></aside></section><section class="prose-band" data-band-id="maintain-security-scan" data-start-id="定期代码库安全扫描" data-tier="L" data-band-lead="h3" aria-labelledby="定期代码库安全扫描"><div class="band-prose">
 <h3 id="定期代码库安全扫描">定期代码库安全扫描</h3>
 <p>安全扫描本质上只是“某一特定模型在某一时间点对代码库做出的体检结论”，而这两个前提都在不断过期：代码每周都在迭代变化，新一代模型总能揪出上一代漏掉的隐患。AI 原生的解法是按计划定期自动扫描，触发路径上无需人工值守，并将查出的问题送进与其他任何代码改动完全相同的审批关卡。</p>
 <p><a href="https://claude.com/product/claude-security">Claude Security</a> 正是这种定期扫描的托管服务形态。只要接入 GitHub 仓库，扫描就会在 Anthropic 基础设施上由 Claude Mythos 5 执行，每条发现都会先经过验证并附上置信度评级，再呈报给团队。系统给出的修复补丁可以直接在网页版 Claude Code（Claude Code on the Web）中审查并应用——企业无需自行获取该模型的访问权限，就能坐享扫描成果。</p>
@@ -863,12 +1129,12 @@ tiers:
 <p><strong>传统模式：</strong> 安全扫描是一次性的阶段动作，通常临近大版本发布或合规审计前才跑上一回。报告扔进缺陷追踪系统，剩下就靠人一条条啃待办列表，直到下一次集中扫描来临。两次扫描之间新写的代码，全指望 PR 审查顺手拦下多少算多少。</p>
 <p><strong>AI 原生模式：</strong> 系统按计划定期扫描所有接入的代码仓库，始终调用当前最强的可用模型，并且每条发现都在呈送给人类阅读前完成验证。对每一条发现的处理方式与应对控制带越界如出一辙：单个 PR 能兜住的修复直接走审查关卡，规模更大的隐患则写成 <code>intent.md</code> 纳入规划。安全覆盖的时效从最近一次扫描算起，而不再停留在第一次扫描那天。</p>
 </blockquote>
-<h4>起步准备</h4>
+<h4 id="起步准备-13">起步准备</h4>
 <ul>
 <li><strong>前置条件：</strong> 已部署 PR 审查关卡与钩子审批关卡（<a href="#sd-s5">阶段五：部署</a>），确保安全修复像普通改动一样接受规范审查；以及<a href="#sd-s1">阶段一：规划</a>中的 <code>intent.md</code> 规范，用来承接单个 PR 解决不了的系统性隐患。</li>
 <li><strong>基础设施：</strong> Claude Security 目前面向 Claude Enterprise 企业组织开放公测。需要满足以下条件：在目标仓库（云端托管的 <code>github.com</code>）安装 Anthropic GitHub App；开启网页版 Claude Code；启用额外用量（Extra Usage）并设好消费上限；为执行扫描的人员配置高级席位（Premium Seats）；并由管理员在 <code>claude.ai/admin-settings/claude-code</code> 中启用该功能。扫描按实际消耗以 Mythos 5 费率计费，因此消费上限应与目标仓库的数量和代码体量相匹配。</li>
 </ul>
-<h4>执行步骤</h4>
+<h4 id="执行步骤-13">执行步骤</h4>
 <ol>
 <li>安全负责人接入目标代码仓库，并按仓库、服务或团队归类为不同项目，从一开始就把问题归属权划清楚。</li>
 <li>对最核心的代码仓库执行首次全量扫描——即便它们曾被其他安全工具或早期模型扫过也不例外。将首次扫描结果确立为安全基线，要做好心理准备：它很可能会在原本被视作“干净”的代码里挖出新隐患。</li>
@@ -879,27 +1145,38 @@ tiers:
 <li>修复上线后，针对这类漏洞补充一条评估用例，纳入“持续评估”打法的测试集，让约束智能体的规则体系从此对这类漏洞具备免疫力。</li>
 <li>通过 CSV、Markdown 导出功能或 Webhook 推送，将扫描结果同步回企业原有的工单与审计系统——让审计人员在他们习惯查阅的权威记录系统（System of Record）里看到完整台账。</li>
 </ol>
-<h4>治理考量</h4>
+<h4 id="治理考量-13">治理考量</h4>
 <p>整个扫描流程置于企业级管理控制之下：哪些仓库允许接入、谁持有扫描席位、消费上限是多少，全由中央统一设定。每一条发现都附带验证结果与置信度评级，每一次驳回都留有明确理由，整段扫描历史本身就是一份经得起核查的审计记录，清清楚楚地记载了“查出了什么、修复了什么、以及经评估后有意接受了什么”。</p>
 <p>所有安全修复都必须穿过 PR 审查关卡和分支保护才能抵达生产环境，扫描服务本身无权直改线上代码。Claude Security 与既有的静态代码分析和第三方依赖扫描形成互补：确定性检查继续驻守 CI 流水线，而模型驱动的深度扫描则专攻那些依赖上下文语义才能察觉的复杂漏洞。</p>
-<h4>效果衡量</h4>
+<h4 id="效果衡量-13">效果衡量</h4>
 <ul>
 <li><strong>先行指标：</strong> 已纳入定期扫描计划的代码仓库占比，以及从隐患报出到修复补丁进入 PR 审查关卡的流转时长，数据取自扫描历史与 PR 元数据。</li>
 <li><strong>滞后指标：</strong> 定期扫描主动揪出的漏洞数量，与线上暴露或外部通报的漏洞数量对比（取自故障追踪系统）；以及经历多轮扫描的仓库每次检出漏洞数的变化趋势——随着修复和评估用例不断累积，这一曲线应当稳步下行。</li>
-</ul>
+</ul></div><aside class="band-aside" aria-label="定期代码库安全扫描与可审计修复闭环"><figure class="mg-card mg-card--L" data-tier="L"><div class="mg-card-inner"><div class="mg-head"><div class="mg-kicker">CLAUDE SECURITY</div><div class="mg-title">定期代码库安全扫描与可审计修复闭环</div></div><div class="mg-body mg-body--matrix-cards"><div class="mg-grid mg-grid-auto"><div class="mg-mcard"><div class="mg-mcard-top"><span class="mg-tag">托管扫描</span></div><div class="mg-mcard-title">Anthropic 基础设施由 Claude Mythos 5 执行</div><div class="mg-mcard-detail">接入 github.com 仓库设定期周期（活跃服务默认每周），每条发现先经验证并附置信度评级</div></div><div class="mg-mcard"><div class="mg-mcard-top"><span class="mg-tag">分层处置</span></div><div class="mg-mcard-title">局部补丁走 PR · 深层模式写 intent.md</div><div class="mg-mcard-detail">在网页版 Claude Code 审查应用补丁并过 PR 审查关卡（智能体无权自批）；架构级隐患重立项</div></div><div class="mg-mcard"><div class="mg-mcard-top"><span class="mg-tag">记忆与免疫</span></div><div class="mg-mcard-title">驳回写明理由留痕，修复补进评估集</div><div class="mg-mcard-detail">存档驳回防重复告警；上线后补充持续评估用例，并经 CSV、Markdown 或 Webhook 同步审计台账</div></div><div class="mg-mcard mg-mcard--accent"><div class="mg-mcard-top"><span class="mg-tag">互补与度量</span></div><div class="mg-mcard-title">与 CI 静态/依赖扫描互补，追踪检出下行趋势</div><div class="mg-mcard-detail">先行看接入仓库占比与报出到进 PR 时长；滞后看主动揪出对比线上漏洞及多轮检出曲线</div></div></div></div><figcaption class="mg-caption">面向 Claude Enterprise 公测；安全覆盖时效随按计划定期扫描与当前最强可用模型持续刷新</figcaption></div></figure></aside></section><section class="prose-band" data-band-id="maintain-claude-tag" data-start-id="用-claude-tag-让-claude-参与值班响应" data-tier="M" data-band-lead="h3" aria-labelledby="用-claude-tag-让-claude-参与值班响应"><div class="band-prose">
 <h3 id="用-claude-tag-让-claude-参与值班响应">用 Claude Tag 让 Claude 参与值班响应</h3>
 <p>线上故障并不总来自监控仪表盘，它们也常通过日常办公通讯软件涌进来，比如 Slack 或 Teams。也许是晚上十点，告警频道突然弹出一条急求修复的消息——如今它不必等到天亮，立刻就能得到响应。Claude Tag（公测版，目前已在 Slack 上线）让 Claude 以独立身份加入这些沟通频道，每当新故障冒头，现场就多了一位随时待命的第一响应人；而整个处置过程本身，又会沉淀为闭环与组织记忆，滋养未来的排障效率。</p>
 <p>排查对话与团队经验完整保留在频道里，频道内的任何人都可以随时引导方向、推动处置。每位成员都能在频道里实时验证假设、探讨替代方案并协同排障，完整的聊天记录天然增强了事后可审计性。借助 MCP 权限，Claude 还能在修复后核验监控指标是否回归基线、在讨论串里发回确认消息，并将事后复盘写入纳入版本控制的经验文档，供日后排障随时调阅。</p>
 <p>Claude Tag 承接的远不止线上救火。只要在工单里通过 MCP 提及它，或在频道里直接向它派活，Claude 就会用同样的方式完成研判分流：小而清晰的改动化作 PR 送进审查关卡，牵涉面更广的需求则整理成 <code>intent.md</code> 送回阶段一：规划——至此，整个研发闭环彻底实现了自我驱动。延伸阅读：<a href="https://claude.com/resources/articles/ai-ci-cd-on-call">Anthropic 如何用 Claude Tag 承担 CI/CD 值班响应</a>。</p>
 <p><img src="https://assets.claude.com/c84d83832da7d5dcc41d79cd919446480f7755a7.png" alt="沟通频道本身就是审计轨迹：求助请求、故障诊断、人工授权与最终修复全都留存在处理事故的同一个频道里。"></p>
-<p><em>沟通频道本身就是审计轨迹：求助请求、故障诊断、人工授权与最终修复全都留存在处理事故的同一个频道里。</em></p>
+<p><em>沟通频道本身就是审计轨迹：求助请求、故障诊断、人工授权与最终修复全都留存在处理事故的同一个频道里。</em></p></div><aside class="band-aside" aria-label="Claude Tag：把值班排障与派活直接装进沟通频道"><figure class="mg-card mg-card--M" data-tier="M"><div class="mg-card-inner"><div class="mg-head"><div class="mg-kicker">CLAUDE TAG</div><div class="mg-title">Claude Tag：把值班排障与派活直接装进沟通频道</div></div><div class="mg-body mg-body--loop-diagram"><svg class="mg-svg mg-loop-svg" viewBox="0 0 280 108" role="img" aria-label="频道即审计轨迹">
+        <rect x="64" y="34" width="152" height="40" rx="20" fill="var(--brand-soft)" stroke="var(--brand-line)" stroke-width="1.2"/>
+        <path d="M 86 24 C 122 8, 158 8, 194 24" fill="none" stroke="var(--brand)" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M 190 21 L 196 25 L 189 27" fill="none" stroke="var(--brand)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 194 84 C 158 100, 122 100, 86 84" fill="none" stroke="var(--brand)" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M 90 87 L 84 83 L 91 81" fill="none" stroke="var(--brand)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="48" cy="54" r="14" fill="var(--paper)" stroke="var(--line-strong)" stroke-width="1.2"/>
+        <text x="48" y="58" text-anchor="middle" font-size="10" font-weight="700" fill="var(--brand)">IN</text>
+        <circle cx="232" cy="54" r="14" fill="var(--paper)" stroke="var(--line-strong)" stroke-width="1.2"/>
+        <text x="232" y="58" text-anchor="middle" font-size="10" font-weight="700" fill="var(--brand)">OUT</text>
+        <text x="140" y="58" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">频道即审计轨迹</text>
+      </svg><div class="mg-loop-stages"><div class="mg-loop-row"><span class="mg-loop-num">01</span><div><div class="mg-loop-label">频道或工单即时响应</div><div class="mg-loop-detail">以独立身份进驻 Slack 等频道随时待命，成员可实时引导方向、验证假设与协同排障</div></div></div><div class="mg-loop-row"><span class="mg-loop-num">02</span><div><div class="mg-loop-label">MCP 核验指标并沉淀复盘</div><div class="mg-loop-detail">修复后核验监控回归基线、在讨论串确认，并将事后复盘写入受版本控制的经验文档</div></div></div><div class="mg-loop-row"><span class="mg-loop-num">03</span><div><div class="mg-loop-label">分流派活驱动自我闭环</div><div class="mg-loop-detail">小而清晰改动化作 PR 进审查关卡，牵涉面广的需求整理成 intent.md 送回阶段一</div></div></div></div></div><figcaption class="mg-caption">公测版已在 Slack 上线；求助、诊断、人工授权与修复全程留在同一频道成审计轨迹</figcaption></div></figure></aside></section><section class="prose-band" data-band-id="closing-summary" data-start-id="sd-c9" data-tier="S" data-band-lead="h2" aria-labelledby="sd-c9"><div class="band-prose">
 <h2 id="sd-c9">结语</h2>
 <p>大模型与外围运行框架的持续演进，让组织得以重塑的早已不只是“怎么写代码”，而是整条软件开发生命周期。</p>
 <p>在这场变革中，人类的判断力始终居于核心，大型企业面临的治理规范与合规监管要求也得到了通盘考量。</p>
 <p>本实战手册凝结了我们应用 AI 团队每天与客户并肩作战沉淀下的真实最佳实践，希望能为你提供一份务实、可落地的行动指南。</p>
 <blockquote>
 <p><em>闭环持续运转，人类判断始终掌舵。</em></p>
-</blockquote>
+</blockquote></div><aside class="band-aside" aria-label="闭环持续运转，人类判断始终掌舵"><figure class="mg-card mg-card--S" data-tier="S"><div class="mg-card-inner"><div class="mg-head"><div class="mg-kicker">CLOSING</div><div class="mg-title">闭环持续运转，人类判断始终掌舵</div></div><div class="mg-body mg-body--metric-strip"><div class="mg-grid mg-grid-2 mg-grid-auto"><div class="mg-stat mg-stat--brand"><div class="mg-stat-val">全周期重塑</div><div class="mg-stat-lbl">大模型与外围框架重塑整条生命周期</div></div><div class="mg-stat"><div class="mg-stat-val">人类核心</div><div class="mg-stat-lbl">通盘考量大型企业治理与合规监管</div></div></div><div class="mg-formula"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M9.5 4.5L13 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>应用 AI 团队与客户并肩沉淀的实战行动指南</span></div></div></div></figure></aside></section><section class="prose-band" data-band-id="reference-resources" data-start-id="参考资源与致谢" data-tier="M" data-band-lead="h3" aria-labelledby="参考资源与致谢"><div class="band-prose">
 <h3 id="参考资源与致谢">参考资源与致谢</h3>
 <p>下面列出的文档，是平台团队搭建上述管控机制所需的参考资料，大致按照实际推进落地的先后顺序排列。</p>
 <ul>
@@ -922,7 +1199,7 @@ tiers:
 </ul>
 <p>感谢 Jim Blackhurst、Will Steuk 和 Jamal Arif 对本手册的贡献。这份手册深受他们此前诸多工作的启发，也建立在这些成果的基础之上。</p>
 
-        </div>
+        </div><aside class="band-aside" aria-label="平台团队 16 篇参考文档落地顺序"><figure class="mg-card mg-card--M" data-tier="M"><div class="mg-card-inner"><div class="mg-head"><div class="mg-kicker">PLATFORM ROADMAP</div><div class="mg-title">平台团队 16 篇参考文档落地顺序</div></div><div class="mg-body mg-body--matrix-cards"><div class="mg-grid mg-grid-auto"><div class="mg-mcard"><div class="mg-mcard-top"><span class="mg-tag">起步与配置</span></div><div class="mg-mcard-title">管理员路线图、配置参考与服务端托管配置</div><div class="mg-mcard-detail">从企业部署决策路线图入手，明确优先级说明与管理控制台统一下发配置</div></div><div class="mg-mcard"><div class="mg-mcard-top"><span class="mg-tag">权限与防线</span></div><div class="mg-mcard-title">权限管理、操作系统级沙箱与钩子指南/参考</div><div class="mg-mcard-detail">覆盖权限管理、操作系统级文件系统与网络隔离，以及钩子使用指南与参考文档</div></div><div class="mg-mcard"><div class="mg-mcard-top"><span class="mg-tag">能力分发</span></div><div class="mg-mcard-title">技能、插件私有市场与托管 MCP</div><div class="mg-mcard-detail">全组织分发技能与钩子，集中管控智能体可调用的工具范围</div></div><div class="mg-mcard mg-mcard--accent"><div class="mg-mcard-top"><span class="mg-tag">云与审计</span></div><div class="mg-mcard-title">Bedrock/Vertex/Foundry、网络、监控与合规 API</div><div class="mg-mcard-detail">覆盖企业网络、OpenTelemetry 监控、数据分析仪表盘、合规 API 与安全模型</div></div></div></div><figcaption class="mg-caption">大致按实际推进落地的先后顺序排列，覆盖部署、托管、隔离、扩展与合规</figcaption></div></figure></aside></section></div>
       </article>
       <footer class="site-foot"><p>非官方中文整理 · 原文 Louis Claxton / Anthropic · <a href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook" target="_blank" rel="noreferrer">英文原文</a> · 界面骨架沿用 xxd-ui-kit</p></footer>
     </main>
