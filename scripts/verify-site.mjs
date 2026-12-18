@@ -629,6 +629,31 @@ const SCENARIOS = {
       ];
     },
   },
+  "ideas-into-ai-agents": {
+    route: "/guides/ideas-into-ai-agents/",
+    viewports: [
+      { width: 1600, height: 900, suffix: "1600" },
+      { width: 1440, height: 900, suffix: "1440" },
+      { width: 1280, height: 800, suffix: "1280" },
+      { width: 390, height: 844, suffix: "390" },
+    ],
+    interact: async (page) => {
+      const geo = await page.evaluate(evaluateMarginGeometryInBrowser, MARGIN_LAYOUT_SPEC);
+      const imagesOk = await page.evaluate(() => {
+        const imgs = [...document.querySelectorAll(".prose img")];
+        return imgs.length === 6 && imgs.every((img) => img.complete && img.naturalWidth > 0);
+      });
+      return [
+        { name: "margin overflow false", expected: false, actual: geo.overflow, passed: geo.overflow === false },
+        { name: "margin proseMeasureOk", expected: true, actual: geo.proseMeasureOk, passed: geo.proseMeasureOk === true },
+        { name: "margin visibleSpyTargets", expected: 25, actual: geo.visibleSpyTargets, passed: geo.visibleSpyTargets === 25 },
+        { name: "margin overlaps empty", expected: 0, actual: geo.overlaps.length, passed: geo.overlaps.length === 0 },
+        { name: "margin heightViolations empty", expected: 0, actual: geo.heightViolations.length, passed: geo.heightViolations.length === 0 },
+        { name: "margin light theme locked", expected: MARGIN_LAYOUT_SPEC.lightBgRgb, actual: geo.rootBgColor, passed: geo.rootBgColor === MARGIN_LAYOUT_SPEC.lightBgRgb && geo.hasThemeButton === false },
+        { name: "prose images loaded", expected: true, actual: imagesOk, passed: imagesOk === true },
+      ];
+    },
+  },
 };
 
 function printHelp() {
