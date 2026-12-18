@@ -262,3 +262,58 @@ test("detects dark-mode residue and heading leaks inside .band-aside during audi
   const idLeakAudit = auditPublishedMarginBands(leakedIdHtml, sourceHtml);
   assert.equal(idLeakAudit.cardHeadingsAbsent, false);
 });
+
+test("supports preambleBand, non-Kami source upgrade, figure height, and arbitrary theme keys", async () => {
+  const ideasSourcePath = fileURLToPath(
+    new URL("../docs/ideas-into-ai-agents-source/source/index.html", import.meta.url)
+  );
+  const sourceHtml = await readFile(ideasSourcePath, "utf8");
+  const { html, report } = applyMarginBands(sourceHtml, {
+    id: "ideas-into-ai-agents",
+    lightOnly: true,
+    preambleBand: {
+      id: "preamble-overview",
+      kicker: "OVERVIEW",
+      title: "五阶段十三步构建闭环",
+      visual: {
+        kind: "matrix-cards",
+        cards: [
+          { tag: "阶段 1–2", title: "筛选与设计", detail: "优先级检查点与架构/平台/验收标准" },
+          { tag: "阶段 3", title: "构建与评估", detail: "零日原型、黄金数据集、爬坡调优与影子模式" },
+          { tag: "阶段 4–5", title: "上线与运营", detail: "签字放行、渐进放量与持续维护" },
+          { tag: "关键瓶颈", title: "外围配套优先", detail: "权限、专家评审与风控审批决定工期", accent: true },
+        ],
+      },
+    },
+    bands: [
+      {
+        id: "all-sections",
+        startId: "阶段一-评估优先级-prioritize",
+        kicker: "ALL",
+        title: "全篇合集",
+        visual: {
+          kind: "matrix-cards",
+          cards: [
+            { tag: "01", title: "评估优先级", detail: "两道检查点" },
+            { tag: "02", title: "调研与设计", detail: "ARD 与平台" },
+            { tag: "03", title: "构建与评估", detail: "黄金数据集" },
+            { tag: "04", title: "上线与运营", detail: "持续运维" },
+          ],
+        },
+      },
+    ],
+  });
+
+  assert.equal(report.bandCount, 2);
+  assert.equal(report.headingCount, 25);
+  assert.equal(report.bands[0].leadKind, "preamble");
+  assert.equal(report.bands[0].tier, "L");
+  assert.ok(report.bands[0].prose.estimatedProsePx >= 1200);
+
+  const audit = auditPublishedMarginBands(html, sourceHtml);
+  assert.equal(audit.headingCount, 25);
+  assert.equal(audit.headingsExactMatch, true);
+  assert.equal(audit.proseByteExact, true);
+  assert.equal(audit.hasDarkMode, false);
+  assert.equal(audit.proseCssIntact, true);
+});
