@@ -4,7 +4,8 @@ import { access, readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
-import { auditPublishedMarginBands } from "../scripts/margin-bands.mjs";
+import { applyMarginBands, auditPublishedMarginBands } from "../scripts/margin-bands.mjs";
+import { ideasIntoAiAgentsDeck } from "../scripts/ideas-into-ai-agents-visuals.mjs";
 
 const site = fileURLToPath(new URL("../site/", import.meta.url));
 const guide = path.join(site, "guides/ideas-into-ai-agents");
@@ -130,4 +131,11 @@ test("右侧边栏信息图谱保持 25 标题、正文逐字节一致与单一�
   assert.equal(audit.proseCssIntact, true);
   assert.ok(audit.tiers.S > 0 && audit.tiers.M > 0 && audit.tiers.L > 0);
   assert.equal(audit.tiers.S + audit.tiers.M + audit.tiers.L, 19);
+
+  assert.equal(ideasIntoAiAgentsDeck.requireProseHash, true);
+  const { report } = applyMarginBands(sourceHtml, ideasIntoAiAgentsDeck);
+  assert.equal(report.bandCount, 19);
+  for (const band of report.bands) {
+    assert.deepEqual(band.ungroundedTokens.english, [], `${band.id} has ungrounded English tokens`);
+  }
 });

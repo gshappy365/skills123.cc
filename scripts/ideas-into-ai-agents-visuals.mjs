@@ -1,8 +1,10 @@
 export const ideasIntoAiAgentsDeck = {
   id: "ideas-into-ai-agents",
   lightOnly: true,
+  requireProseHash: true,
   preambleBand: {
     id: "fde-build-loop",
+    proseHash: "d42255e8ae3d",
     kicker: "FDE PLAYBOOK",
     title: "5 阶段 · 13 步企业级智能体落地闭环",
     caption: "大部分耗时在外围配套（读写权限、SME 核验、风控签核）；新场景都在同一平台从第 1 步出发",
@@ -37,6 +39,7 @@ export const ideasIntoAiAgentsDeck = {
   bands: [
     {
       id: "phase1-prioritize",
+      proseHash: "29eb7fbca18c",
       startId: "阶段一-评估优先级-prioritize",
       kicker: "PHASE 01 · PRIORITIZE",
       title: "战略共识 → 两道检查点 → 四去向分流",
@@ -70,6 +73,7 @@ export const ideasIntoAiAgentsDeck = {
     },
     {
       id: "gate1-alternatives",
+      proseHash: "6f9f7b39abff",
       startId: "检查点-该业务场景是否适合用智能体承接",
       kicker: "GATE 01 · FILTER",
       title: "先排除更简单的五类替代方案",
@@ -104,6 +108,7 @@ export const ideasIntoAiAgentsDeck = {
     },
     {
       id: "gate1-checklist",
+      proseHash: "c2f28399e46a",
       startId: "这项工作该不该用智能体来做-检查清单",
       kicker: "FIT MATRIX · 10 问",
       title: "技术匹配度 × 商业匹配度双清单",
@@ -137,6 +142,7 @@ export const ideasIntoAiAgentsDeck = {
     },
     {
       id: "gate2-readiness",
+      proseHash: "90dd5730a70b",
       startId: "检查点-该业务场景是否已具备构建条件",
       kicker: "GATE 02 · READINESS",
       title: "开工前五项就绪门禁（绝大部分延期藏于此）",
@@ -157,6 +163,7 @@ export const ideasIntoAiAgentsDeck = {
     },
     {
       id: "phase2-discovery",
+      proseHash: "2f1b40c32fac",
       startId: "阶段二-调研与设计-discover-and-design",
       kicker: "PHASE 02 · DISCOVERY",
       title: "调研与设计并行：深度拆解会 → 7 模块 ARD",
@@ -190,6 +197,7 @@ export const ideasIntoAiAgentsDeck = {
     },
     {
       id: "step03-agent-arch",
+      proseHash: "2fdc90772d01",
       startId: "03-设计智能体架构",
       kicker: "STEP 03 · ARCHITECTURE",
       title: "先重构目标态流程，再定智能体架构",
@@ -217,6 +225,7 @@ export const ideasIntoAiAgentsDeck = {
     },
     {
       id: "step04-platform",
+      proseHash: "badd9e6200b2",
       startId: "04-设计智能体平台",
       kicker: "STEP 04 · PLATFORM",
       title: "共享底座三组件 × 三种运行时部署选型",
@@ -251,6 +260,7 @@ export const ideasIntoAiAgentsDeck = {
     },
     {
       id: "step05-acceptance",
+      proseHash: "2240811ea794",
       startId: "05-设计验收标准",
       kicker: "STEP 05 · ACCEPTANCE BAR",
       title: "六维验收标尺：开发前定初始口径，生产测试前锁定",
@@ -270,6 +280,7 @@ export const ideasIntoAiAgentsDeck = {
     },
     {
       id: "phase3-prototype",
+      proseHash: "ecad49fabc10",
       startId: "阶段三-构建-评估与生产验证-build-evaluate-and-prove-it-in-production",
       kicker: "PHASE 03 · STEP 06",
       title: "五步依次启动、交叉并行：先用零日原型加速 SME 反馈",
@@ -297,6 +308,7 @@ export const ideasIntoAiAgentsDeck = {
     },
     {
       id: "step07-evals",
+      proseHash: "782162240638",
       startId: "07-搭建评估集",
       kicker: "STEP 07 · GOLDEN DATASET",
       title: "黄金数据集六铁律 × 规则与 Rubric 双评分器",
@@ -331,6 +343,7 @@ export const ideasIntoAiAgentsDeck = {
     },
     {
       id: "step08-hillclimb",
+      proseHash: "11983c21965f",
       startId: "08-基于评估集爬坡调优",
       kicker: "STEP 08 · HILLCLIMBING",
       title: "四步爬坡调优循环（结合 Claude Code 批量归因）",
@@ -349,6 +362,7 @@ export const ideasIntoAiAgentsDeck = {
     },
     {
       id: "step09-prod-env",
+      proseHash: "638fc1eeb507",
       startId: "09-搭建生产环境",
       kicker: "STEP 09 · PRODUCTION",
       title: "生产技术栈六项接入与冒烟体检",
@@ -366,6 +380,7 @@ export const ideasIntoAiAgentsDeck = {
     },
     {
       id: "step10-shadow",
+      proseHash: "86e54a1b4dbd",
       startId: "10-进入生产影子模式运行",
       kicker: "STEP 10 · SHADOW MODE",
       title: "越早进入生产影子模式越好",
@@ -381,6 +396,7 @@ export const ideasIntoAiAgentsDeck = {
     },
     {
       id: "phase4-golive",
+      proseHash: "a290104fc997",
       startId: "阶段四-正式上线-go-live",
       kicker: "PHASE 04 · GO LIVE",
       title: "水到渠成的签字放行 vs 两类临门翻车",
@@ -409,6 +425,7 @@ export const ideasIntoAiAgentsDeck = {
     },
     {
       id: "phase5-rollout",
+      proseHash: "ac12685db4d0",
       startId: "阶段五-持续运营-sustain",
       kicker: "PHASE 05 · ROLLOUT",
       title: "上线放量与业务切换四要点（持续至退役）",
@@ -441,6 +458,7 @@ export const ideasIntoAiAgentsDeck = {
     },
     {
       id: "step13-sustain",
+      proseHash: "75960db28a08",
       startId: "13-持续维护智能体",
       kicker: "STEP 13 · SUSTAIN",
       title: "长期负责人与上线后两大核心运维职责",
@@ -458,6 +476,7 @@ export const ideasIntoAiAgentsDeck = {
     },
     {
       id: "reusable-playbook",
+      proseHash: "4cd862396c3c",
       startId: "可复制的落地流程-与智能体本身同样宝贵",
       kicker: "COMPOUND ASSET",
       title: "可复制流程同时收获 7 项产出 · 3 个动作压缩最长工期",
@@ -486,6 +505,7 @@ export const ideasIntoAiAgentsDeck = {
     },
     {
       id: "further-reading",
+      proseHash: "0c7d98aa95d0",
       startId: "延伸阅读",
       kicker: "REFERENCES & CREDITS",
       title: "Anthropic 延伸阅读 8 篇参考地图",
