@@ -40,7 +40,7 @@ export const MARGIN_LAYOUT_SPEC = Object.freeze({
   mainPadDesktopPx: 40,
   lightBgHex: "#f5f4ed",
   lightBgRgb: "rgb(245, 244, 237)",
-  leadTopOffsetPx: Object.freeze({ h2: 52, h3: 34, h4: 24 }),
+  leadTopOffsetPx: Object.freeze({ preamble: 0, h2: 52, h3: 34, h4: 24 }),
   tierPolicy: Object.freeze({
     S: Object.freeze({ maxProsePx: 460, minCardPx: 140, maxCardPx: 300, maxOverhangRatio: 1.15 }),
     M: Object.freeze({ maxProsePx: 940, minCardPx: 260, maxCardPx: 500, maxOverhangRatio: 1.15 }),
@@ -185,6 +185,20 @@ function validateDeck(deck) {
   }
   const seenIds = new Set();
   const seenStartIds = new Set();
+  if (deck.preambleBand !== undefined) {
+    const pre = deck.preambleBand;
+    if (!pre || typeof pre !== "object") {
+      throw new Error("Invalid MarginDeck: preambleBand must be an object");
+    }
+    assertNonEmptyString(pre.id, "preambleBand.id");
+    assertNonEmptyString(pre.kicker, "preambleBand.kicker");
+    assertNonEmptyString(pre.title, "preambleBand.title");
+    if (pre.caption !== undefined) {
+      assertNonEmptyString(pre.caption, "preambleBand.caption");
+    }
+    seenIds.add(pre.id);
+    validateVisualSpec(pre.visual, pre.id);
+  }
   for (let i = 0; i < deck.bands.length; i += 1) {
     const band = deck.bands[i];
     if (!band || typeof band !== "object") {
@@ -448,6 +462,9 @@ function estimateBlockHeightPx(block, isLast) {
   if (block.headingLevel === 4) {
     return 24.3 + Math.max(1, Math.ceil(len / 38)) * 26.1 + (isLast ? 0 : 7.2);
   }
+  if (block.tagName === "figure") {
+    return 500 + (isLast ? 0 : 10);
+  }
   if (block.hasTable) {
     const rows = Math.max(2, (block.rawHtml.match(/<tr\b/gi) || []).length);
     return rows * 44 + (isLast ? 0 : 19.2);
@@ -688,8 +705,63 @@ function renderVisualCard(bandSpec, tier) {
   return rendered;
 }
 
-function buildMarginBandsCss(spec) {
+function buildKamiSurfaceCss() {
   return `
+    :root {
+      color-scheme: light;
+      --bg: #f5f4ed;
+      --paper: #faf9f5;
+      --wash: #ebe9e0;
+      --ink: #111111;
+      --muted: #6d6b67;
+      --line: #e8e6dc;
+      --line-strong: #d4d1c4;
+      --brand: #1a7f37;
+      --brand-soft: color-mix(in srgb, var(--brand) 9%, var(--bg));
+      --brand-line: color-mix(in srgb, var(--brand) 26%, var(--line));
+      --read-serif: "Source Han Serif SC", "Source Han Serif CN", "Noto Serif CJK SC", "Noto Serif SC", "Songti SC", "STSong", "SimSun", "Iowan Old Style", Georgia, serif;
+    }
+    body { font-family: var(--read-serif); }
+    .prose {
+      font-family: var(--read-serif);
+      font-size: 16px;
+      line-height: 1.85;
+      font-weight: 400;
+    }
+    .prose :is(h2, h3, h4) {
+      font-family: ui-sans-serif, system-ui, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      letter-spacing: 0;
+      text-wrap: balance;
+    }
+    .prose h2 {
+      margin: 2.2em 0 .7em;
+      padding-bottom: .28em;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.35;
+      background-image: linear-gradient(var(--brand), var(--brand));
+      background-repeat: no-repeat;
+      background-position: left bottom;
+      background-size: 1.6em 2px;
+    }
+    .prose h3 {
+      margin: 1.7em 0 .5em;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    .prose h4 {
+      margin: 1.35em 0 .4em;
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.45;
+    }`;
+}
+
+function buildMarginBandsCss(spec, { applyKamiSurface = false } = {}) {
+  const kamiCss = applyKamiSurface ? `${buildKamiSurfaceCss()}\n` : "";
+  return `${kamiCss}
     :root {
       --ui-sans: ui-sans-serif, system-ui, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif;
       --rail-gap: ${spec.railGapCompactPx}px;
@@ -710,6 +782,7 @@ function buildMarginBandsCss(spec) {
       color: var(--ink);
     }
     .prose .band-aside :is(p, ul, ol) { margin: 0; padding: 0; list-style: none; }
+    .prose .band-aside figure.mg-card { margin: 0; }
     .mg-card {
       margin: 0;
       background: var(--paper);
@@ -829,6 +902,7 @@ function buildMarginBandsCss(spec) {
       }
       .band-prose { grid-column: 1; }
       .band-aside { grid-column: 2; margin: 0; }
+      .prose-band[data-band-lead="preamble"] > .band-aside { padding-top: ${spec.leadTopOffsetPx.preamble}px; }
       .prose-band[data-band-lead="h2"] > .band-aside { padding-top: ${spec.leadTopOffsetPx.h2}px; }
       .prose-band[data-band-lead="h3"] > .band-aside { padding-top: ${spec.leadTopOffsetPx.h3}px; }
       .prose-band[data-band-lead="h4"] > .band-aside { padding-top: ${spec.leadTopOffsetPx.h4}px; }
@@ -848,7 +922,7 @@ function stripDarkTheme(html) {
   let next = html.replace(/\n?\s*html\[data-theme="dark"\]\s*\{[\s\S]*?\n\s*\}/g, "");
   next = next.replace(/\n?\s*<button\b[^>]*\bid="theme"[^>]*>[\s\S]*?<\/button>/gi, "");
   next = next.replace(
-    /\n?\s*const themeBtn = document\.getElementById\('theme'\);[\s\S]*?localStorage\.setItem\('founders-playbook-theme', root\.dataset\.theme\);\s*\}\);/g,
+    /\n?\s*const themeBtn = document\.getElementById\('theme'\);[\s\S]*?localStorage\.setItem\('[^']+-theme', root\.dataset\.theme\);\s*\}\);/g,
     ""
   );
   if (/data-theme="dark"|\bid="theme"|prefers-color-scheme:\s*dark/i.test(next)) {
@@ -932,7 +1006,40 @@ export function applyMarginBands(html, deck) {
   const bandSummaries = [];
   let bandsHtml = "";
 
-  if (preambleBlocks.length > 0) {
+  if (preambleBlocks.length > 0 && deck.preambleBand) {
+    const { metrics, tier } = measureProseAndDeriveTier(preambleBlocks, MARGIN_LAYOUT_SPEC);
+    const { cardPx, effectiveColumnPx } = estimateCardHeightPx(
+      deck.preambleBand,
+      "preamble",
+      MARGIN_LAYOUT_SPEC
+    );
+    const policy = MARGIN_LAYOUT_SPEC.tierPolicy[tier];
+    const maxAllowed = Math.max(metrics.estimatedProsePx * policy.maxOverhangRatio, metrics.estimatedProsePx + 45);
+    if (cardPx < policy.minCardPx * 0.8) {
+      throw new Error(
+        `Band "${deck.preambleBand.id}" (${tier}) estimated card height ${cardPx}px is below tier floor ${policy.minCardPx}px`
+      );
+    }
+    if (cardPx > policy.maxCardPx * 1.05 || effectiveColumnPx > maxAllowed + 80) {
+      throw new Error(
+        `Band "${deck.preambleBand.id}" (${tier}) estimated card height ${cardPx}px (col ${effectiveColumnPx}px) overhangs prose ${metrics.estimatedProsePx}px`
+      );
+    }
+    tiers[tier] += 1;
+    const asideHtml = renderVisualCard(deck.preambleBand, tier);
+    const proseHtml = preambleBlocks.map((b) => b.rawHtml).join("");
+    bandsHtml += `<section class="prose-band" data-band-id="${escapeHtml(deck.preambleBand.id)}" data-tier="${tier}" data-band-lead="preamble"><div class="band-prose">${proseHtml}</div>${asideHtml}</section>`;
+    bandSummaries.push({
+      id: deck.preambleBand.id,
+      startId: null,
+      leadKind: "preamble",
+      headingIds: [],
+      prose: metrics,
+      tier,
+      estimatedCardPx: cardPx,
+      heightRatio: Math.round((cardPx / Math.max(1, metrics.estimatedProsePx)) * 100) / 100,
+    });
+  } else if (preambleBlocks.length > 0) {
     bandsHtml += `<div class="prose-preamble">${preambleBlocks.map((b) => b.rawHtml).join("")}</div>`;
   }
 
@@ -982,7 +1089,8 @@ export function applyMarginBands(html, deck) {
   if (styleCloseIdx === -1) {
     throw new Error("Could not find </style> in HTML");
   }
-  const marginCss = buildMarginBandsCss(MARGIN_LAYOUT_SPEC);
+  const applyKamiSurface = deck.lightOnly && !/--bg:\s*#f5f4ed/.test(next);
+  const marginCss = buildMarginBandsCss(MARGIN_LAYOUT_SPEC, { applyKamiSurface });
   next = `${next.slice(0, styleCloseIdx)}\n${marginCss}\n  ${next.slice(styleCloseIdx)}`;
 
   const audit = auditPublishedMarginBands(next, html);
@@ -1010,7 +1118,7 @@ export function applyMarginBands(html, deck) {
     report: {
       deckId: deck.id,
       hasPreamble: preambleBlocks.length > 0,
-      bandCount: slices.length,
+      bandCount: bandSummaries.length,
       headingCount: audit.headingCount,
       blockCount: blocks.length,
       tiers,
