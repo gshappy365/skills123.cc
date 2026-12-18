@@ -4,6 +4,9 @@ import { access, readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
+import { marked } from "marked";
+import { applyMarginBands, auditPublishedMarginBands } from "../scripts/margin-bands.mjs";
+import { aiNativeSdlcDeck } from "../scripts/ai-native-sdlc-playbook-visuals.mjs";
 
 const site = fileURLToPath(new URL("../site/", import.meta.url));
 const guide = path.join(site, "guides/ai-native-sdlc-playbook");
@@ -109,4 +112,61 @@ test("归档源码与校验清单逐字节一致", async () => {
   }
   assert.ok(expected.has("source/translation.md"));
   await access(path.join(source, "translation.md"));
+});
+
+test("右侧边栏信息图谱保持 25 带、正文逐字节一致、proseHash 锁定与单一浅色 Kami 主题", async () => {
+  const publishedHtml = await readFile(path.join(guide, "index.html"), "utf8");
+  const md = await readFile(
+    fileURLToPath(new URL("../docs/ai-native-sdlc-playbook-source/source/translation.md", import.meta.url)),
+    "utf8"
+  );
+  const body = md.startsWith("---") ? md.slice(md.indexOf("\n---", 3) + 4).replace(/^\n+/, "") : md;
+  marked.setOptions({ gfm: true, breaks: false });
+  const rendered = marked.parse(body).replace(/^\s*<h1>[\s\S]*?<\/h1>\s*/i, "");
+  const knownIds = {
+    "写代码不再是瓶颈": "sd-c1",
+    "实践打法": "sd-c2",
+    "阶段一：规划（Plan）": "sd-s1",
+    "阶段二：设计（Design）": "sd-s2",
+    "阶段三：构建（Build）": "sd-s3",
+    "阶段四：测试（Test）": "sd-s4",
+    "阶段五：部署（Deploy）": "sd-s5",
+    "阶段六：维护（Maintain）": "sd-s6",
+    结语: "sd-c9",
+  };
+  const used = new Set();
+  const bodyHtml = rendered.replace(/<h([234])>([\s\S]*?)<\/h\1>/g, (_, level, inner) => {
+    const numLevel = Number(level);
+    const text = inner.replace(/<[^>]+>/g, "").trim();
+    const slug = text
+      .replace(/[（(].*?[）)]/g, "")
+      .replace(/[^\p{L}\p{N}]+/gu, "-")
+      .replace(/^-|-$/g, "")
+      .toLowerCase()
+      .slice(0, 48);
+    let id = (numLevel <= 3 ? knownIds[text] : null) || slug || `sec-${used.size + 1}`;
+    const base = id;
+    let n = 2;
+    while (used.has(id)) id = `${base}-${n++}`;
+    used.add(id);
+    return `<h${level} id="${id}">${inner}</h${level}>`;
+  });
+  const sourceShellHtml = `<style></style><div class="xxd-prose prose">\n${bodyHtml}\n        </div>`;
+
+  const audit = auditPublishedMarginBands(publishedHtml, sourceShellHtml);
+  assert.equal(audit.headingsExactMatch, true);
+  assert.equal(audit.cardHeadingsAbsent, true);
+  assert.equal(audit.hiddenHeadingsAbsent, true);
+  assert.equal(audit.proseByteExact, true);
+  assert.equal(audit.hasDarkMode, false);
+  assert.equal(audit.proseCssIntact, true);
+  assert.ok(audit.tiers.S > 0 && audit.tiers.M > 0 && audit.tiers.L > 0);
+  assert.equal(audit.tiers.S + audit.tiers.M + audit.tiers.L, 25);
+
+  assert.equal(aiNativeSdlcDeck.requireProseHash, true);
+  const { report } = applyMarginBands(sourceShellHtml, aiNativeSdlcDeck);
+  assert.equal(report.bandCount, 25);
+  for (const band of report.bands) {
+    assert.deepEqual(band.ungroundedTokens.english, [], `${band.id} has ungrounded English tokens`);
+  }
 });

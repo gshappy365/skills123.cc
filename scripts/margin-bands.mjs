@@ -483,6 +483,10 @@ function estimateBlockHeightPx(block, isLast) {
   if (block.tagName === "figure") {
     return 500 + (isLast ? 0 : 10);
   }
+  if (block.tagName === "pre") {
+    const lines = Math.max(1, block.rawHtml.split("\n").length);
+    return lines * 22 + 34 + (isLast ? 0 : 16);
+  }
   if (block.hasTable) {
     const rows = Math.max(2, (block.rawHtml.match(/<tr\b/gi) || []).length);
     return rows * 44 + (isLast ? 0 : 19.2);
@@ -1190,7 +1194,7 @@ export function applyMarginBands(html, deck) {
     bandsHtml +
     next.slice(proseRegion.contentEnd);
 
-  const styleCloseIdx = next.indexOf("</style>");
+  const styleCloseIdx = next.lastIndexOf("</style>");
   if (styleCloseIdx === -1) {
     throw new Error("Could not find </style> in HTML");
   }

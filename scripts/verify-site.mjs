@@ -371,7 +371,18 @@ async function runDoctorAgainstUrl(targetUrl) {
   return { healthy, baseUrl: base, checks };
 }
 
-async function capturePage({ browser, baseUrl, route, viewport, outDir, fileName, scrollY, interact, errors }) {
+async function capturePage({
+  browser,
+  baseUrl,
+  route,
+  viewport,
+  outDir,
+  fileName,
+  scrollY,
+  waitUntil = "networkidle",
+  interact,
+  errors,
+}) {
   const isMobile = viewport.width <= 480;
   const context = await browser.newContext({
     viewport,
@@ -402,7 +413,7 @@ async function capturePage({ browser, baseUrl, route, viewport, outDir, fileName
     }
   });
 
-  await page.goto(`${baseUrl}${route}`, { waitUntil: "networkidle" });
+  await page.goto(`${baseUrl}${route}`, { waitUntil });
   await page.evaluate(() => document.fonts?.ready).catch(() => {});
 
   const assertions = [];
@@ -654,6 +665,29 @@ const SCENARIOS = {
       ];
     },
   },
+  "ai-native-sdlc-playbook": {
+    route: "/guides/ai-native-sdlc-playbook/",
+    waitUntil: "domcontentloaded",
+    viewports: [
+      { width: 1600, height: 900, suffix: "1600" },
+      { width: 1440, height: 900, suffix: "1440" },
+      { width: 1280, height: 800, suffix: "1280" },
+      { width: 390, height: 844, suffix: "390" },
+    ],
+    interact: async (page) => {
+      const geo = await page.evaluate(evaluateMarginGeometryInBrowser, MARGIN_LAYOUT_SPEC);
+      const hasVideo = await page.evaluate(() => document.querySelector("video.playbook-embed__video") !== null);
+      return [
+        { name: "margin overflow false", expected: false, actual: geo.overflow, passed: geo.overflow === false },
+        { name: "margin proseMeasureOk", expected: true, actual: geo.proseMeasureOk, passed: geo.proseMeasureOk === true },
+        { name: "margin visibleSpyTargets", expected: 32, actual: geo.visibleSpyTargets, passed: geo.visibleSpyTargets === 32 },
+        { name: "margin overlaps empty", expected: 0, actual: geo.overlaps.length, passed: geo.overlaps.length === 0 },
+        { name: "margin heightViolations empty", expected: 0, actual: geo.heightViolations.length, passed: geo.heightViolations.length === 0 },
+        { name: "margin light theme locked", expected: MARGIN_LAYOUT_SPEC.lightBgRgb, actual: geo.rootBgColor, passed: geo.rootBgColor === MARGIN_LAYOUT_SPEC.lightBgRgb && geo.hasThemeButton === false },
+        { name: "opening video present", expected: true, actual: hasVideo, passed: hasVideo === true },
+      ];
+    },
+  },
 };
 
 function printHelp() {
@@ -758,6 +792,7 @@ async function main() {
         outDir: args.out,
         fileName,
         scrollY: args.scroll,
+        waitUntil: scenario?.waitUntil,
         interact: scenario?.interact,
         errors,
       });

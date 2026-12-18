@@ -5,14 +5,16 @@
  */
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
-import { dirname, join } from "node:path";
+import path, { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { marked } from "marked";
+import { applyMarginBands } from "./margin-bands.mjs";
+import { aiNativeSdlcDeck } from "./ai-native-sdlc-playbook-visuals.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SRC =
   process.env.AI_NATIVE_SDLC_MD ||
-  "/home/gao/orca/workspaces/baoyu-skills/sablefish/translate/ai-native-sdlc-playbook-zh-CN/translation.md";
+  join(ROOT, "docs/ai-native-sdlc-playbook-source/source/translation.md");
 const OUT = join(ROOT, "site/guides/ai-native-sdlc-playbook");
 const PREFIX = "/guides/ai-native-sdlc-playbook/";
 
@@ -63,14 +65,17 @@ function escapeHtml(s) {
 function assignHeadingIds(html) {
   const toc = [];
   const used = new Set();
-  const out = html.replace(/<h([23])>([\s\S]*?)<\/h\1>/g, (_, level, inner) => {
+  const out = html.replace(/<h([234])>([\s\S]*?)<\/h\1>/g, (_, level, inner) => {
+    const numLevel = Number(level);
     const text = inner.replace(/<[^>]+>/g, "").trim();
-    let id = KNOWN_IDS[text] || slugify(text) || `sec-${toc.length + 1}`;
+    let id = (numLevel <= 3 ? KNOWN_IDS[text] : null) || slugify(text) || `sec-${used.size + 1}`;
     let base = id;
     let n = 2;
     while (used.has(id)) id = `${base}-${n++}`;
     used.add(id);
-    toc.push({ level: Number(level), id, text });
+    if (numLevel <= 3) {
+      toc.push({ level: numLevel, id, text });
+    }
     return `<h${level} id="${id}">${inner}</h${level}>`;
   });
   return { html: out, toc };
@@ -83,7 +88,7 @@ function renderLeftTocNav(toc) {
         t.level === 3
           ? "xxd-sidebar__item site-nav__sub toc-h3"
           : "xxd-sidebar__item";
-      return `<a class="${cls}" href="#${t.id}"><span>${escapeHtml(t.text)}</span></a>`;
+      return `<a class="${cls}" href="#${t.id}" data-spy-link><span>${escapeHtml(t.text)}</span></a>`;
     })
     .join("\n              ");
 }
@@ -160,30 +165,70 @@ function page({ title, description, bodyHtml, toc, sectionsVersion }) {
   <meta property="og:description" content="${escapeHtml(description)}">
   <meta property="og:url" content="https://skills123.cc${PREFIX}">
   <style>@layer theme, base, xxd, components, utilities, site;</style>
-  <script src="${PREFIX}xxd/boot.js" data-key="ai-native-sdlc-playbook" data-default-theme="system"></script>
+  <script src="${PREFIX}xxd/boot.js" data-key="ai-native-sdlc-playbook" data-default-theme="light" data-lock-theme="light"></script>
   <link rel="stylesheet" href="${PREFIX}xxd/xxd.css">
   <link rel="stylesheet" href="${PREFIX}site.css">
   <link rel="stylesheet" href="${PREFIX}site-playbook.css">
   <script src="${PREFIX}xxd/icons.js"></script>
   <script src="${PREFIX}xxd/xxd.js"></script>
   <style>
-    .site-body{grid-template-columns:var(--site-nav-w, 16rem) minmax(0,1fr) !important}
+    :root {
+      --nav-w: 248px;
+      --read: 760px;
+      --top-h: 56px;
+      --site-nav-w: 248px;
+      --site-read: 760px;
+    }
+    html, body { background: var(--bg); color: var(--ink); }
+    .site-top {
+      max-width: none;
+      padding: 0 24px;
+      grid-template-columns: var(--nav-w) minmax(0, 1fr) auto;
+      background: color-mix(in srgb, var(--bg) 94%, transparent);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-top > .site-brand { margin-inline-start: 0; }
+    .site-top__end > .site-search { max-width: var(--read); margin-inline: 0; }
+    .site-top__end > .site-tools { margin-inline: 12px 0; }
+    @media (min-width: 821px) {
+      .site-body {
+        max-width: none !important;
+        margin-inline: 0 !important;
+        justify-content: start !important;
+        grid-template-columns: var(--nav-w) minmax(0, 1fr) !important;
+      }
+      .site-nav { border-right: 1px solid var(--line); background: var(--bg); }
+    }
+    @media (max-width: 820px) {
+      .site-top { display: flex; padding: 0 12px; gap: 8px; }
+      .site-top > .site-top__spacer { display: block; }
+      .site-top__end { display: flex; align-items: center; gap: 8px; }
+      .site-body { display: block !important; max-width: none !important; }
+      .site-main { padding: 20px 16px 96px !important; }
+    }
+    .doc { max-width: var(--read); }
+    .xxd-prose.prose { max-width: none !important; }
+    .band-aside { overflow-wrap: anywhere; }
+    .tu-crumb, .tu-doc__head, .playbook-embed, .site-foot { max-width: var(--read); }
+    .prose img { display: block; max-width: 100%; height: auto; border-radius: 8px; }
+    .prose pre { overflow-x: auto; max-width: 100%; }
+    .prose table { display: block; overflow-x: auto; max-width: 100%; }
     .site-nav .toc-h3{padding-left:1.35rem;opacity:.88;font-size:.92em}
     .site-nav [data-spy] a.is-active,
-    .site-nav a.is-active{background:color-mix(in oklab, CanvasText 8%, transparent)}
+    .site-nav a.is-active{background:color-mix(in srgb, var(--brand) 10%, transparent);color:var(--brand)}
     .site-up{
       display:inline-flex;align-items:center;height:28px;padding:0 8px;
       border:1px solid var(--line-strong, var(--line));border-radius:6px;
       color:var(--muted);font-size:12px;font-weight:500;text-decoration:none;white-space:nowrap;
     }
-    .site-up:hover{border-color:var(--tu-accent-line, var(--line-strong));color:var(--tu-accent, CanvasText)}
+    .site-up:hover{border-color:var(--brand-line, var(--line-strong));color:var(--brand, var(--ink))}
     .playbook-embed{
-      margin:0 0 1.5rem;padding:0;border:1px solid var(--line, #ddd);border-radius:12px;overflow:hidden;
-      background:color-mix(in oklab, Canvas 92%, CanvasText 8%);
+      margin:0 0 1.5rem;padding:0;border:1px solid var(--line-strong, var(--line));border-radius:12px;overflow:hidden;
+      background:var(--paper);
     }
     .playbook-embed__caption{
       display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;justify-content:space-between;
-      padding:.65rem .9rem;font-size:.86rem;color:var(--muted);border-bottom:1px solid var(--line, #ddd);
+      padding:.65rem .9rem;font-size:.86rem;color:var(--muted);border-bottom:1px solid var(--line);
     }
     .playbook-embed__caption a{color:inherit}
     .playbook-embed__video{
@@ -201,8 +246,6 @@ function page({ title, description, bodyHtml, toc, sectionsVersion }) {
       <button class="site-search" id="site-search" type="button" aria-label="搜索"><i data-xxd-icon="Search" data-size="16"></i><span>搜索章节</span><kbd class="xxd-kbd">⌘K</kbd></button>
       <div class="site-tools">
         <a class="site-up" href="/" aria-label="返回 Skills123 主页">← Skills123</a>
-        <button class="xxd-btn site-look" data-size="sm" data-variant="ghost" data-icon-only type="button" data-xxd-popover="site-look-pop" aria-label="外观设置"><i data-xxd-icon="Palette" data-size="16"></i></button>
-        <div class="xxd-popover site-look-pop" id="site-look-pop" popover data-placement="bottom-end" data-opts='{"locale":"zh-CN","labels":{"cornersDesc":"关掉就是直角"}}'></div>
         <a class="xxd-btn" data-size="sm" data-variant="ghost" href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook" target="_blank" rel="noreferrer" aria-label="英文原文" data-tooltip="英文原文" data-tooltip-placement="bottom-end"><i data-xxd-icon="ArrowUpRight" data-size="16"></i></a>
       </div>
     </div>
@@ -223,8 +266,8 @@ function page({ title, description, bodyHtml, toc, sectionsVersion }) {
         </section>
       </div>
     </nav>
-    <main id="main" class="site-main">
-      <article class="tu-doc">
+    <main id="main" class="site-main main">
+      <article class="tu-doc doc">
         <nav class="tu-crumb" aria-label="面包屑">
           <a href="/">Skills123</a><i data-xxd-icon="ChevronRight" data-size="13"></i><span>专题知识库</span><i data-xxd-icon="ChevronRight" data-size="13"></i><span>AI 原生 SDLC</span>
         </nav>
@@ -250,7 +293,7 @@ function page({ title, description, bodyHtml, toc, sectionsVersion }) {
             你的浏览器不支持 HTML5 视频播放。
           </video>
         </figure>
-        <div class="xxd-prose">
+        <div class="xxd-prose prose">
 ${bodyHtml}
         </div>
       </article>
@@ -264,6 +307,58 @@ ${bodyHtml}
 `;
 }
 
+function parseCliArgs(argv) {
+  let auditFactsDir = null;
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i];
+    if (arg === "--audit-facts") {
+      const next = argv[i + 1];
+      if (next && !next.startsWith("--")) {
+        auditFactsDir = path.resolve(next);
+        i += 1;
+      } else {
+        auditFactsDir = "/tmp/margin-fact-audit";
+      }
+    } else if (arg.startsWith("--audit-facts=")) {
+      const val = arg.slice("--audit-facts=".length).trim();
+      auditFactsDir = path.resolve(val || "/tmp/margin-fact-audit");
+    } else {
+      throw new Error(`Unknown CLI argument: ${arg}`);
+    }
+  }
+  return { auditFactsDir };
+}
+
+async function writeFactAudit(auditFactsDir, guideId, report) {
+  await mkdir(auditFactsDir, { recursive: true });
+  const bands = report.bands.map((band, idx) => ({
+    index: idx + 1,
+    id: band.id,
+    tier: band.tier,
+    startId: band.startId,
+    proseHash: band.proseHash,
+    proseText: band.proseText,
+    imgAlts: band.imgAlts,
+    cardText: band.cardText,
+    ungroundedTokens: band.ungroundedTokens,
+  }));
+  const outPath = path.join(auditFactsDir, `${guideId}.json`);
+  await writeFile(outPath, `${JSON.stringify({ guideId, bandCount: bands.length, bands }, null, 2)}\n`);
+  const englishCount = bands.reduce((sum, b) => sum + b.ungroundedTokens.english.length, 0);
+  const numberCount = bands.reduce((sum, b) => sum + b.ungroundedTokens.numbers.length, 0);
+  console.log(
+    `  fact-audit: ${outPath} (ungrounded english=${englishCount}, numbers=${numberCount})`
+  );
+  for (const band of bands) {
+    if (band.ungroundedTokens.english.length > 0 || band.ungroundedTokens.numbers.length > 0) {
+      console.log(
+        `    [${band.index} ${band.id}] english=${JSON.stringify(band.ungroundedTokens.english)} numbers=${JSON.stringify(band.ungroundedTokens.numbers)}`
+      );
+    }
+  }
+}
+
+const cli = parseCliArgs(process.argv.slice(2));
 const raw = await readFile(SRC, "utf8");
 const { meta, body } = stripFrontmatter(raw);
 marked.setOptions({ gfm: true, breaks: false });
@@ -285,12 +380,12 @@ const sections = toc.map((t) => ({
 const sectionsJson = `${JSON.stringify(sections)}\n`;
 const sectionsVersion = createHash("sha256").update(sectionsJson).digest("hex").slice(0, 16);
 
+const rawPageHtml = page({ title, description, bodyHtml, toc, sectionsVersion });
+const { html: finalHtml, report } = applyMarginBands(rawPageHtml, aiNativeSdlcDeck);
+
 await mkdir(OUT, { recursive: true });
 await writeFile(join(OUT, "search-sections.json"), sectionsJson);
-await writeFile(
-  join(OUT, "index.html"),
-  page({ title, description, bodyHtml, toc, sectionsVersion })
-);
+await writeFile(join(OUT, "index.html"), finalHtml);
 
 const sourceReadme = `# AI 原生 SDLC 实战手册（中文译本）
 
@@ -298,11 +393,17 @@ const sourceReadme = `# AI 原生 SDLC 实战手册（中文译本）
 - 永久路由：\`/guides/ai-native-sdlc-playbook/\`
 - 原文：https://claude.com/resources/articles/the-ai-native-sdlc-playbook （Louis Claxton / Anthropic）
 - 中文译本源：\`docs/ai-native-sdlc-playbook-source/source/translation.md\`
-- 页面壳：精简 xxd 三栏变体（左栏本页详细目录，无右栏）；界面组件见 \`xxd/LICENSE\`（PolyForm Noncommercial）
+- 页面壳：精简 xxd 壳 + Kami 羊皮纸右侧章节信息图带（248px 左目录 + 760px 正文 + S/M/L 右栏信息图，1320px 以下自动降级内联）；界面组件见 \`xxd/LICENSE\`（PolyForm Noncommercial）
 - 开篇视频：X \`dotey/status/2129327785533444505/video/2\` 的本地 720p 快照（页内 \`<video controls>\`）
-- 重建：\`node scripts/build-ai-native-sdlc-playbook.mjs\`（需本机可读翻译源路径，或设 \`AI_NATIVE_SDLC_MD\`）
+- 重建：\`node scripts/build-ai-native-sdlc-playbook.mjs\`（默认读取归档译本，或设 \`AI_NATIVE_SDLC_MD\`）
 `;
 await writeFile(join(OUT, "SOURCE-README.md"), sourceReadme);
 
 console.log(`Wrote ${PREFIX}`);
 console.log(`TOC ${toc.length}; search-sections ${sections.length}; v=${sectionsVersion}`);
+console.log(
+  `  margin-bands: ${report.bandCount} bands, S=${report.tiers.S} M=${report.tiers.M} L=${report.tiers.L}, lightOnly=${report.lightOnlyApplied}`
+);
+if (cli.auditFactsDir) {
+  await writeFactAudit(cli.auditFactsDir, aiNativeSdlcDeck.id, report);
+}
