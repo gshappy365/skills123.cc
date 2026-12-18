@@ -9,6 +9,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { applyMarginBands } from "./margin-bands.mjs";
 import { foundersPlaybookDeck } from "./founders-playbook-visuals.mjs";
+import { ideasIntoAiAgentsDeck } from "./ideas-into-ai-agents-visuals.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 
@@ -22,6 +23,7 @@ const guides = [
     brandHref: "#main",
     footer: "非官方中文整理 · 原文 Anthropic / Abby Sticha · 本地 HTML 阅读版",
     images: true,
+    marginDeck: ideasIntoAiAgentsDeck,
   },
   {
     id: "founders-playbook",
