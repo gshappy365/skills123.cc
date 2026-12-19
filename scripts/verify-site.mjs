@@ -688,6 +688,28 @@ const SCENARIOS = {
       ];
     },
   },
+  "rethinking-claude-code-best-practices": {
+    route: "/guides/rethinking-claude-code-best-practices/",
+    viewports: [
+      { width: 1600, height: 900, suffix: "1600" },
+      { width: 1440, height: 900, suffix: "1440" },
+      { width: 1280, height: 800, suffix: "1280" },
+      { width: 390, height: 844, suffix: "390" },
+    ],
+    interact: async (page) => {
+      const geo = await page.evaluate(evaluateMarginGeometryInBrowser, MARGIN_LAYOUT_SPEC);
+      const animSvgs = await page.evaluate(() => document.querySelectorAll(".anim-figure svg.anim-svg").length);
+      return [
+        { name: "margin overflow false", expected: false, actual: geo.overflow, passed: geo.overflow === false },
+        { name: "margin proseMeasureOk", expected: true, actual: geo.proseMeasureOk, passed: geo.proseMeasureOk === true },
+        { name: "margin visibleSpyTargets", expected: 26, actual: geo.visibleSpyTargets, passed: geo.visibleSpyTargets === 26 },
+        { name: "margin overlaps empty", expected: 0, actual: geo.overlaps.length, passed: geo.overlaps.length === 0 },
+        { name: "margin heightViolations empty", expected: 0, actual: geo.heightViolations.length, passed: geo.heightViolations.length === 0 },
+        { name: "margin light theme locked", expected: MARGIN_LAYOUT_SPEC.lightBgRgb, actual: geo.rootBgColor, passed: geo.rootBgColor === MARGIN_LAYOUT_SPEC.lightBgRgb && geo.hasThemeButton === false },
+        { name: "12 interactive SVG animations rendered", expected: 12, actual: animSvgs, passed: animSvgs === 12 },
+      ];
+    },
+  },
 };
 
 function printHelp() {

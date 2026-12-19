@@ -274,6 +274,10 @@
             {
               "type": "guide",
               "id": "ideas-into-ai-agents"
+            },
+            {
+              "type": "guide",
+              "id": "rethinking-claude-code-best-practices"
             }
           ]
         },

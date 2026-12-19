@@ -1,0 +1,3 @@
+f58f1f357d89145d9f600eebb963ff0311a17d171a8778831a100ec739d60559  source/animations.js
+b1762590fbdbd4c7c6344ca4fa2db6383b5f7b9cc117ddb81bb6c0fa459ef42c  source/index.html
+f4712126d473ad90b4869168dd9ffd385ee538eaa7ca4fb2045d4de1fcde364d  source/styles.css
