@@ -230,5 +230,23 @@
       "MVP",
       "创始人"
     ]
+  },
+  {
+    "id": "rethinking-claude-code-best-practices",
+    "name": "重塑 Claude Code 最佳实践",
+    "description": "Lydia Hallie《Rethinking Claude Code best practices》中文译本与 12 组交互动画：从精简 CLAUDE.md、Auto mode、禁止规则、沙箱、云端隔离到 Hooks、CI、独立审查与多会话编排。",
+    "label": "整理与归档",
+    "articleCount": 1,
+    "topicCount": 1,
+    "href": "/guides/rethinking-claude-code-best-practices/",
+    "tags": [
+      "Claude Code",
+      "Auto mode",
+      "沙箱",
+      "Hooks",
+      "CI",
+      "多会话编排",
+      "最佳实践"
+    ]
   }
 ]
