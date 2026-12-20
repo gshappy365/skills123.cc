@@ -95,11 +95,11 @@ test("a node with a list page leads to a page that lists its site content", asyn
     ...workbench,
     layers: workbench.layers.map((layer) =>
       layer.id === "business"
-        ? { ...layer, nodes: layer.nodes.map((item) => (item.id === "cad" ? { ...item, listPage: true } : item)) }
+        ? { ...layer, nodes: layer.nodes.map((item) => (item.id === "ai-marketing" ? { ...item, listPage: true } : item)) }
         : layer
     ),
   };
-  assert.throws(() => buildWorkbenchModel(emptyList, lookup), /node "cad" declares a list page without site content/);
+  assert.throws(() => buildWorkbenchModel(emptyList, lookup), /node "ai-marketing" declares a list page without site content/);
   assert.throws(() => renderWorkbenchList(model, "nope"), /has no node "nope"/);
 
   // 普通站内节点不生成列表页，名称仍指向官网。

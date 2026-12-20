@@ -248,5 +248,24 @@
       "多会话编排",
       "最佳实践"
     ]
+  },
+  {
+    "id": "robotics-6-months",
+    "name": "6 个月成为机器人工程师（附资源）",
+    "description": "26 周每周 10–15 小时的机器人工程师自学路线图：从电路、焊接、ESP32、3D 打印与 SO-101 机械臂，到 ROS 2、PID/IK、计算机视觉、LeRobot 模仿学习与作品集求职，附 49 张右栏信息图带。",
+    "label": "整理与归档",
+    "articleCount": 1,
+    "topicCount": 1,
+    "href": "/guides/robotics-6-months/",
+    "tags": [
+      "机器人工程",
+      "ROS 2",
+      "SO-101",
+      "LeRobot",
+      "PID",
+      "SLAM",
+      "3D 打印",
+      "路线图"
+    ]
   }
 ]

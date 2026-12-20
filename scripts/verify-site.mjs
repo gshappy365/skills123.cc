@@ -710,6 +710,29 @@ const SCENARIOS = {
       ];
     },
   },
+  "robotics-6-months": {
+    route: "/guides/robotics-6-months/",
+    viewports: [
+      { width: 1600, height: 900, suffix: "1600" },
+      { width: 1440, height: 900, suffix: "1440" },
+      { width: 1280, height: 800, suffix: "1280" },
+      { width: 390, height: 844, suffix: "390" },
+    ],
+    interact: async (page) => {
+      const geo = await page.evaluate(evaluateMarginGeometryInBrowser, MARGIN_LAYOUT_SPEC);
+      const copyBtns = await page.evaluate(() => document.querySelectorAll("[data-copy]").length);
+      return [
+        { name: "margin overflow false", expected: false, actual: geo.overflow, passed: geo.overflow === false },
+        { name: "margin proseMeasureOk", expected: true, actual: geo.proseMeasureOk, passed: geo.proseMeasureOk === true },
+        { name: "margin visibleSpyTargets", expected: 77, actual: geo.visibleSpyTargets, passed: geo.visibleSpyTargets === 77 },
+        { name: "margin bands count", expected: 49, actual: geo.bands.length, passed: geo.bands.length === 49 },
+        { name: "margin overlaps empty", expected: 0, actual: geo.overlaps.length, passed: geo.overlaps.length === 0 },
+        { name: "margin heightViolations empty", expected: 0, actual: geo.heightViolations.length, passed: geo.heightViolations.length === 0 },
+        { name: "margin light theme locked", expected: MARGIN_LAYOUT_SPEC.lightBgRgb, actual: geo.rootBgColor, passed: geo.rootBgColor === MARGIN_LAYOUT_SPEC.lightBgRgb && geo.hasThemeButton === false },
+        { name: "11 copyable code/prompt blocks", expected: 11, actual: copyBtns, passed: copyBtns === 11 },
+      ];
+    },
+  },
 };
 
 function printHelp() {

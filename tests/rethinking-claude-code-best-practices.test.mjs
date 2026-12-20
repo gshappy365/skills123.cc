@@ -31,7 +31,7 @@ test("专题可从首页进入，已登记到 guides.json 与 workbench.json", a
   const readme = await readFile(path.join(guide, "SOURCE-README.md"), "utf8");
 
   assert.ok(home.includes(`href="${prefix}"`));
-  assert.match(home, /<small>16 个专题<\/small>/);
+  assert.match(home, /<small>17 个专题<\/small>/);
 
   const entry = guides.find((item) => item.id === "rethinking-claude-code-best-practices");
   assert.ok(entry);

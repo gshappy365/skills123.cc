@@ -46,7 +46,7 @@ test("专题可从首页进入，版权说明与 UI Kit 许可齐备", async (t)
   const readme = await readFile(path.join(guide, "SOURCE-README.md"), "utf8");
 
   assert.ok(home.includes(`href="${prefix}"`));
-  assert.match(home, /<small>16 个专题<\/small>/);
+  assert.match(home, /<small>17 个专题<\/small>/);
   const entry = guides.find((item) => item.id === "aihero-handbook");
   const counts = await handbookCounts();
   assert.equal(entry.href, prefix);
