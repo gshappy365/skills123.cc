@@ -30,7 +30,7 @@ test("专题可从首页进入，并保留非商业译本声明", async () => {
   const readme = await readFile(path.join(guide, "SOURCE-README.md"), "utf8");
 
   assert.ok(home.includes(`href="${prefix}"`));
-  assert.match(home, /<small>16 个专题<\/small>/);
+  assert.match(home, /<small>17 个专题<\/small>/);
   const entry = guides.find((item) => item.id === "ideas-into-ai-agents");
   assert.equal(entry.href, prefix);
   assert.equal(entry.label, "整理与归档");

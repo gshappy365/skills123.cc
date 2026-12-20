@@ -525,7 +525,11 @@ test("workbench architecture renders on home and its own page", async () => {
   assert.match(await page.locator(".workbench-layer").nth(1).getAttribute("id"), /orchestration/);
   assert.deepEqual(
     await page.locator("#node-cad .workbench-node-site a").evaluateAll((as) => as.map((a) => [a.innerText, a.href])),
-    [["嘉立创FA", "https://xc.jlcfa.com/"], ["乐玩 DIY", "https://lewandiy.com/"]]
+    [
+      ["嘉立创FA", "https://xc.jlcfa.com/"],
+      ["乐玩 DIY", "https://lewandiy.com/"],
+      ["6 个月成为机器人工程师（附资源）", `${baseUrl}/guides/robotics-6-months/`],
+    ]
   );
   assert.equal(await page.locator("#workbench-unmapped").innerText(), "");
   await page.locator("#workbench-site-toggle").click();

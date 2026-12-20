@@ -97,7 +97,7 @@
         {
           "id": "cad",
           "name": "CAD",
-          "detail": "计算机辅助设计。这里列出两个在线铝型材建模与设计工具。",
+          "detail": "计算机辅助设计与硬件建模。这里列出两个在线铝型材建模与设计工具，以及 6 个月机器人工程自学路线图专题。",
           "links": [
             {
               "label": "嘉立创FA",
@@ -106,6 +106,12 @@
             {
               "label": "乐玩 DIY",
               "href": "https://lewandiy.com/"
+            }
+          ],
+          "siteRefs": [
+            {
+              "type": "guide",
+              "id": "robotics-6-months"
             }
           ]
         },
